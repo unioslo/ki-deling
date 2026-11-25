@@ -1,0 +1,101 @@
+---
+import Layout from "../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">KI-kompetanse ved UiO</p>
+      <h1>Kunstig intelligens – fra strategi til praktisk bruk</h1>
+      <p>
+        En samlet inngang til arbeidet med kunstig intelligens ved Universitetet i Oslo.
+        Her finner du bakgrunnen for strategien, konkrete bruksområder du kan ta i bruk med en gang,
+        en oversikt over godkjente KI-verktøy og retningslinjene du må følge.
+      </p>
+      <div class="hero__meta">
+        <span class="badge badge--neutral">Arbeidsgrupper</span>
+        <span class="badge badge--neutral">Kompetansenivåer</span>
+        <span class="badge badge--neutral">15 bruksområder</span>
+        <span class="badge badge--neutral">Godkjente verktøy</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section">
+    <div class="cards">
+
+      <a class="nav-card" href={`${base}ki-fasilitering`}>
+        <div class="nav-card__icon">🎤</div>
+        <h3>KI-Fasilitering</h3>
+        <p>
+          Strategien for kunstig intelligens, presentert som en lesbar gjennomgang av
+          leveransene fra arbeidsgruppene – mål, status og hovedfunn.
+        </p>
+        <span class="nav-card__cta">Les gjennomgangen →</span>
+      </a>
+
+      <a class="nav-card" href={`${base}kompetansematrise`}>
+        <div class="nav-card__icon">🎓</div>
+        <h3>Kompetansematrise</h3>
+        <p>
+          Kompetansenivåene for KI – fra ingen kjennskap til spisskompetanse. Se hva slags ferdigheter
+          og kompetansetiltak som hører til hvert nivå, og hvem de passer for.
+        </p>
+        <span class="nav-card__cta">Se kompetansenivåene →</span>
+      </a>
+
+      <a class="nav-card" href={`${base}usecases`}>
+        <div class="nav-card__icon">🧰</div>
+        <h3>Praktisk bruk</h3>
+        <p>
+          Konkrete bruksområder for KI i arbeidshverdagen – med fremgangsmåte og ferdige
+          prompter. Filtrer på verktøy, type oppgave og datanivå.
+        </p>
+        <span class="nav-card__cta">Utforsk bruksområder →</span>
+      </a>
+
+      <a class="nav-card" href={`${base}ki-agenter`}>
+        <div class="nav-card__icon">🤖</div>
+        <h3>KI-agenter</h3>
+        <p>
+          Trygg start med agenter som utfører oppgaver i flere steg. En forsiktig vei inn –
+          onboarding, fallgruver, UiOs risikonivåer og graderte bruksområder fra nybegynner til avansert.
+        </p>
+        <span class="nav-card__cta">Kom trygt i gang →</span>
+      </a>
+
+      <div class="nav-card nav-card--wide" style="background: var(--surface-2);">
+        <h3 style="margin-bottom:1rem;">Verktøy og retningslinjer</h3>
+        <div class="subcards">
+          <a class="nav-card nav-card--sub" href={`${base}ki-verktoy`}>
+            <div class="nav-card__icon">🛠️</div>
+            <div>
+              <h3 style="font-size:1.1rem;">KI-verktøy</h3>
+              <p>Oversikt over godkjente KI-verktøy ved UiO – hva de passer til og hvilke datanivå de støtter.</p>
+              <span class="nav-card__cta">Se verktøytabell →</span>
+            </div>
+          </a>
+          <a class="nav-card nav-card--sub" href={`${base}ki-retningslinjer`}>
+            <div class="nav-card__icon">🛡️</div>
+            <div>
+              <h3 style="font-size:1.1rem;">KI-retningslinjer</h3>
+              <p>Datanivå (grønn, gul, rød, svart) og kjøreregler for trygg og ansvarlig bruk av KI.</p>
+              <span class="nav-card__cta">Les retningslinjene →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="banner" style="margin-top:2rem;">
+      <span>ℹ️</span>
+      <div>
+        <strong>Husk datasikkerhet.</strong> Forslagene her er inspirasjon og et startpunkt – ikke en fasit.
+        Vurder alltid selv om et forslag passer for din oppgave, fjern persondata før opplasting i verktøy som
+        ikke er godkjent for røde data, og følg <a href="https://www.uio.no/tjenester/it/ki/" target="_blank" rel="noopener">UiOs retningslinjer for bruk av KI</a>.
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,14 @@
+{
+  "name": "astro-ki-katalog",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/zip-skills.cjs",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.13",
+    "typescript": "^6.0.3"
+  }
+}

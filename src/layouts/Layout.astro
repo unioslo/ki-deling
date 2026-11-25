@@ -1,0 +1,52 @@
+---
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UiOs KI delings- og kompetanseplattform</title>
+  <meta name="description" content="Delings- og kompetanseplattform for kunstig intelligens ved Universitetet i Oslo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href={`${base}css/styles.css`} />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href={base}>
+        <span class="brand__mark">KI</span>
+        <span>UiOs KI delings- og kompetanseplattform</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Meny">☰</button>
+      <nav class="site-nav" id="site-nav">
+        <a href={base} class={Astro.url.pathname === base ? 'is-active' : ''}>Forside</a>
+        <a href={`${base}ki-fasilitering`} class={Astro.url.pathname.startsWith(`${base}ki-fasilitering`) ? 'is-active' : ''}>KI-fasilitering</a>
+        <a href={`${base}kompetansematrise`} class={Astro.url.pathname.startsWith(`${base}kompetansematrise`) ? 'is-active' : ''}>Kompetansematrise</a>
+        <a href={`${base}usecases`} class={Astro.url.pathname.startsWith(`${base}usecases`) ? 'is-active' : ''}>Praktisk bruk</a>
+        <a href={`${base}ki-agenter`} class={Astro.url.pathname.startsWith(`${base}ki-agenter`) ? 'is-active' : ''}>KI-agenter</a>
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>UiOs KI delings- og kompetanseplattform · Universitetet i Oslo</span>
+      <span>Følg <a href="https://www.uio.no/tjenester/it/ki/" target="_blank" rel="noopener">UiOs retningslinjer for bruk av KI</a></span>
+    </div>
+  </footer>
+
+  <script is:inline set:html={`window.__BASE_URL__=${JSON.stringify(base)};`} />
+  <script is:inline>
+    const toggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('site-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => nav.classList.toggle('is-open'));
+    }
+  </script>
+</body>
+</html>

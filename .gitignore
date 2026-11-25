@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Astro build output
+dist/
+
+# Generated skill zips (recreated on every build via prebuild)
+public/skills-downloads/
+
+# Astro cache
+.astro/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor directories
+.vscode/
+.idea/
+
+# Local Excel/backup files (keep source content, not working docs)
+*.xlsx
+*.docx
+*.zip
