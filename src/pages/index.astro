@@ -9,9 +9,9 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       <p class="eyebrow">KI-kompetanse ved UiO</p>
       <h1>Kunstig intelligens – fra strategi til praktisk bruk</h1>
       <p>
-        En samlet inngang til arbeidet med kunstig intelligens ved Universitetet i Oslo.
-        Her finner du bakgrunnen for strategien, konkrete bruksområder du kan ta i bruk med en gang,
-        og en oversikt over kompetansenivåer og ferdigheter.
+        Velkommen til UiO sin KI delings- og kompetanseplattform. Her finner du nyttige bruksområder for KI i ditt arbeid, du finner eksempler på assistenter som du kan kopiere og bruke, og skills til dine agenter. 
+
+        I tillegg finner du nyttig informasjon på KI-fasilitator siden på hvordan jobbe med KI i egen enhet eller arbeidsgruppe. 
       </p>
     </div>
   </section>
@@ -19,15 +19,6 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
   <main class="container section">
     <div class="cards">
 
-      <a class="nav-card" href={`${base}ki-fasilitering`}>
-        <div class="nav-card__icon">🎤</div>
-        <h3>KI-Fasilitering</h3>
-        <p>
-          Strategien for kunstig intelligens, presentert som en lesbar gjennomgang av
-          leveransene fra arbeidsgruppene – mål, status og hovedfunn.
-        </p>
-        <span class="nav-card__cta">Les gjennomgangen →</span>
-      </a>
 
       <div class="nav-card nav-card--wide">
         <div class="nav-card__icon">🧰</div>
@@ -65,6 +56,15 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       </div>
 
     </div>
+
+    <a class="nav-card" nav-card--wide href={`${base}ki-fasilitering`}>
+        <div class="nav-card__icon">🎤</div>
+        <h3>KI-Fasilitering</h3>
+        <p>
+          Her finner du et foreslått veikart for å komme i gang med KI-arbeidet i din enhet/arbeidsgruppe.
+        </p>
+        <span class="nav-card__cta">Les gjennomgangen →</span>
+      </a>
 
     <div class="banner" style="margin-top:2rem;">
       <span>ℹ️</span>
