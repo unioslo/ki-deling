@@ -190,7 +190,7 @@ img { max-width: 100%; }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
 }
 .dot--green { background: #22c55e; }
-.dot--yellow { background: #eab308; }
+.dot--yellow { background: #fde047; }
 .dot--red { background: #ef4444; }
 .dot--black { background: #374151; }
 .dot--neutral { background: var(--muted); }
@@ -366,7 +366,7 @@ img { max-width: 100%; }
 .chip:hover { border-color: #c7c7d4; }
 .chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .chip[data-value="Grønn"] { border-left: 3px solid #22c55e; padding-left: 0.65rem; }
-.chip[data-value="Gul"]   { border-left: 3px solid #eab308; padding-left: 0.65rem; }
+.chip[data-value="Gul"]   { border-left: 3px solid #fde047; padding-left: 0.65rem; }
 .chip[data-value="Rød"]   { border-left: 3px solid #ef4444; padding-left: 0.65rem; }
 .chip[data-value="Grønn"].is-active { background: #22c55e; border-color: #22c55e; color: #fff; }
 .chip[data-value="Gul"].is-active   { background: #eab308; border-color: #eab308; color: #3d2e00; }
