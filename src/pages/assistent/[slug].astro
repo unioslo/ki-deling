@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const x = await getCollection("assistent");
+  return x.map(i => ({ params: { slug: i.data.slug }, props: { item: i } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const data = item.data;
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb">
+      <a href={base}>Forside</a> / <a href={`${base}assistent`}>Assistent</a> / {data.title}
+    </nav>
+
+    <section class="section" style="padding-top:1.25rem;">
+      <div class="detail-hero">
+        <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem;">
+          <span class="badge badge--cat">{data.category}</span>
+          {(data.dataLevel || []).map(dl => {
+            const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
+            return <span class={`dot ${cls}`} title={dl} aria-label={dl}></span>;
+          })}
+        </div>
+        <h1 style="font-size:1.6rem;font-weight:800;">{data.title}</h1>
+        <div class="detail-meta-grid">
+          <div>
+            <div class="field-label">Verktøy</div>
+            <div style="font-weight:600;font-size:.95rem;">{(data.applications || []).join(', ') || '-'}</div>
+          </div>
+          <div>
+            <div class="field-label">Målgruppe</div>
+            <div style="font-weight:600;font-size:.95rem;">{(data.roles || []).join(', ') || 'Alle'}</div>
+          </div>
+          <div>
+            <div class="field-label">Datanivå</div>
+            <div class="level-dots">{(data.dataLevel || []).map(dl => {
+              const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
+              return <span class={`dot ${cls}`} title={dl} aria-label={dl}></span>;
+            })}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-content" id="detail-content">
+        <Content />
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <a href={`${base}assistent`} class="btn btn--ghost">← Tilbake til oversikt</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script is:inline>
+    const pre = document.querySelector('#detail-content pre');
+    if (pre) {
+      const wrap = document.createElement('div');
+      wrap.className = 'prompt-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = 'Kopier';
+      btn.addEventListener('click', () => {
+        const text = pre.textContent;
+        const done = () => {
+          const t = document.getElementById('toast');
+          t.textContent = 'Prompt kopiert til utklippstavlen';
+          t.classList.add('is-visible');
+          setTimeout(() => t.classList.remove('is-visible'), 2400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, () => {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+      wrap.appendChild(btn);
+    }
+  </script>
+</Layout>

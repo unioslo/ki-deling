@@ -12,26 +12,34 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href={`${base}css/styles.css`} />
+  <link rel="agent-skills" type="application/json" href={`${base}.well-known/agent-skills/index.json`} />
 </head>
 <body>
+  <a class="skip-link" href="#hovedinnhold">Hopp til hovedinnhold</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href={base}>
         <span class="brand__mark">KI</span>
         <span>UiOs KI delings- og kompetanseplattform</span>
       </a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Meny">☰</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Meny" aria-expanded="false" aria-controls="site-nav">☰</button>
       <nav class="site-nav" id="site-nav">
         <a href={base} class={Astro.url.pathname === base ? 'is-active' : ''}>Forside</a>
         <a href={`${base}ki-fasilitering`} class={Astro.url.pathname.startsWith(`${base}ki-fasilitering`) ? 'is-active' : ''}>KI-fasilitering</a>
         <a href={`${base}kompetansematrise`} class={Astro.url.pathname.startsWith(`${base}kompetansematrise`) ? 'is-active' : ''}>Kompetansematrise</a>
-        <a href={`${base}usecases`} class={Astro.url.pathname.startsWith(`${base}usecases`) ? 'is-active' : ''}>Praktisk bruk</a>
-        <a href={`${base}ki-agenter`} class={Astro.url.pathname.startsWith(`${base}ki-agenter`) ? 'is-active' : ''}>KI-agenter</a>
+        <a href={`${base}usecases`} class={Astro.url.pathname.startsWith(`${base}usecases`) ? 'is-active' : ''}>Bruksområder</a>
+        <a href={`${base}assistent`} class={Astro.url.pathname.startsWith(`${base}assistent`) ? 'is-active' : ''}>Assistent</a>
+        <a href={`${base}ki-agenter`} class={Astro.url.pathname.startsWith(`${base}ki-agenter`) ? 'is-active' : ''}>Agent-skills</a>
+        <span class="site-nav__separator" aria-hidden="true"></span>
+        <a href={`${base}developer-agent-skills`} class={Astro.url.pathname.startsWith(`${base}developer-agent-skills`) ? 'is-active' : ''}>Utvikler Agent-skills</a>
+        <a href={`${base}skills`} class={Astro.url.pathname.startsWith(`${base}skills`) ? 'is-active' : ''}>Agent Skills</a>
       </nav>
     </div>
   </header>
 
-  <slot />
+  <div id="hovedinnhold" tabindex="-1">
+    <slot />
+  </div>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -45,8 +53,17 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     const toggle = document.getElementById('nav-toggle');
     const nav = document.getElementById('site-nav');
     if (toggle && nav) {
-      toggle.addEventListener('click', () => nav.classList.toggle('is-open'));
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
     }
+    // Skip link: move focus to the content region
+    document.querySelector('.skip-link')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById('hovedinnhold');
+      if (target) { target.focus(); target.scrollIntoView(); }
+    });
   </script>
 </body>
 </html>

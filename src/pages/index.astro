@@ -11,14 +11,8 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       <p>
         En samlet inngang til arbeidet med kunstig intelligens ved Universitetet i Oslo.
         Her finner du bakgrunnen for strategien, konkrete bruksområder du kan ta i bruk med en gang,
-        en oversikt over godkjente KI-verktøy og retningslinjene du må følge.
+        og en oversikt over kompetansenivåer og ferdigheter.
       </p>
-      <div class="hero__meta">
-        <span class="badge badge--neutral">Arbeidsgrupper</span>
-        <span class="badge badge--neutral">Kompetansenivåer</span>
-        <span class="badge badge--neutral">15 bruksområder</span>
-        <span class="badge badge--neutral">Godkjente verktøy</span>
-      </div>
     </div>
   </section>
 
@@ -45,43 +39,36 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <span class="nav-card__cta">Se kompetansenivåene →</span>
       </a>
 
-      <a class="nav-card" href={`${base}usecases`}>
+      <div class="nav-card nav-card--wide">
         <div class="nav-card__icon">🧰</div>
         <h3>Praktisk bruk</h3>
         <p>
-          Konkrete bruksområder for KI i arbeidshverdagen – med fremgangsmåte og ferdige
-          prompter. Filtrer på verktøy, type oppgave og datanivå.
+          Kom i gang med KI i arbeidshverdagen. Utforsk beskrivelser av hvordan KI kan brukes,
+          kopier ferdiglagde prompter, eller se nedlastbare ferdigheter for utviklerverktøy.
         </p>
-        <span class="nav-card__cta">Utforsk bruksområder →</span>
-      </a>
-
-      <a class="nav-card" href={`${base}ki-agenter`}>
-        <div class="nav-card__icon">🤖</div>
-        <h3>KI-agenter</h3>
-        <p>
-          Trygg start med agenter som utfører oppgaver i flere steg. En forsiktig vei inn –
-          onboarding, fallgruver, UiOs risikonivåer og graderte bruksområder fra nybegynner til avansert.
-        </p>
-        <span class="nav-card__cta">Kom trygt i gang →</span>
-      </a>
-
-      <div class="nav-card nav-card--wide" style="background: var(--surface-2);">
-        <h3 style="margin-bottom:1rem;">Verktøy og retningslinjer</h3>
-        <div class="subcards">
-          <a class="nav-card nav-card--sub" href={`${base}ki-verktoy`}>
-            <div class="nav-card__icon">🛠️</div>
+        <div class="subcards" style="margin-top: 1.25rem;">
+          <a class="nav-card nav-card--sub" href={`${base}usecases`}>
+            <div class="nav-card__icon">📖</div>
             <div>
-              <h3 style="font-size:1.1rem;">KI-verktøy</h3>
-              <p>Oversikt over godkjente KI-verktøy ved UiO – hva de passer til og hvilke datanivå de støtter.</p>
-              <span class="nav-card__cta">Se verktøytabell →</span>
+              <h3 style="font-size:1.1rem;">Bruksområder</h3>
+              <p>Hvordan KI kan brukes i daglig arbeid — enkle beskrivelser av muligheter, verktøy og fremgangsmåte.</p>
+              <span class="nav-card__cta">Utforsk →</span>
             </div>
           </a>
-          <a class="nav-card nav-card--sub" href={`${base}ki-retningslinjer`}>
-            <div class="nav-card__icon">🛡️</div>
+          <a class="nav-card nav-card--sub" href={`${base}assistent`}>
+            <div class="nav-card__icon">💬</div>
             <div>
-              <h3 style="font-size:1.1rem;">KI-retningslinjer</h3>
-              <p>Datanivå (grønn, gul, rød, svart) og kjøreregler for trygg og ansvarlig bruk av KI.</p>
-              <span class="nav-card__cta">Les retningslinjene →</span>
+              <h3 style="font-size:1.1rem;">KI-assistent</h3>
+              <p>12 ferdiglagde prompter du kan kopiere og tilpasse — e-post, notater, Excel, oversetting og mer.</p>
+              <span class="nav-card__cta">Bla i prompter →</span>
+            </div>
+          </a>
+          <a class="nav-card nav-card--sub" href={`${base}ki-agenter`}>
+            <div class="nav-card__icon">🔧</div>
+            <div>
+              <h3 style="font-size:1.1rem;">Agent-skills</h3>
+              <p>38 nedlastbare prompt-ferdigheter for utviklerverktøy — arkitektur, sikkerhet, kodegenerering og testing.</p>
+              <span class="nav-card__cta">Se ferdigheter →</span>
             </div>
           </a>
         </div>

@@ -7,6 +7,10 @@ dist/
 # Generated skill zips (recreated on every build via prebuild)
 public/skills-downloads/
 
+# Generated Agent Skills discovery artifacts (recreated on every build)
+public/skills/
+public/.well-known/
+
 # Astro cache
 .astro/
 

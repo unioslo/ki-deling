@@ -29,14 +29,14 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 
 <Layout>
   <main class="container">
-    <nav class="breadcrumb"><a href={base}>Forside</a> / Praktisk bruk</nav>
+    <nav class="breadcrumb"><a href={base}>Forside</a> / Bruksområder</nav>
 
     <section class="section" style="padding-top:1.25rem;">
-      <p class="eyebrow">Praktisk bruk</p>
+      <p class="eyebrow">Bruksområder</p>
       <h1>Bruksområder for KI i arbeidshverdagen</h1>
       <p class="section-lead">
-        Hvert kort er et konkret forslag til hvordan KI kan brukes, med anbefalt verktøy, fremgangsmåte
-        og et eksempel på prompt du kan kopiere og tilpasse. Filtrer på verktøy, type oppgave og datanivå.
+        Ett overblikk over hvordan kunstig intelligens kan brukes i daglig arbeid.
+        Hvert kort forklarer muligheten, passende verktøy og fremgangsmåte.
       </p>
 
       <div class="banner" style="margin:1.5rem 0;">
@@ -46,7 +46,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 
       <div class="toolbar">
         <div class="search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="search" placeholder="Søk etter oppgave, verktøy eller nøkkelord …" aria-label="Søk" />
         </div>
         <div class="filter-row" id="filter-verktoy"><span class="filter-row__label">Verktøy</span></div>
@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       </div>
 
       <div class="result-meta">
-        <span id="result-count"></span>
+        <span id="result-count" role="status" aria-live="polite"></span>
         <button class="link-btn" id="reset-filters" hidden>Nullstill filtre</button>
       </div>
 
@@ -87,7 +87,6 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
               </div>
               <div class="usecase-card__actions">
                 <button class="btn btn--ghost" data-action="open" data-slug={d.slug}>Veiledning</button>
-                <button class="btn btn--primary" data-action="copy" data-prompt={prompt} disabled={!prompt}>Kopier prompt</button>
               </div>
             </article>
           );
@@ -107,7 +106,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         })}
       </div>
       <!-- Modal -->
-      <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
         <div class="modal">
           <div class="modal__head">
             <div>
@@ -121,13 +120,10 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
             <a href="#" id="modal-link" class="link-btn">Åpne i egen side →</a>
             <div style="display:flex;gap:.5rem;">
               <button class="btn btn--ghost" id="modal-close-2">Lukk</button>
-              <button class="btn btn--primary" id="modal-copy">Kopier prompt</button>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="toast" id="toast"></div>
 
       <div class="empty-state" id="no-results" style="display:none;">
         Ingen bruksområder matcher filtrene dine.<br>Prøv å nullstille filtrene.
@@ -185,38 +181,27 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       if (card && card.dataset.category) bh += '<span class="badge badge--cat">' + card.dataset.category + '</span>';
       if (card) JSON.parse(card.dataset.datalevels || '[]').forEach(dl => {
         const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
-        bh += '<span class="dot ' + cls + '" title="' + dl + '" aria-label="' + dl + '"></span>';
+        bh += '<span class="dot ' + cls + '" role="img" aria-label="Datanivå: ' + dl + '"></span>';
       });
       document.getElementById('modal-badges').innerHTML = bh;
       const body = document.getElementById('modal-body');
       body.innerHTML = '';
       body.appendChild(tpl.content.cloneNode(true));
       document.getElementById('modal-link').href = window.__BASE_URL__ + 'usecases/' + slug;
-      document.getElementById('modal-overlay').classList.add('is-open');
+      const overlay = document.getElementById('modal-overlay');
+      lastFocused = document.activeElement;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      document.getElementById('modal-close').focus();
     }
+    let lastFocused = null;
     function closeModal() {
-      document.getElementById('modal-overlay').classList.remove('is-open');
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('is-visible');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-visible'), 2400);
-    }
-    function copyPrompt(text) {
-      if (!text) return;
-      const done = () => showToast('Prompt kopiert til utklippstavlen');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, () => fbCopy(text, done));
-      } else { fbCopy(text, done); }
-    }
-    function fbCopy(text, done) {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) {}
-      document.body.removeChild(ta);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
     }
 
     buildFilters('filter-verktoy', apps, 'verktoy');
@@ -227,15 +212,9 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     document.getElementById('grid').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]'); if (!btn) return;
       if (btn.dataset.action === 'open') openModal(btn.dataset.slug);
-      if (btn.dataset.action === 'copy') copyPrompt(btn.dataset.prompt);
     });
     document.getElementById('modal-close').addEventListener('click', closeModal);
     document.getElementById('modal-close-2').addEventListener('click', closeModal);
-    document.getElementById('modal-copy').addEventListener('click', () => {
-      const tpl = document.querySelector('#modal-body .detail-content');
-      const pre = tpl ? tpl.querySelector('pre') : null;
-      if (pre) copyPrompt(pre.textContent);
-    });
     document.getElementById('modal-overlay').addEventListener('click', (e) => { if (e.target === document.getElementById('modal-overlay')) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
     document.getElementById('reset-filters').addEventListener('click', () => {

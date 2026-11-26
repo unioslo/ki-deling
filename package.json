@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "astro dev",
     "prebuild": "node scripts/zip-skills.cjs",
-    "build": "astro build"
+    "build": "node scripts/build-skills-index.mjs && astro build"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
