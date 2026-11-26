@@ -30,18 +30,6 @@ const assistent = defineCollection({
   }),
 });
 
-const agents = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/agents" }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    niva: z.string(),
-    risikoNiva: z.number(),
-    teknisk: z.string(),
-    verktoy: z.string(),
-  }),
-});
-
 const skills = defineCollection({
   loader: glob({ pattern: "**/SKILL.md", base: "./skills" }),
   schema: z.object({
@@ -73,7 +61,6 @@ const guides = defineCollection({
 export const collections = {
   usecases,
   assistent,
-  agents,
   skills,
   guides,
 };
