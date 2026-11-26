@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://unioslo.github.io',
-  base: '/ki-deling-it-avdelingen',
+  site: 'https://effective-adventure-qq2885j.pages.github.io',
+  base: '/',
   output: 'static',
 });
