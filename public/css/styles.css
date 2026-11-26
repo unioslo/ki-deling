@@ -457,33 +457,47 @@ blockquote p:last-child { margin-bottom: 0; }
 
 .usecase-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
 }
 .usecase-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 1.5rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
 }
 .usecase-card:hover { box-shadow: var(--shadow-md); border-color: #cfcfdb; transform: translateY(-2px); }
-.usecase-card__badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.7rem; }
-.usecase-card h3 { font-size: 1.08rem; }
-.usecase-card__desc { color: var(--ink-soft); font-size: 0.9rem; margin: 0.5rem 0 0.9rem; flex: 1; }
+.usecase-card__badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+.usecase-card h3 {
+  font-size: 1.12rem;
+  line-height: 1.45;
+  margin: 0 0 0.85rem;
+}
+.usecase-card__desc {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 1.25rem;
+  flex: 1;
+}
 .usecase-card__meta {
-  font-size: 0.82rem; color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
   border-top: 1px solid var(--line);
-  padding-top: 0.75rem;
-  display: flex; flex-direction: column; gap: 0.25rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 .usecase-card__meta strong { color: var(--ink-soft); }
-.usecase-card__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.usecase-card__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.1rem; }
 .usecase-card__actions .btn,
-.usecase-card__actions a.btn { flex: 1 1 8rem; padding: 0.5rem 0.75rem; font-size: 0.85rem; text-align: center; }
+.usecase-card__actions a.btn { flex: 1 1 9rem; padding: 0.7rem 0.9rem; font-size: 0.9rem; text-align: center; }
 
 .empty-state {
   grid-column: 1 / -1;

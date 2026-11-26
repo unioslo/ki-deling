@@ -238,7 +238,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
   .phase li { margin-bottom: 0.4rem; }
   .a3-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 1rem;
     margin: 1rem 0;
   }
@@ -250,12 +250,13 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
   }
   .a3-card summary {
     cursor: pointer;
-    padding: 1rem;
+    padding: 1rem 1rem 0.85rem;
     font-weight: 600;
     list-style: none;
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    line-height: 1.45;
   }
   .a3-card summary::-webkit-details-marker { display: none; }
   .a3-num {
@@ -272,13 +273,41 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     flex-shrink: 0;
   }
   .a3-body {
+    position: relative;
     padding: 0 1rem 1rem;
     font-size: 0.95rem;
     line-height: 1.5;
     color: var(--text);
   }
-  .a3-body p { margin-bottom: 0.5rem; }
-  @media (max-width: 640px) {
-    .a3-grid { grid-template-columns: 1fr; }
+  .a3-body > :first-child { margin-top: 0.15rem; }
+  .a3-body p { margin-bottom: 0.7rem; }
+  .a3-body h3 {
+    margin: 1.25rem 0 0.8rem;
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+  .a3-body ul,
+  .a3-body ol {
+    margin: 0.7rem 0 0.9rem;
+    padding-left: 1.2rem;
+  }
+  .a3-body li {
+    margin-bottom: 0.45rem;
+    padding-left: 0.1rem;
+  }
+  .a3-card:not([open]) .a3-body {
+    max-height: 8.5rem;
+    overflow: hidden;
+    padding-bottom: 2.5rem;
+  }
+  .a3-card:not([open]) .a3-body::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4rem;
+    background: linear-gradient(to bottom, rgba(247, 248, 251, 0), var(--surface-2));
+    pointer-events: none;
   }
 </style>

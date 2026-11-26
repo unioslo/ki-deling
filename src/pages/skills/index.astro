@@ -26,18 +26,18 @@ const rendered = await Promise.all(
         filtre og installasjonskommandoer.
       </p>
 
-      <div class="usecase-grid" style="margin-top:1.5rem;">
+      <div class="skills-grid">
         {rendered.map(({ item }) => {
           const d = item.data;
           return (
-            <a class="usecase-card" href={`${base}skills/${d.slug}`}>
-              <div class="usecase-card__badges">
+            <a class="skill-card" href={`${base}skills/${d.slug}`}>
+              <div class="skill-card__badges">
                 {d.license && <span class="badge badge--platform">{d.license}</span>}
                 <span class="badge badge--technical">SKILL.md</span>
               </div>
               <h3>{d.name}</h3>
-              <p class="usecase-card__desc">{d.description}</p>
-              <div class="usecase-card__meta">
+              <p class="skill-card__desc">{d.description}</p>
+              <div class="skill-card__meta">
                 <div><strong>Installér:</strong> <code>npx skills add unioslo/ki-deling-it-avdelingen --skill {d.slug}</code></div>
               </div>
             </a>
@@ -47,7 +47,57 @@ const rendered = await Promise.all(
     </section>
   </main>
   <style>
-    a.usecase-card { text-decoration: none; color: inherit; }
-    a.usecase-card code { font-size: 0.78rem; word-break: break-all; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+    a.skill-card {
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    a.skill-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #cfcfdb;
+      transform: translateY(-2px);
+    }
+    .skill-card__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .skill-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.45;
+      margin: 0 0 0.9rem;
+    }
+    .skill-card__desc {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin: 0 0 1.25rem;
+      flex: 1;
+    }
+    .skill-card__meta {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .skill-card code {
+      font-size: 0.82rem;
+      word-break: break-word;
+    }
   </style>
 </Layout>
