@@ -177,18 +177,22 @@ img { max-width: 100%; }
 .btn--ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
 .btn--ghost:hover { background: var(--surface-2); }
 
-/* Status dots (circular, text-only via tooltip) */
+/* Status dots (circular indicators with tooltip) */
 .dot {
   display: inline-block;
-  width: 0.65rem;
-  height: 0.65rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  min-width: 0.75rem;
+  min-height: 0.75rem;
   border-radius: 50%;
   flex-shrink: 0;
+  border: 1.5px solid rgba(0,0,0,0.18);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
 }
-.dot--green { background: #2d6942; }
-.dot--yellow { background: #fbe85b; }
-.dot--red { background: #da3f40; }
-.dot--black { background: #1f2937; }
+.dot--green { background: #22c55e; }
+.dot--yellow { background: #eab308; }
+.dot--red { background: #ef4444; }
+.dot--black { background: #374151; }
 .dot--neutral { background: var(--muted); }
 
 /* Level badge group */
@@ -361,9 +365,12 @@ img { max-width: 100%; }
 }
 .chip:hover { border-color: #c7c7d4; }
 .chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
-.chip[data-value="Grønn"].is-active { background: #2d6942; border-color: #2d6942; }
-.chip[data-value="Gul"].is-active { background: #fbe85b; border-color: #fbe85b; color: #3d2e00; }
-.chip[data-value="Rød"].is-active { background: #da3f40; border-color: #da3f40; }
+.chip[data-value="Grønn"] { border-left: 3px solid #22c55e; padding-left: 0.65rem; }
+.chip[data-value="Gul"]   { border-left: 3px solid #eab308; padding-left: 0.65rem; }
+.chip[data-value="Rød"]   { border-left: 3px solid #ef4444; padding-left: 0.65rem; }
+.chip[data-value="Grønn"].is-active { background: #22c55e; border-color: #22c55e; color: #fff; }
+.chip[data-value="Gul"].is-active   { background: #eab308; border-color: #eab308; color: #3d2e00; }
+.chip[data-value="Rød"].is-active   { background: #ef4444; border-color: #ef4444; }
 
 .result-meta {
   display: flex; justify-content: space-between; align-items: center;
