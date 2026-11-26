@@ -26,7 +26,6 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       <nav class="site-nav" id="site-nav">
         <a href={base} class={Astro.url.pathname === base ? 'is-active' : ''}>Forside</a>
         <a href={`${base}ki-fasilitering`} class={Astro.url.pathname.startsWith(`${base}ki-fasilitering`) ? 'is-active' : ''}>KI-fasilitering</a>
-        <a href={`${base}kompetansematrise`} class={Astro.url.pathname.startsWith(`${base}kompetansematrise`) ? 'is-active' : ''}>Kompetansematrise</a>
         <a href={`${base}usecases`} class={Astro.url.pathname.startsWith(`${base}usecases`) ? 'is-active' : ''}>Bruksområder</a>
         <a href={`${base}assistent`} class={Astro.url.pathname.startsWith(`${base}assistent`) ? 'is-active' : ''}>Assistent</a>
         <a href={`${base}ki-agenter`} class={Astro.url.pathname.startsWith(`${base}ki-agenter`) ? 'is-active' : ''}>Agent-skills</a>
