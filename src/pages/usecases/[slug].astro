@@ -24,8 +24,8 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem;">
           <span class="badge badge--cat">{data.category}</span>
           {(data.dataLevel || []).map(dl => {
-            const cls = dl === 'Grønn' ? 'badge--green' : dl === 'Gul' ? 'badge--yellow' : dl === 'Rød' ? 'badge--red' : 'badge--neutral';
-            return <span class={`badge ${cls}`}>{dl}</span>;
+            const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
+            return <span class={`dot ${cls}`} title={dl} aria-label={dl}></span>;
           })}
         </div>
         <h1 style="font-size:1.6rem;font-weight:800;">{data.title}</h1>
@@ -40,7 +40,10 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
           </div>
           <div>
             <div class="field-label">Datanivå</div>
-            <div style="font-weight:600;font-size:.95rem;">{(data.dataLevel || []).join(', ') || '-'}</div>
+            <div class="level-dots">{(data.dataLevel || []).map(dl => {
+              const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
+              return <span class={`dot ${cls}`} title={dl} aria-label={dl}></span>;
+            })}</div>
           </div>
         </div>
       </div>

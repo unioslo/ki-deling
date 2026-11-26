@@ -177,7 +177,29 @@ img { max-width: 100%; }
 .btn--ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
 .btn--ghost:hover { background: var(--surface-2); }
 
+/* Status dots (circular, text-only via tooltip) */
+.dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot--green { background: #2d6942; }
+.dot--yellow { background: #fbe85b; }
+.dot--red { background: #da3f40; }
+.dot--black { background: #1f2937; }
+.dot--neutral { background: var(--muted); }
+
+/* Level badge group */
+.level-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 /* ------------------------------------------------------------- Badges ---- */
+
 .badge {
   display: inline-flex;
   align-items: center;
