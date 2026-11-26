@@ -1,5 +1,0 @@
----
-title: Programmering
----
-
-# Programmering
