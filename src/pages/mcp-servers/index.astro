@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const servers = await getCollection("mcpServers");
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb"><a href={base}>Forside</a> / MCP-servers</nav>
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">MCP</p>
+      <h1>MCP-servers ved UiO</h1>
+      <p class="section-lead">
+        Oversikt over MCP-servers som eksponerer API-er og data for KI-agenter.
+      </p>
+
+      <div class="usecase-grid">
+        {servers.map(({ data }) => (
+          <article class="usecase-card">
+            <h3>{data.name}</h3>
+            <p class="usecase-card__desc">{data.description}</p>
+            <div class="usecase-card__meta">
+              {data.repo && <div><strong>Repo:</strong> <a href={data.repo}>{data.repo}</a></div>}
+              {data.endpoint && <div><strong>Endpoint:</strong> <a href={data.endpoint}>{data.endpoint}</a></div>}
+              {data.tags && <div><strong>Tags:</strong> {data.tags.join(", ")}</div>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

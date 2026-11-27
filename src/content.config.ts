@@ -48,6 +48,20 @@ const skills = defineCollection({
   }),
 });
 
+
+const mcpServers = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/mcp-servers" }),
+  schema: z.object({
+    name: z.string(),
+    id: z.string(),          // e.g. "uio-nettskjema"
+    description: z.string(),
+    repo: z.string().url().optional(),  // optional Git repo URL
+    endpoint: z.string().url().optional(), // MCP endpoint or docs URL
+    tags: z.array(z.string()).optional(),
+  }),
+});
+
+
 const guides = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
   schema: z.object({
@@ -63,4 +77,5 @@ export const collections = {
   assistent,
   skills,
   guides,
+  mcpServers
 };
