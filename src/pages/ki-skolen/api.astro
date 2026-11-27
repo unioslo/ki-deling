@@ -1,0 +1,24 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb"><a href={base}>Forside</a> / <a href={`${base}ki-skolen`}>KI-skolen</a> / API</nav>
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">KI-skolen</p>
+      <h1>API</h1>
+      <p class="section-lead">
+        Dummy-side for API-er som brukes sammen med KI, for eksempel Nettskjema API eller andre tjenester ved UiO.
+        Her kan vi senere legge inn veiledning for hvordan agenter og assistenter integreres mot disse API-ene.
+      </p>
+
+      <p>
+        For et konkret eksempel på hvordan en skill kapsler inn Nettskjema API, se ferdigheten
+        <a href={`${base}skills/nettskjema-api`}>Nettskjema API skill</a>.
+      </p>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,25 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb"><a href={base}>Forside</a> / <a href={`${base}ki-skolen`}>KI-skolen</a> / Assistenter</nav>
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">KI-skolen</p>
+      <h1>Assistenter</h1>
+      <p class="section-lead">
+        Dummy-side for KI-assistenter i KI-skolen. Her kan vi senere legge inn veiledning for hvordan du bygger,
+        konfigurerer og bruker KI-assistenter i praksis.
+      </p>
+
+      <p>
+        Foreløpig peker den praktiske oversikten over eksempler og bruksområder til siden
+        <a href={`${base}assistent`}>Assistent</a>, som er den operative katalogen med ferdige oppsett og
+        bruksanvisninger.
+      </p>
+    </section>
+  </main>
+</Layout>

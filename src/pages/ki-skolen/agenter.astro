@@ -1,0 +1,25 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb"><a href={base}>Forside</a> / <a href={`${base}ki-skolen`}>KI-skolen</a> / Agenter</nav>
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">KI-skolen</p>
+      <h1>Agenter</h1>
+      <p class="section-lead">
+        Dummy-side for KI-agenter. Her kan vi senere beskrive hva en agent er, hvordan den skiller seg fra
+        assistenter, og hvordan agent-skills brukes til å gi agentene nye ferdigheter.
+      </p>
+
+      <p>
+        For konkrete agent-skills kan du bruke katalogen
+        <a href={`${base}ki-agenter`}>Agent-skills</a> for kontor og læring, og
+        <a href={`${base}developer-agent-skills`}>Utvikler Agent-skills</a> for tekniske ferdigheter.
+      </p>
+    </section>
+  </main>
+</Layout>

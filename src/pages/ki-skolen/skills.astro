@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb"><a href={base}>Forside</a> / <a href={`${base}ki-skolen`}>KI-skolen</a> / Skills</nav>
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">KI-skolen</p>
+      <h1>Skills</h1>
+      <p class="section-lead">
+        Dummy-side for å forklare hva en skill er, og hvordan Agent Skills Open Standard brukes til å pakke og
+        publisere ferdigheter som agenter kan oppdage automatisk.
+      </p>
+
+      <p>
+        For den tekniske oversikten over publiserte skills kan du bruke siden
+        <a href={`${base}skills`}>Agent Skills (standard-oversikt)</a>, og katalogene for praktisk bruk ligger
+        under <a href={`${base}ki-agenter`}>Agent-skills</a> og
+        <a href={`${base}developer-agent-skills`}>Utvikler Agent-skills</a>.
+      </p>
+    </section>
+  </main>
+</Layout>

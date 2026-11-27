@@ -1,0 +1,59 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb"><a href={base}>Forside</a> / Praktisk bruk</nav>
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">Praktisk bruk</p>
+      <h1>Praktisk bruk av KI i arbeidshverdagen</h1>
+      <p class="section-lead">
+        Her samler vi bruksområder, KI-assistenter og agent-skills som du kan ta i bruk i praksis. Denne forsiden
+        gir bare en oversikt – hver del har sin egen underside.
+      </p>
+
+      <div class="cards" style="margin-top:1.5rem;">
+        <a class="nav-card" href={`${base}praktisk-bruk/bruksomrader`}>
+          <div class="nav-card__icon">📋</div>
+          <h3>Bruksområder</h3>
+          <p>
+            Utforsk konkrete bruksområder for KI i arbeidshverdagen – med verktøy, datanivå og forslag til
+            fremgangsmåte.
+          </p>
+          <span class="nav-card__cta">Gå til bruksområder →</span>
+        </a>
+
+        <a class="nav-card" href={`${base}praktisk-bruk/ki-assistenter`}>
+          <div class="nav-card__icon">🧑‍💻</div>
+          <h3>KI-assistenter</h3>
+          <p>
+            Tilgjengelige KI-assistenter du kan kopiere og bruke – med oppsett, datanivå og anbefalt bruk.
+          </p>
+          <span class="nav-card__cta">Gå til KI-assistenter →</span>
+        </a>
+
+        <a class="nav-card" href={`${base}praktisk-bruk/agent-skills`}>
+          <div class="nav-card__icon">🧩</div>
+          <h3>Agent-skills</h3>
+          <p>
+            Ferdigheter for agenter – både for kontor/læring og for utviklere. Her finner du ferdigheter som kan
+            installeres direkte.
+          </p>
+          <span class="nav-card__cta">Gå til Agent-skills →</span>
+        </a>
+      </div>
+
+      <p>
+        For å unngå å endre eksisterende adresser peker undersidene til de nåværende katalogene:
+        Bruksområder (
+        <a href={`${base}usecases`}>/usecases</a>), Assistent (
+        <a href={`${base}assistent`}>/assistent</a>) og Agent-skills (
+        <a href={`${base}ki-agenter`}>/ki-agenter</a> og
+        <a href={`${base}developer-agent-skills`}>/developer-agent-skills</a>).
+      </p>
+    </section>
+  </main>
+</Layout>
