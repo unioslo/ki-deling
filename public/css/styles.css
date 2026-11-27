@@ -495,6 +495,21 @@ blockquote p:last-child { margin-bottom: 0; }
   gap: 0.5rem;
 }
 .usecase-card__meta strong { color: var(--ink-soft); }
+.usecase-card__meta code {
+  font-size: 0.8rem;
+  word-break: break-word;
+}
+.usecase-card__tech-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.usecase-card__tech-links a {
+  color: var(--uio-red);
+  text-decoration: none;
+}
+.usecase-card__tech-links a:hover { text-decoration: underline; }
 .usecase-card__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.1rem; }
 .usecase-card__actions .btn,
 .usecase-card__actions a.btn { flex: 1 1 9rem; padding: 0.7rem 0.9rem; font-size: 0.9rem; text-align: center; }

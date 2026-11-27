@@ -127,6 +127,12 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
               <p class="usecase-card__desc">{d.description}</p>
               <div class="usecase-card__meta">
                 <div><strong>Tags:</strong> {(d.tags || []).join(', ')}</div>
+                <div><strong>Installer:</strong> <code>npx skills add unioslo/ki-deling --skill {d.slug}</code></div>
+                <div class="usecase-card__tech-links">
+                  <a href={`${base}skills/${d.slug}`}>Teknisk visning</a>
+                  <span aria-hidden="true">·</span>
+                  <a href={`${base}skills/${d.slug}/SKILL.md`} target="_blank" rel="noopener">SKILL.md</a>
+                </div>
               </div>
               <div class="usecase-card__actions">
                 {guideMap[d.slug] && <button class="btn btn--primary" data-action="open-guide" data-slug={d.slug}>1. 🔧 Oppsett</button>}

@@ -31,7 +31,6 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <a href={`${base}ki-agenter`} class={Astro.url.pathname.startsWith(`${base}ki-agenter`) ? 'is-active' : ''}>Agent-skills</a>
         <span class="site-nav__separator" aria-hidden="true"></span>
         <a href={`${base}developer-agent-skills`} class={Astro.url.pathname.startsWith(`${base}developer-agent-skills`) ? 'is-active' : ''}>Utvikler Agent-skills</a>
-        <a href={`${base}skills`} class={Astro.url.pathname.startsWith(`${base}skills`) ? 'is-active' : ''}>Agent Skills</a>
       </nav>
     </div>
   </header>
