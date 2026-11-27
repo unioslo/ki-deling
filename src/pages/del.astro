@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+
+<Layout>
+  <main class="container">
+    <nav class="breadcrumb"><a href={base}>Forside</a> / Del</nav>
+
+    <section class="section" style="padding-top:1.25rem;max-width:720px;">
+      <p class="eyebrow">Del erfaringer</p>
+      <h1>Del bruksområder, assistenter og skills</h1>
+      <p class="section-lead">
+        Her kan du dele egne bruksområder for KI, beskrivelser av assistenter du bruker, og forslag til nye
+        agent-skills som kan være nyttige for andre ved UiO.
+      </p>
+
+      <p>
+        Vi bruker Nettskjema til å samle inn forslag og erfaringer. Trykk på lenken under for å åpne skjemaet i en
+        egen fane.
+      </p>
+
+      <p style="margin-top:1rem;">
+        <a class="btn btn--primary" href="https://nettskjema.no/a/ki-deling" target="_blank" rel="noopener">
+          Gå til Nettskjema for deling
+        </a>
+      </p>
+
+      <p style="margin-top:1.5rem;font-size:0.9rem;color:var(--muted);">
+        Skjemaet kan brukes til å foreslå nye brukstilfeller, beskrive hvordan du har satt opp en assistent,
+        eller sende inn utkast til agent-skills. Bidragene kan bli brukt til å oppdatere katalogene for
+        Bruksområder, KI-assistent og Agent-skills.
+      </p>
+    </section>
+  </main>
+</Layout>
