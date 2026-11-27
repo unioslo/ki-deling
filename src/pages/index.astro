@@ -6,8 +6,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 <Layout>
   <section class="hero">
     <div class="hero__inner">
-      <p class="eyebrow">KI-kompetanse ved UiO</p>
-      <h1>Kunstig intelligens – fra strategi til praktisk bruk</h1>
+      <h1>Kunstig intelligens på UiO</h1>
       <p>
         Velkommen til UiO sin KI delings- og kompetanseplattform. Her finner du nyttige bruksområder for KI i ditt arbeid, du finner eksempler på assistenter som du kan kopiere og bruke, og skills til dine agenter. 
 
@@ -57,6 +56,18 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 
     </div>
     <br><br>
+
+    <a class="nav-card" href={`${base}ki-skolen`}>
+  <div class="nav-card__icon">🎓</div>
+  <h3>KI-skolen</h3>
+  <p>
+    Læringssti for KI ved UiO – introduksjon til assistenter, agenter, skills, API-er og KI-modeller.
+  </p>
+  <span class="nav-card__cta">Gå til KI-skolen →</span>
+</a>
+
+
+<br><br>
 
     <a class="nav-card" nav-card--wide href={`${base}ki-fasilitering`}>
         <div class="nav-card__icon">🎤</div>
