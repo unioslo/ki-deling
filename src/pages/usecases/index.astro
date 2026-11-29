@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       </div>
 
       <div class="result-meta">
-        <span id="result-count" role="status" aria-live="polite"></span>
+        <span id="result-count"></span>
         <button class="link-btn" id="reset-filters" hidden>Nullstill filtre</button>
       </div>
 
@@ -181,27 +181,19 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       if (card && card.dataset.category) bh += '<span class="badge badge--cat">' + card.dataset.category + '</span>';
       if (card) JSON.parse(card.dataset.datalevels || '[]').forEach(dl => {
         const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
-        bh += '<span class="dot ' + cls + '" role="img" aria-label="Datanivå: ' + dl + '"></span>';
+        bh += '<span class="dot ' + cls + '" title="' + dl + '" aria-label="' + dl + '"></span>';
       });
       document.getElementById('modal-badges').innerHTML = bh;
       const body = document.getElementById('modal-body');
       body.innerHTML = '';
       body.appendChild(tpl.content.cloneNode(true));
       document.getElementById('modal-link').href = window.__BASE_URL__ + 'usecases/' + slug;
-      const overlay = document.getElementById('modal-overlay');
-      lastFocused = document.activeElement;
-      overlay.classList.add('is-open');
-      overlay.setAttribute('aria-hidden', 'false');
+      document.getElementById('modal-overlay').classList.add('is-open');
       document.body.style.overflow = 'hidden';
-      document.getElementById('modal-close').focus();
     }
-    let lastFocused = null;
     function closeModal() {
-      const overlay = document.getElementById('modal-overlay');
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
+      document.getElementById('modal-overlay').classList.remove('is-open');
       document.body.style.overflow = '';
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
     }
 
     buildFilters('filter-verktoy', apps, 'verktoy');
