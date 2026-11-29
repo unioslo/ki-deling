@@ -1,7 +1,7 @@
 ---
 title: Nettskjema API
 slug: nettskjema-api
-summary: Hvordan få tilgang til Nettskjema API v3 — OAuth 2.1-oppsett, API-nøkler, og forberedelser før du bruker ferdigheten.
+summary: "Hvordan få tilgang til Nettskjema API v3 — OAuth 2.1-oppsett, API-nøkler, og forberedelser før du bruker ferdigheten."
 tags:
   - oppsett
   - api
