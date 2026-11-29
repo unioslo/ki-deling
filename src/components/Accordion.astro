@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  open?: boolean;
+}
+
+const { title, open = false } = Astro.props;
+---
+
+<details class="accordion" open={open}>
+  <summary>{title}</summary>
+  <div class="accordion-content">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .accordion {
+    margin-block: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #dce3ed;
+    border-radius: 0.75rem;
+    background: #f8faff;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid #3459c7;
+    outline-offset: 4px;
+  }
+
+  .accordion-content {
+    padding-top: 0.75rem;
+  }
+</style>

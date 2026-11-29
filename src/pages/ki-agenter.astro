@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import ContentBrowser from "../components/ContentBrowser.astro";
+
 
 const DEV_DOMAINS = ["backend", "frontend", "auth", "platform", "observability", "testing"];
 const isDeveloperSkill = (data) => (data.workArea || []).includes("development");
@@ -35,9 +37,25 @@ const tagCounts = {};
 items.forEach(({item}) => { (item.data.tags || []).forEach(t => tagCounts[t] = (tagCounts[t] || 0) + 1); });
 const allTags = Object.entries(tagCounts).sort((a,b) => b[1] - a[1]).map(([t]) => t);
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+
+
+
+const filterConfig = {
+  domains: allDomains,
+  levels: allLevels,
+  technicalOptions: allTechnical,
+  purposes: allPurposes,
+  workAreas: allWorkAreas,
+  workAreaLabels,
+  tags: allTags,
+  tagCounts,
+};
+
 ---
 
 <Layout>
+
+<ContentBrowser config={filterConfig}>
   <main class="container">
     <nav class="breadcrumb"><a href={base}>Forside</a> / Agent-skills</nav>
 
@@ -59,34 +77,44 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
         <div class="search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="search" placeholder="Søk etter ferdighet, tag eller nøkkelord …" aria-label="Søk" />
-        </div>
+
         <div class="filter-row" id="filter-domain"><span class="filter-row__label">Domene</span></div>
         <div class="filter-row" id="filter-level"><span class="filter-row__label">Nivå</span></div>
         <div class="filter-row" id="filter-technical"><span class="filter-row__label">Type</span></div>
-        <div class="filter-row" id="filter-purpose"><span class="filter-row__label">Formål</span></div>
-        <div class="filter-row" id="filter-workarea">
-          <span class="filter-row__label">Arbeidsområde</span>
-          <div class="tag-dropdown">
-            <button class="tag-dropdown__trigger chip" id="workarea-trigger" type="button" aria-expanded="false" aria-controls="workarea-panel">Arbeidsområder &#9662;</button>
-            <div class="tag-dropdown__panel" id="workarea-panel">
-              <input type="text" class="tag-dropdown__search" id="workarea-search" placeholder="Søk i arbeidsområder…" />
-              <div class="tag-dropdown__list" id="workarea-list"></div>
-            </div>
-          </div>
-          <div class="tag-pills" id="workarea-pills"></div>
         </div>
-        <div class="filter-row" id="filter-tag">
-          <span class="filter-row__label">Tag</span>
-          <div class="tag-dropdown">
-            <button class="tag-dropdown__trigger chip" id="tag-trigger" type="button" aria-expanded="false" aria-controls="tag-panel">Tags &#9662;</button>
-            <div class="tag-dropdown__panel" id="tag-panel">
-              <input type="text" class="tag-dropdown__search" id="tag-search" placeholder="Søk i tags…" />
-              <div class="tag-dropdown__list" id="tag-list"></div>
+
+        {/* Toggle for advanced filters */}
+        <button class="link-btn toolbar__advanced-toggle" type="button" id="toggle-advanced">
+        Flere filtre
+        </button>
+
+        <div class="toolbar__advanced" id="toolbar-advanced">
+
+          <div class="filter-row" id="filter-purpose"><span class="filter-row__label">Formål</span></div>
+          <div class="filter-row" id="filter-workarea">
+            <span class="filter-row__label">Arbeidsområde</span>
+            <div class="tag-dropdown">
+              <button class="tag-dropdown__trigger chip" id="workarea-trigger" type="button" aria-expanded="false" aria-controls="workarea-panel">Arbeidsområder &#9662;</button>
+              <div class="tag-dropdown__panel" id="workarea-panel">
+                <input type="text" class="tag-dropdown__search" id="workarea-search" placeholder="Søk i arbeidsområder…" />
+                <div class="tag-dropdown__list" id="workarea-list"></div>
+              </div>
             </div>
+            <div class="tag-pills" id="workarea-pills"></div>
           </div>
-          <div class="tag-pills" id="tag-pills"></div>
+          <div class="filter-row" id="filter-tag">
+            <span class="filter-row__label">Tag</span>
+            <div class="tag-dropdown">
+              <button class="tag-dropdown__trigger chip" id="tag-trigger" type="button" aria-expanded="false" aria-controls="tag-panel">Tags &#9662;</button>
+              <div class="tag-dropdown__panel" id="tag-panel">
+                <input type="text" class="tag-dropdown__search" id="tag-search" placeholder="Søk i tags…" />
+                <div class="tag-dropdown__list" id="tag-list"></div>
+              </div>
+            </div>
+            <div class="tag-pills" id="tag-pills"></div>
+          </div>
         </div>
-      </div>
+        </div>
 
       <div class="result-meta">
         <span id="result-count" role="status" aria-live="polite"></span>
@@ -202,351 +230,5 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       </div>
     </section>
   </main>
-  <style>
-    .tag-dropdown { position: relative; display: inline-block; }
-    .tag-dropdown__trigger { cursor: pointer; user-select: none; }
-    .tag-dropdown__panel {
-      position: absolute; top: calc(100% + 6px); left: 0; z-index: 50;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: .5rem;
-      width: 280px; max-height: 360px; display: none; flex-direction: column;
-    }
-    .tag-dropdown__panel.is-open { display: flex; }
-    .tag-dropdown__search {
-      width: 100%; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 8px;
-      background: var(--surface-2); color: var(--ink); margin-bottom: .4rem; font-size: .85rem;
-    }
-    .tag-dropdown__list { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1px; }
-    .tag-dropdown__item {
-      display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem;
-      border-radius: 8px; cursor: pointer; font-size: .82rem; color: var(--ink-soft);
-    }
-    .tag-dropdown__item:hover { background: var(--surface-2); }
-    .tag-dropdown__item input { accent-color: var(--ink); cursor: pointer; }
-    .tag-dropdown__item span { flex: 1; }
-    .tag-dropdown__item small { color: var(--muted); font-size: .72rem; }
-    .tag-pills { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
-    .tag-pill {
-      display: inline-flex; align-items: center; gap: .3rem;
-      background: var(--ink); color: #fff; font-size: .72rem; font-weight: 500;
-      padding: .2rem .55rem; border-radius: 999px; cursor: default;
-    }
-    .tag-pill button {
-      background: none; border: none; color: inherit; font-size: .9rem; line-height: 1;
-      cursor: pointer; padding: 0; margin-left: .15rem; opacity: .8;
-    }
-    .tag-pill button:hover { opacity: 1; }
-
-    /* Domain badges */
-    .badge--general   { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
-    .badge--frontend  { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
-    .badge--backend   { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .badge--platform  { background: #f5f5f4; color: #44403c; border: 1px solid #e7e5e4; }
-    .badge--auth      { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
-    .badge--observability { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
-    .badge--testing   { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-    .badge--level-beginner { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .badge--level-intermediate { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge--level-advanced { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .badge--technical { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .badge--non-technical { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
-    .badge--source-nav { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .badge--source-uio { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .badge--wa { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .badge--setup { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-
-    /* Guide cards */
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-    .guide-card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface-2);
-      overflow: hidden;
-    }
-    .guide-card summary {
-      cursor: pointer;
-      padding: 1rem;
-      font-weight: 600;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .guide-card summary::-webkit-details-marker { display: none; }
-    .guide-icon {
-      font-size: 1.3rem;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .guide-body {
-      padding: 0 1rem 1rem;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: var(--text);
-    }
-    .guide-summary {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 0.75rem;
-    }
-    .guide-body p { margin-bottom: 0.5rem; }
-  </style>
-  <script is:inline define:vars={{ allDomains, allLevels, allTechnical, allPurposes, workAreas: allWorkAreas, workAreaLabels, allTags, tagCounts }}>
-    const domains = allDomains; const levels = allLevels; const technicalOptions = allTechnical; const purposes = allPurposes; const tags = allTags; const tagCountsObj = tagCounts;
-    const levelLabels = { beginner: 'Begynner', intermediate: 'Middels', advanced: 'Avansert' };
-    const technicalLabels = { technical: 'Tekniske ferdigheter', 'non-technical': 'Ikke-tekniske ferdigheter' };
-    const purposeLabels = { create: 'Lage og sette opp', review: 'Gjennomgå og kvalitetssikre', plan: 'Planlegge og forstå', learn: 'Lære og forbedre arbeidsform' };
-
-    function buildFilters(containerId, values, group) {
-      const c = document.getElementById(containerId);
-      const mk = (val, lbl) => { const b = document.createElement('button'); b.className = 'chip' + (val === 'ALL' ? ' is-active' : ''); b.dataset.group = group; b.dataset.value = val; b.textContent = lbl; c.appendChild(b); };
-      mk('ALL', 'Alle'); values.forEach(v => mk(typeof v === 'string' ? v : v.value, typeof v === 'string' ? v : v.label));
-      c.addEventListener('click', (e) => {
-        const chip = e.target.closest('.chip'); if (!chip) return;
-        const alreadyActive = chip.classList.contains('is-active');
-        c.querySelectorAll('.chip').forEach(x => x.classList.remove('is-active'));
-        if (alreadyActive && chip.dataset.value !== 'ALL') {
-          const allChip = c.querySelector('.chip[data-value="ALL"]');
-          if (allChip) allChip.classList.add('is-active');
-          state[group] = 'ALL';
-        } else {
-          chip.classList.add('is-active');
-          state[group] = chip.dataset.value;
-        }
-        render();
-      });
-    }
-
-    const state = { search: '', domain: 'ALL', level: 'ALL', technical: 'ALL', purpose: 'ALL', tags: new Set(), workAreas: new Set() };
-    const cards = Array.from(document.querySelectorAll('.usecase-card'));
-
-    function matches(card) {
-      const q = state.search;
-      const s = !q || card.dataset.search.includes(q);
-      const d = state.domain === 'ALL' || card.dataset.domain === state.domain;
-      const l = state.level === 'ALL' || card.dataset.level === state.level;
-      const tech = state.technical === 'ALL' || card.dataset.technical === state.technical;
-      const p = state.purpose === 'ALL' || card.dataset.purpose === state.purpose;
-      let cardTags = [];
-      try { cardTags = JSON.parse(card.dataset.tags || '[]'); } catch (error) { console.warn('Could not parse skill tags', card.dataset.slug, error); }
-      const t = state.tags.size === 0 || Array.from(state.tags).some(tag => cardTags.includes(tag));
-      let cardWorkAreas = [];
-      try { cardWorkAreas = JSON.parse(card.dataset.workarea || '[]'); } catch (error) { console.warn('Could not parse work areas', card.dataset.slug, error); }
-      const wa = state.workAreas.size === 0 || Array.from(state.workAreas).some(wa => cardWorkAreas.includes(wa));
-      return s && d && l && tech && p && t && wa;
-    }
-    function render() {
-      let visible = 0;
-      const noFiltersActive = !state.search && state.domain === 'ALL' && state.level === 'ALL' && state.technical === 'ALL' && state.purpose === 'ALL' && state.tags.size === 0 && state.workAreas.size === 0;
-      cards.forEach(c => { const ok = noFiltersActive || matches(c); c.style.display = ok ? '' : 'none'; if (ok) visible++; });
-      document.getElementById('result-count').textContent = 'Viser ' + visible + ' av ' + cards.length + ' ferdigheter';
-      const active = state.search || state.domain !== 'ALL' || state.level !== 'ALL' || state.technical !== 'ALL' || state.purpose !== 'ALL' || state.tags.size > 0 || state.workAreas.size > 0;
-      document.getElementById('reset-filters').hidden = !active;
-      document.getElementById('no-results').style.display = visible === 0 ? '' : 'none';
-    }
-
-    function openModal(slug, type) {
-      const tpl = document.getElementById(type + '-modal-' + slug); if (!tpl) return;
-      const card = cards.find(c => c.dataset.slug === slug);
-      const isGuide = type === 'guide';
-      document.getElementById('modal-title').textContent = isGuide
-        ? (card ? 'Oppsett: ' + card.querySelector('h3').textContent : 'Oppsettveiledning')
-        : (card ? card.querySelector('h3').textContent : '');
-      let bh = '';
-      if (isGuide) {
-        bh = '<span class="badge badge--setup">🔧 Oppsettveiledning</span>';
-      } else if (card) {
-        const dc = {'general':'badge--general','frontend':'badge--frontend','backend':'badge--backend','platform':'badge--platform','auth':'badge--auth','observability':'badge--observability','testing':'badge--testing'};
-        const dl = {'general':'Generelt','frontend':'Frontend','backend':'Backend','platform':'Plattform','auth':'Sikkerhet / Auth','observability':'Observability','testing':'Testing'};
-        const dom = card.dataset.domain;
-        const level = card.dataset.level;
-        const levelLabel = { beginner: 'Begynner', intermediate: 'Middels', advanced: 'Avansert' }[level];
-        const source = card.dataset.source;
-        bh += '<span class="badge ' + (dc[dom] || 'badge--neutral') + '">' + (dl[dom] || dom) + '</span>';
-        bh += '<span class="badge badge--level-' + level + '">' + levelLabel + '</span>';
-        if (source === 'nav') bh += '<span class="badge badge--source-nav">NAV-opprinnelse</span>';
-        if (source === 'uio') bh += '<span class="badge badge--source-uio">UiO</span>';
-        let cardWorkAreas = [];
-        try { cardWorkAreas = JSON.parse(card.dataset.workarea || '[]'); } catch (error) {}
-        cardWorkAreas.forEach(wa => { bh += '<span class="badge badge--wa">' + (workAreaLabels[wa] || wa) + '</span>'; });
-      }
-      document.getElementById('modal-badges').innerHTML = bh;
-      const body = document.getElementById('modal-body');
-      body.innerHTML = '';
-      body.appendChild(tpl.content.cloneNode(true));
-      const overlay = document.getElementById('modal-overlay');
-      lastFocused = document.activeElement;
-      overlay.classList.add('is-open');
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      document.getElementById('modal-close').focus();
-    }
-    let lastFocused = null;
-    function closeModal() {
-      const overlay = document.getElementById('modal-overlay');
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    }
-
-    buildFilters('filter-domain', domains, 'domain');
-    buildFilters('filter-level', levels.map(level => ({ value: level, label: levelLabels[level] })), 'level');
-    buildFilters('filter-technical', technicalOptions.map(type => ({ value: type, label: technicalLabels[type] })), 'technical');
-    buildFilters('filter-purpose', purposes.map(purpose => ({ value: purpose, label: purposeLabels[purpose] })), 'purpose');
-
-    function buildTagDropdown() {
-      const list = document.getElementById('tag-list');
-      const trigger = document.getElementById('tag-trigger');
-      const panel = document.getElementById('tag-panel');
-      const search = document.getElementById('tag-search');
-      const pills = document.getElementById('tag-pills');
-      function renderList(filter) {
-        list.innerHTML = '';
-        const q = (filter || '').toLowerCase();
-        let cnt = 0;
-        tags.forEach(tag => {
-          if (q && !tag.toLowerCase().includes(q)) return;
-          cnt++;
-          const row = document.createElement('label');
-          row.className = 'tag-dropdown__item';
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = state.tags.has(tag);
-          cb.dataset.tag = tag;
-          const lbl = document.createElement('span');
-          lbl.textContent = tag;
-          const num = document.createElement('small');
-          num.textContent = '(' + (tagCountsObj[tag] || 0) + ')';
-          row.appendChild(cb); row.appendChild(lbl); row.appendChild(num);
-          row.addEventListener('change', (e) => {
-            if (e.target.checked) state.tags.add(tag); else state.tags.delete(tag);
-            renderPills(); render();
-          });
-          list.appendChild(row);
-        });
-        if (cnt === 0) { list.innerHTML = '<div style="padding:.75rem;color:var(--muted);font-size:.82rem;text-align:center;">Ingen tags matcher</div>'; }
-      }
-      function renderPills() {
-        pills.innerHTML = '';
-        state.tags.forEach(tag => {
-          const pill = document.createElement('span');
-          pill.className = 'tag-pill';
-          pill.textContent = tag;
-          const x = document.createElement('button');
-          x.innerHTML = '&times;';
-          x.setAttribute('aria-label', 'Fjern ' + tag);
-          x.addEventListener('click', () => { state.tags.delete(tag); renderPills(); render(); renderList(search.value); });
-          pill.appendChild(x);
-          pills.appendChild(pill);
-        });
-        trigger.textContent = state.tags.size ? 'Tags (' + state.tags.size + ') \u25BC' : 'Tags \u25BC';
-      }
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = !panel.classList.contains('is-open');
-        panel.classList.toggle('is-open', open); trigger.setAttribute('aria-expanded', String(open));
-        if (open) { search.value = ''; renderList(''); setTimeout(() => search.focus(), 10); }
-      });
-      search.addEventListener('input', (e) => renderList(e.target.value));
-      panel.addEventListener('click', (e) => e.stopPropagation());
-      document.addEventListener('click', () => panel.classList.remove('is-open'));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') panel.classList.remove('is-open'); });
-      renderList('');
-    }
-
-    buildTagDropdown();
-
-    function buildWorkAreaDropdown() {
-      const list = document.getElementById('workarea-list');
-      const trigger = document.getElementById('workarea-trigger');
-      const panel = document.getElementById('workarea-panel');
-      const search = document.getElementById('workarea-search');
-      const pills = document.getElementById('workarea-pills');
-      const counts = {};
-      workAreas.forEach(wa => { counts[wa] = cards.filter(c => (JSON.parse(c.dataset.workarea || '[]')).includes(wa)).length; });
-      function renderList(filter) {
-        list.innerHTML = '';
-        const q = (filter || '').toLowerCase();
-        let cnt = 0;
-        workAreas.forEach(wa => {
-          const label = workAreaLabels[wa] || wa;
-          if (q && !label.toLowerCase().includes(q)) return;
-          cnt++;
-          const row = document.createElement('label');
-          row.className = 'tag-dropdown__item';
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = state.workAreas.has(wa);
-          const lbl = document.createElement('span');
-          lbl.textContent = label;
-          const num = document.createElement('small');
-          num.textContent = '(' + (counts[wa] || 0) + ')';
-          row.appendChild(cb); row.appendChild(lbl); row.appendChild(num);
-          row.addEventListener('change', (e) => {
-            if (e.target.checked) state.workAreas.add(wa); else state.workAreas.delete(wa);
-            renderPills(); render();
-          });
-          list.appendChild(row);
-        });
-        if (cnt === 0) { list.innerHTML = '<div style="padding:.75rem;color:var(--muted);font-size:.82rem;text-align:center;">Ingen arbeidsområder matcher</div>'; }
-      }
-      function renderPills() {
-        pills.innerHTML = '';
-        state.workAreas.forEach(wa => {
-          const pill = document.createElement('span');
-          pill.className = 'tag-pill';
-          pill.textContent = workAreaLabels[wa] || wa;
-          const x = document.createElement('button');
-          x.innerHTML = '&times;';
-          x.setAttribute('aria-label', 'Fjern ' + (workAreaLabels[wa] || wa));
-          x.addEventListener('click', () => { state.workAreas.delete(wa); renderPills(); render(); renderList(search.value); });
-          pill.appendChild(x);
-          pills.appendChild(pill);
-        });
-        trigger.textContent = state.workAreas.size ? 'Arbeidsområder (' + state.workAreas.size + ') \u25BC' : 'Arbeidsområder \u25BC';
-      }
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = !panel.classList.contains('is-open');
-        panel.classList.toggle('is-open', open); trigger.setAttribute('aria-expanded', String(open));
-        if (open) { search.value = ''; renderList(''); setTimeout(() => search.focus(), 10); }
-      });
-      search.addEventListener('input', (e) => renderList(e.target.value));
-      panel.addEventListener('click', (e) => e.stopPropagation());
-      document.addEventListener('click', () => panel.classList.remove('is-open'));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') panel.classList.remove('is-open'); });
-      renderList('');
-    }
-
-    buildWorkAreaDropdown();
-
-    document.getElementById('search').addEventListener('input', (e) => { state.search = e.target.value.trim().toLowerCase(); render(); });
-    document.getElementById('grid').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-action]'); if (!btn) return;
-      if (btn.dataset.action === 'open-skill') openModal(btn.dataset.slug, 'skill');
-      if (btn.dataset.action === 'open-guide') openModal(btn.dataset.slug, 'guide');
-    });
-    document.getElementById('modal-close').addEventListener('click', closeModal);
-    document.getElementById('modal-close-2').addEventListener('click', closeModal);
-    document.getElementById('modal-overlay').addEventListener('click', (e) => { if (e.target === document.getElementById('modal-overlay')) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-    document.getElementById('reset-filters').addEventListener('click', () => {
-      state.search = '';
-      state.domain = state.level = state.technical = state.purpose = 'ALL';
-      state.tags.clear();
-      state.workAreas.clear();
-      document.getElementById('search').value = '';
-      document.querySelectorAll('#filter-domain .chip, #filter-level .chip, #filter-technical .chip, #filter-purpose .chip').forEach(c => c.classList.toggle('is-active', c.dataset.value === 'ALL'));
-      buildTagDropdown();
-      buildWorkAreaDropdown();
-      render();
-    });
-
-    render();
-  </script>
+  </ContentBrowser>
 </Layout>

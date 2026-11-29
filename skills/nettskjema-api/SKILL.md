@@ -1,8 +1,8 @@
 ---
 name: nettskjema-api
-title: Nettskjema API
+title: nettskjema-api
 slug: nettskjema-api
-description: Use when an agent needs to work with the Nettskjema API v3 from scratch, including OAuth 2.1 client-credentials auth, form permissions, form creation, response export, and attachment upload.
+description: "Use when an agent needs to work with the Nettskjema API v3 from scratch, including OAuth 2.1 client-credentials auth, form permissions, form creation, response export, and attachment upload."
 domain: platform
 level: intermediate
 technical: true
