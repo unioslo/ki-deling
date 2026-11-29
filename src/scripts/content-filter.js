@@ -48,8 +48,8 @@ function parseArray(value, context) {
   }
 }
 
-export function initSkillBrowser(root) {
-  if (initialized.has(root)) return;
+ export function initSkillBrowser(root) {
+   if (initialized.has(root)) return;
 
   const config = JSON.parse(root.dataset.config || "{}");
 
@@ -64,15 +64,15 @@ export function initSkillBrowser(root) {
     tagCounts = {},
   } = config;
 
-  function get(id) {
-    const element = root.querySelector(`#${id}`);
-
-    if (!element) {
-      throw new Error(`Skill browser: missing #${id}`);
-    }
-
-    return element;
-  }
+   function get(id) {
+     const element = root.querySelector(`#${id}`);
+ 
+     if (!element) {
+       throw new Error(`Skill browser: missing #${id}`);
+     }
+ 
+     return element;
+   }
 
   const searchInput = get("search");
   const grid = get("grid");
@@ -177,11 +177,16 @@ export function initSkillBrowser(root) {
     noResults.style.display = visible === 0 ? "" : "none";
   }
 
-  function buildFilters(containerId, values, group) {
-    const container = get(containerId);
-    container.replaceChildren();
-
-    function addChip(value, label) {
+   function buildFilters(containerId, values, group) {
+     const container = get(containerId);
+     
+      const labelElement = container.querySelector('.filter-group__label, .filter-card__label, .filter-row__label');
+     container.innerHTML = '';
+     if (labelElement) {
+       container.appendChild(labelElement);
+     }
+ 
+     function addChip(value, labelText) {
       const button = document.createElement("button");
 
       button.type = "button";
@@ -189,7 +194,7 @@ export function initSkillBrowser(root) {
         "chip" + (value === "ALL" ? " is-active" : "");
       button.dataset.group = group;
       button.dataset.value = value;
-      button.textContent = label;
+       button.textContent = labelText;
       button.setAttribute(
         "aria-pressed",
         String(value === "ALL")
@@ -438,11 +443,13 @@ export function initSkillBrowser(root) {
   const advancedPanel = root.querySelector("#toolbar-advanced");
 
   if (advancedToggle && advancedPanel) {
-    advancedToggle.addEventListener("click", () => {
+        advancedToggle.addEventListener("click", () => {
       const open = advancedPanel.classList.toggle("is-open");
 
-      advancedToggle.textContent =
-        open ? "Færre filtre" : "Flere filtre";
+      const textSpan = advancedToggle.querySelector(".btn-toggle-filters__text");
+      if (textSpan) {
+        textSpan.textContent = open ? "Færre filtre" : "Flere filtre";
+      }
       advancedToggle.setAttribute("aria-expanded", String(open));
     });
   }

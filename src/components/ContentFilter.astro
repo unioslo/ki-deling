@@ -1,0 +1,23 @@
+---
+const { config } = Astro.props;
+---
+ <div data-content-filter data-config={JSON.stringify(config)}>
+  <slot />
+</div>
+
+ <style is:global>
+   @import "../styles/content-filter.css";
+ </style>
+
+<script>
+   import { initSkillBrowser } from "../scripts/content-filter.js";
+
+  function initialize() {
+     document.querySelectorAll("[data-content-filter]").forEach((root) => {
+      initSkillBrowser(root);
+    });
+  }
+
+  initialize();
+  document.addEventListener("astro:page-load", initialize);
+</script>

@@ -870,6 +870,39 @@ blockquote p:last-child { margin-bottom: 0; }
 .modal__body { padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 1.1rem; }
 .modal__badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
 
+/* Global rich text container for MD/MDX content */
+.detail-content {
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Headings inside rich text */
+.detail-content h2,
+.detail-content h3,
+.detail-content h4 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Paragraph spacing */
+.detail-content p {
+  margin-top: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+/* List alignment: keep bullets aligned with text, not far to the left */
+.detail-content ul,
+.detail-content ol {
+  margin: 0.4rem 0 0.9rem;
+  padding-left: 1.2rem; /* adjust to taste; this aligns with your earlier .phase styles */
+}
+
+/* Slight spacing between list items */
+.detail-content li {
+  margin-bottom: 0.35rem;
+}
+
+
 /* Markdown rendered in skill and guide modals */
 .modal__body .detail-content > * + * { margin-top: 1rem; }
 .modal__body .detail-content h1,

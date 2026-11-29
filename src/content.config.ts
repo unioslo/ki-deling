@@ -3,7 +3,7 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
 const usecases = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/usecases" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/usecases" }),
   schema: z.object({
     title: z.string(),
     slug: z.string(),
@@ -17,7 +17,7 @@ const usecases = defineCollection({
 });
 
 const assistent = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/assistent" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/assistent" }),
   schema: z.object({
     title: z.string(),
     slug: z.string(),
@@ -50,7 +50,7 @@ const skills = defineCollection({
 
 
 const mcpServers = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/mcp-servers" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/mcp-servers" }),
   schema: z.object({
     name: z.string(),
     id: z.string(),          // e.g. "uio-nettskjema"
@@ -63,7 +63,7 @@ const mcpServers = defineCollection({
 
 
 const guides = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/guides" }),
   schema: z.object({
     title: z.string(),
     slug: z.string(),
