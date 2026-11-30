@@ -8,7 +8,7 @@ import { base } from "../utils/base.ts";
 import Callout from "../components/Callout.astro";
 import { steps } from "./ki-fasilitering-steps.ts";
 
-<Accordion step={1} id={steps[0].id} title={steps[0].title} subtitle={steps[0].subtitle} nextId={steps[1].id} nextTitle={steps[1].title}>
+<Accordion step={1} id={steps[0].id} title={steps[0].title} subtitle={steps[0].subtitle} downloadHref={`${base}downloads/${steps[0].pptx}`} nextId={steps[1].id} nextTitle={steps[1].title}>
 
 Det bør utarbeides en oversikt over de KI-tjenestene og modellene arbeidsgruppen har tilgang til gjennomUiO: Kunstig intelligens og GPT.
 
@@ -23,7 +23,7 @@ Det kan også være hensiktsmessig å lage egne definisjoner på hver av disse o
 </Callout>
 </Accordion>
 
-<Accordion step={2} id={steps[1].id} title={steps[1].title} subtitle={steps[1].subtitle} nextId={steps[2].id} nextTitle={steps[2].title}>
+<Accordion step={2} id={steps[1].id} title={steps[1].title} subtitle={steps[1].subtitle} downloadHref={`${base}downloads/${steps[1].pptx}`} nextId={steps[2].id} nextTitle={steps[2].title}>
 
 For å få mest samlet verdi ut av KI-tjenester bør arbeidsgruppen kartlegge hvilke arbeidsoppgaver og prosesser det kan være aktuelt å benytte seg av KI.
 
@@ -106,7 +106,7 @@ Er oppgaven egnet for KI? Hva er forventet gevinst, risiko og neste steg?
 </Accordion>
 </Accordion>
 
-<Accordion step={3} id={steps[2].id} title={steps[2].title} subtitle={steps[2].subtitle} nextId={steps[3].id} nextTitle={steps[3].title}>
+<Accordion step={3} id={steps[2].id} title={steps[2].title} subtitle={steps[2].subtitle} downloadHref={`${base}downloads/${steps[2].pptx}`} nextId={steps[3].id} nextTitle={steps[3].title}>
 
 For å få best utbytte av testing og pilotering bør kartleggingen brukes som grunnlag for prioritering. Ved å gjennomføre en grundig kartlegging i forkant blir det lettere å gjøre gode prioriteringer og bruke ressurser målrettet. På den måten vil man også ha et bedre utgangspunkt for å velge de riktige personene til gjennomføring av tester.
 
@@ -123,7 +123,7 @@ Hva som skal testes bør vurderes og prioriteres ut ifra et kost/nytte- perspekt
 </Callout>
 </Accordion>
 
-<Accordion step={4} id={steps[3].id} title={steps[3].title} subtitle={steps[3].subtitle} nextId={steps[4].id} nextTitle={steps[4].title}>
+<Accordion step={4} id={steps[3].id} title={steps[3].title} subtitle={steps[3].subtitle} downloadHref={`${base}downloads/${steps[3].pptx}`} nextId={steps[4].id} nextTitle={steps[4].title}>
 
 Kunstig intelligens er et arbeidsverktøy, og ikke et mål i seg selv. Under forutsetningen om at arbeidsgruppen allerede har et rammeverk for å vurdere kontinuerlige forbedringstiltak, bør også potensielle KI-løsninger vurderes innenfor disse rammene.
 
@@ -140,7 +140,7 @@ Om arbeidsgruppen ikke allerede har et slikt rammeverk, kan dette være et utgan
 </Callout>
 </Accordion>
 
-<Accordion step={5} id={steps[4].id} title={steps[4].title} subtitle={steps[4].subtitle}>
+<Accordion step={5} id={steps[4].id} title={steps[4].title} subtitle={steps[4].subtitle} downloadHref={`${base}downloads/${steps[4].pptx}`}>
 
 <Callout type="tip" title="Dette bør dere utarbeide">
 

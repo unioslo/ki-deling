@@ -5,6 +5,7 @@ import Content from "../content/ki-fasilitering.mdx";
 import Intro from "../content/ki-fasilitering-intro.mdx";
 import { base } from "../utils/base.ts";
 import { steps } from "../content/ki-fasilitering-steps.ts";
+import { combinedDeck } from "../content/ki-fasilitering-workshop.ts";
 ---
 
 <Layout title="KI-fasilitering">
@@ -42,6 +43,7 @@ import { steps } from "../content/ki-fasilitering-steps.ts";
       </nav>
 
       <div class="toggle-all">
+        <a class="btn btn--primary" href={`${base}downloads/${combinedDeck.file}`} download>⬇ Last ned alle stegene som presentasjon (.pptx)</a>
         <button type="button" class="btn btn--ghost" id="toggle-all">Åpne alle steg</button>
       </div>
 
@@ -84,7 +86,7 @@ import { steps } from "../content/ki-fasilitering-steps.ts";
   }
   .intro h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
   .intro :global(ul) { padding-left: 1.2rem; margin: 0; display: grid; gap: 0.35rem; }
-  .toggle-all { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
+  .toggle-all { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
 
   /* Checklist look for tip callouts on this page */
   .detail-content :global(.callout-box--tip ul) { list-style: none; padding-left: 0; }

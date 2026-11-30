@@ -8,10 +8,13 @@ interface Props {
   /** Title of the next step; shows a "Neste steg" button when set together with nextId */
   nextId?: string;
   nextTitle?: string;
+  /** Optional download link shown at the top of the content */
+  downloadHref?: string;
+  downloadLabel?: string;
   open?: boolean;
 }
 
-const { title, subtitle, step, id, nextId, nextTitle, open = false } = Astro.props;
+const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabel = "Workshop-presentasjon (.pptx)", open = false } = Astro.props;
 ---
 
 <details class:list={["accordion", { "accordion--step": step }]} id={id} open={open}>
@@ -24,6 +27,11 @@ const { title, subtitle, step, id, nextId, nextTitle, open = false } = Astro.pro
     <span class="accordion__chevron" aria-hidden="true">▾</span>
   </summary>
   <div class="accordion-content">
+    {downloadHref && (
+      <p class="accordion__download">
+        <a class="btn btn--ghost" href={downloadHref} download>⬇ {downloadLabel}</a>
+      </p>
+    )}
     <slot />
     {nextId && (
       <p class="accordion__next">
@@ -93,6 +101,7 @@ const { title, subtitle, step, id, nextId, nextTitle, open = false } = Astro.pro
 
   .accordion-content { padding: 1rem 1.25rem 1.25rem; }
   .accordion__next { margin-top: 1.5rem; }
+  .accordion__download { margin-bottom: 1rem; }
 
   @media (prefers-reduced-motion: reduce) {
     .accordion__chevron { transition: none; }
