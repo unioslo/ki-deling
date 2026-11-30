@@ -206,23 +206,28 @@
 
 
 
-  /* Domain badges */
-    .badge--general   { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
-    .badge--frontend  { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
-    .badge--backend   { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .badge--platform  { background: #f5f5f4; color: #44403c; border: 1px solid #e7e5e4; }
-    .badge--auth      { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
-    .badge--observability { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
-    .badge--testing   { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-    .badge--level-beginner { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .badge--level-intermediate { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge--level-advanced { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .badge--technical { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .badge--non-technical { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
-    .badge--source-nav { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .badge--source-uio { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .badge--wa { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .badge--setup { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  /* ── Badge colours — read from :root tokens (defined in global.css) ───── */
+  /* Domain: distinct hues per domain (C1) */
+  .badge--general       { background: var(--badge-domain-general-bg);       color: var(--badge-domain-general-text);       border: 1px solid var(--badge-domain-general-border); }
+  .badge--frontend      { background: var(--badge-domain-frontend-bg);      color: var(--badge-domain-frontend-text);      border: 1px solid var(--badge-domain-frontend-border); }
+  .badge--backend       { background: var(--badge-domain-backend-bg);       color: var(--badge-domain-backend-text);       border: 1px solid var(--badge-domain-backend-border); }
+  .badge--platform      { background: var(--badge-domain-platform-bg);      color: var(--badge-domain-platform-text);      border: 1px solid var(--badge-domain-platform-border); }
+  .badge--auth          { background: var(--badge-domain-auth-bg);          color: var(--badge-domain-auth-text);          border: 1px solid var(--badge-domain-auth-border); }
+  .badge--observability { background: var(--badge-domain-observability-bg); color: var(--badge-domain-observability-text); border: 1px solid var(--badge-domain-observability-border); }
+  .badge--testing       { background: var(--badge-domain-testing-bg);       color: var(--badge-domain-testing-text);       border: 1px solid var(--badge-domain-testing-border); }
+  /* Level: traffic-light — beginner=green, intermediate=amber, advanced=red */
+  .badge--level-beginner     { background: var(--badge-level-beginner-bg);     color: var(--badge-level-beginner-text);     border: 1px solid var(--badge-level-beginner-border); }
+  .badge--level-intermediate { background: var(--badge-level-intermediate-bg); color: var(--badge-level-intermediate-text); border: 1px solid var(--badge-level-intermediate-border); }
+  .badge--level-advanced     { background: var(--badge-level-advanced-bg);     color: var(--badge-level-advanced-text);     border: 1px solid var(--badge-level-advanced-border); }
+  /* Technical type: purple family — distinct from domain colours */
+  .badge--technical     { background: var(--badge-technical-bg);     color: var(--badge-technical-text);     border: 1px solid var(--badge-technical-border); }
+  .badge--non-technical { background: var(--badge-non-technical-bg); color: var(--badge-non-technical-text); border: 1px solid var(--badge-non-technical-border); }
+  /* Source: neutral grey family */
+  .badge--source-nav { background: var(--badge-source-nav-bg); color: var(--badge-source-nav-text); border: 1px solid var(--badge-source-nav-border); }
+  .badge--source-uio { background: var(--badge-source-uio-bg); color: var(--badge-source-uio-text); border: 1px solid var(--badge-source-uio-border); }
+  /* Work area and setup */
+  .badge--wa    { background: var(--badge-wa-bg);    color: var(--badge-wa-text);    border: 1px solid var(--badge-wa-border); }
+  .badge--setup { background: var(--badge-setup-bg); color: var(--badge-setup-text); border: 1px solid var(--badge-setup-border); }
 
 
      .tag-dropdown { position: relative; width: 100%; }

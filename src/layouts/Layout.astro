@@ -1,13 +1,19 @@
 ---
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+import { base } from "../utils/base.ts";
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI delings- og kompetanseplattform';
 ---
 <!doctype html>
 <html lang="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UiOs KI delings- og kompetanseplattform</title>
+  <title>{pageTitle}</title>
   <meta name="description" content="Delings- og kompetanseplattform for kunstig intelligens ved Universitetet i Oslo." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +30,7 @@ import "../styles/global.css";
         <span>UiOs KI delings- og kompetanseplattform</span>
       </a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Meny" aria-expanded="false" aria-controls="site-nav">☰</button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="Hovednavigasjon">
         <a href={base} class={Astro.url.pathname === base ? 'is-active' : ''}>Forside</a>
         <a href={`${base}praktisk-bruk`} class={Astro.url.pathname.startsWith(`${base}praktisk-bruk`) ? 'is-active' : ''}>Praktisk bruk</a>
         <a href={`${base}ki-skolen`} class={Astro.url.pathname.startsWith(`${base}ki-skolen`) ? 'is-active' : ''}>KI-skolen</a>
@@ -55,7 +61,6 @@ import "../styles/global.css";
         toggle.setAttribute('aria-expanded', String(open));
       });
     }
-    // Skip link: move focus to the content region
     document.querySelector('.skip-link')?.addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.getElementById('hovedinnhold');

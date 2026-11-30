@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from "astro:content";
+import AgentSkillsLayout from "../../../layouts/AgentSkillsLayout.astro";
+import { base } from "../../../utils/base.ts";
+
+const isDeveloperSkill = (data: any) => (data.workArea || []).includes("development");
+const skills = await getCollection("skills", ({ data }) => !isDeveloperSkill(data));
+const guides = await getCollection("guides");
+
+guides.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const guidesRendered = await Promise.all(
+  guides.map(async (item) => {
+    const { Content } = await render(item);
+    return { item, Content };
+  })
+);
+
+const items = await Promise.all(
+  skills.map(async (item) => {
+    const { Content } = await render(item);
+    return { item, Content };
+  })
+);
+
+const allDomains = [...new Set(items.map(i => i.item.data.domain))].sort();
+const allLevels = ['beginner', 'intermediate', 'advanced'];
+const allTechnical = ['technical', 'non-technical'];
+const allPurposes = ['create', 'review', 'plan', 'learn'];
+const workAreaLabels = { development: 'Utvikling', office: 'Kontor', learning: 'Læring', automation: 'Automatisering' };
+const allWorkAreas = ['development', 'office', 'learning', 'automation'].filter(
+  wa => items.some(i => (i.item.data.workArea || []).includes(wa))
+);
+const tagCounts: Record<string, number> = {};
+items.forEach(({ item }) => { (item.data.tags || []).forEach((t: string) => tagCounts[t] = (tagCounts[t] || 0) + 1); });
+const allTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+
+const filterConfig = {
+  domains: allDomains,
+  levels: allLevels,
+  technicalOptions: allTechnical,
+  purposes: allPurposes,
+  workAreas: allWorkAreas,
+  workAreaLabels,
+  tags: allTags,
+  tagCounts,
+};
+---
+
+<AgentSkillsLayout
+  pageTitle="Agent-skills – Kontor og læring"
+  eyebrow="Agent-skills"
+  h1="KI-assisterte ferdigheter for kontor og læring"
+  sectionLead="Ferdigheter for hverdagsarbeidet utenfor utvikling – klarspråk, bevisst bruk av KI, Nettskjema-API og arbeidsformer for å lære raskere. Utviklingsrelaterte ferdigheter ligger på"
+  breadcrumbs={[
+    { label: 'Forside', href: base },
+    { label: 'Praktisk bruk', href: `${base}praktisk-bruk` },
+    { label: 'Agent-skills', href: `${base}praktisk-bruk/agent-skills` },
+    { label: 'Kontor og læring' },
+  ]}
+  crossLinkText="Utvikler Agent-skills"
+  crossLinkHref={`${base}praktisk-bruk/agent-skills/utvikling`}
+  items={items}
+  guidesRendered={guidesRendered}
+  filterConfig={filterConfig}
+  base={base}
+/>

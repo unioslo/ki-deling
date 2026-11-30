@@ -1,16 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+import { base } from "../utils/base.ts";
 ---
 
-<Layout>
+<Layout title="Forside">
   <section class="hero">
     <div class="hero__inner">
       <h1>Kunstig intelligens på UiO</h1>
       <p>
-        Velkommen til UiO sin KI delings- og kompetanseplattform. Her finner du nyttige bruksområder for KI i ditt arbeid, du finner eksempler på assistenter som du kan kopiere og bruke, og skills til dine agenter. 
+        Velkommen til UiO sin KI delings- og kompetanseplattform. Her finner du nyttige bruksområder for KI i ditt arbeid, du finner eksempler på assistenter som du kan kopiere og bruke, og skills til dine agenter.
 
-        I tillegg finner du nyttig informasjon på KI-fasilitator siden på hvordan jobbe med KI i egen enhet eller arbeidsgruppe. 
+        I tillegg finner du nyttig informasjon på KI-fasilitator siden på hvordan jobbe med KI i egen enhet eller arbeidsgruppe.
       </p>
     </div>
   </section>
@@ -18,38 +18,39 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
   <main class="container section">
     <div class="cards">
 
-
       <div class="nav-card nav-card--wide">
-        <div class="nav-card__icon">🧰</div>
-        <h3>Praktisk bruk</h3>
+        <div class="nav-card__head">
+          <div class="nav-card__icon" aria-hidden="true">🧰</div>
+          <h3>Praktisk bruk</h3>
+        </div>
         <p>
           Kom i gang med KI i arbeidshverdagen. Utforsk beskrivelser av hvordan KI kan brukes,
           kopier ferdiglagde prompter, eller se nedlastbare ferdigheter for utviklerverktøy.
         </p>
         <div class="subcards" style="margin-top: 1.25rem;">
-          <a class="nav-card nav-card--sub" href={`${base}usecases`}>
-            <div class="nav-card__icon">📖</div>
-            <div>
-              <h3 style="font-size:1.1rem;">Bruksområder</h3>
-              <p>Hvordan KI kan brukes i daglig arbeid — enkle beskrivelser av muligheter, verktøy og fremgangsmåte.</p>
-              <span class="nav-card__cta">Utforsk →</span>
+          <a class="nav-card nav-card--sub" href={`${base}praktisk-bruk/usecases`}>
+            <div class="nav-card__head">
+              <div class="nav-card__icon" aria-hidden="true">📖</div>
+              <h3>Bruksområder</h3>
             </div>
+            <p>Hvordan KI kan brukes i daglig arbeid — enkle beskrivelser av muligheter, verktøy og fremgangsmåte.</p>
+            <span class="nav-card__cta">Utforsk →</span>
           </a>
-          <a class="nav-card nav-card--sub" href={`${base}assistent`}>
-            <div class="nav-card__icon">💬</div>
-            <div>
-              <h3 style="font-size:1.1rem;">KI-assistent</h3>
-              <p>Finn prompter du kan kopiere og tilpasse — e-post, notater, Excel, oversetting og mer.</p>
-              <span class="nav-card__cta">Bla i prompter →</span>
+          <a class="nav-card nav-card--sub" href={`${base}praktisk-bruk/assistent`}>
+            <div class="nav-card__head">
+              <div class="nav-card__icon" aria-hidden="true">💬</div>
+              <h3>KI-assistent</h3>
             </div>
+            <p>Finn prompter du kan kopiere og tilpasse — e-post, notater, Excel, oversetting og mer.</p>
+            <span class="nav-card__cta">Bla i prompter →</span>
           </a>
           <a class="nav-card nav-card--sub" href={`${base}praktisk-bruk/agent-skills`}>
-            <div class="nav-card__icon">🔧</div>
-            <div>
-              <h3 style="font-size:1.1rem;">Agent-skills</h3>
-              <p>Finn agent-skills for utviklerverktøy — arkitektur, sikkerhet, kodegenerering og testing.</p>  
-              <span class="nav-card__cta">Se ferdigheter →</span>
+            <div class="nav-card__head">
+              <div class="nav-card__icon" aria-hidden="true">🔧</div>
+              <h3>Agent-skills</h3>
             </div>
+            <p>Finn agent-skills for utviklerverktøy — arkitektur, sikkerhet, kodegenerering og testing.</p>
+            <span class="nav-card__cta">Se ferdigheter →</span>
           </a>
         </div>
       </div>
@@ -58,25 +59,28 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <br><br>
 
     <a class="nav-card" href={`${base}ki-skolen`}>
-  <div class="nav-card__icon">🎓</div>
-  <h3>KI-skolen</h3>
-  <p>
-    Læringssti for KI ved UiO – introduksjon til assistenter, agenter, skills, API-er og KI-modeller.
-  </p>
-  <span class="nav-card__cta">Gå til KI-skolen →</span>
-</a>
+      <div class="nav-card__head">
+        <div class="nav-card__icon" aria-hidden="true">🎓</div>
+        <h3>KI-skolen</h3>
+      </div>
+      <p>
+        Læringssti for KI ved UiO – introduksjon til assistenter, agenter, skills, API-er og KI-modeller.
+      </p>
+      <span class="nav-card__cta">Gå til KI-skolen →</span>
+    </a>
 
+    <br><br>
 
-<br><br>
-
-    <a class="nav-card" nav-card--wide href={`${base}ki-fasilitering`}>
-        <div class="nav-card__icon">🎤</div>
+    <a class="nav-card nav-card--wide" href={`${base}ki-fasilitering`}>
+      <div class="nav-card__head">
+        <div class="nav-card__icon" aria-hidden="true">🎤</div>
         <h3>KI-fasilitering</h3>
-        <p>
-          Her finner du et foreslått veikart for å komme i gang med KI-arbeidet i din enhet/arbeidsgruppe.
-        </p>
-        <span class="nav-card__cta">Les gjennomgangen →</span>
-      </a>
+      </div>
+      <p>
+        Her finner du et foreslått veikart for å komme i gang med KI-arbeidet i din enhet/arbeidsgruppe.
+      </p>
+      <span class="nav-card__cta">Les gjennomgangen →</span>
+    </a>
 
     <div class="banner" style="margin-top:2rem;">
       <span>ℹ️</span>

@@ -1,10 +1,6 @@
-const initialized = new WeakSet();
+import { domainLabels, domainClasses, levelLabels } from "../utils/labels.ts";
 
-const levelLabels = {
-  beginner: "Begynner",
-  intermediate: "Middels",
-  advanced: "Avansert",
-};
+const initialized = new WeakSet();
 
 const technicalLabels = {
   technical: "Tekniske ferdigheter",
@@ -16,26 +12,6 @@ const purposeLabels = {
   review: "Gjennomgå og kvalitetssikre",
   plan: "Planlegge og forstå",
   learn: "Lære og forbedre arbeidsform",
-};
-
-const domainLabels = {
-  general: "Generelt",
-  frontend: "Frontend",
-  backend: "Backend",
-  platform: "Plattform",
-  auth: "Sikkerhet / Auth",
-  observability: "Observability",
-  testing: "Testing",
-};
-
-const domainClasses = {
-  general: "badge--general",
-  frontend: "badge--frontend",
-  backend: "badge--backend",
-  platform: "badge--platform",
-  auth: "badge--auth",
-  observability: "badge--observability",
-  testing: "badge--testing",
 };
 
 function parseArray(value, context) {

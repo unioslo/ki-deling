@@ -1,11 +1,36 @@
 :root {
   color-scheme: light dark;
 
+  /* Core palette */
   --background: #ffffff;
   --foreground: #1a1a1a;
   --surface: #f4f4f5;
   --border: #d4d4d8;
   --link: #2563eb;
+
+  /* Badge colour families — semantic grouping (C1/C2) */
+  /* Domain */
+  --badge-domain-general-bg: #e0e7ff; --badge-domain-general-text: #3730a3; --badge-domain-general-border: #c7d2fe;
+  --badge-domain-frontend-bg: #dbeafe; --badge-domain-frontend-text: #1e40af; --badge-domain-frontend-border: #bfdbfe;
+  --badge-domain-backend-bg: #cffafe; --badge-domain-backend-text: #155e75; --badge-domain-backend-border: #a5f3fc;
+  --badge-domain-platform-bg: #f5f5f4; --badge-domain-platform-text: #44403c; --badge-domain-platform-border: #e7e5e4;
+  --badge-domain-auth-bg: #ede9fe; --badge-domain-auth-text: #5b21b6; --badge-domain-auth-border: #ddd6fe;
+  --badge-domain-observability-bg: #ffedd5; --badge-domain-observability-text: #9a3412; --badge-domain-observability-border: #fed7aa;
+  --badge-domain-testing-bg: #d1fae5; --badge-domain-testing-text: #065f46; --badge-domain-testing-border: #a7f3d0;
+  /* Level — traffic-light */
+  --badge-level-beginner-bg: #dcfce7; --badge-level-beginner-text: #166534; --badge-level-beginner-border: #bbf7d0;
+  --badge-level-intermediate-bg: #fef3c7; --badge-level-intermediate-text: #92400e; --badge-level-intermediate-border: #fde68a;
+  --badge-level-advanced-bg: #fee2e2; --badge-level-advanced-text: #991b1b; --badge-level-advanced-border: #fecaca;
+  /* Technical type — purple family */
+  --badge-technical-bg: #ede9fe; --badge-technical-text: #5b21b6; --badge-technical-border: #ddd6fe;
+  --badge-non-technical-bg: #f3e8ff; --badge-non-technical-text: #6b21a8; --badge-non-technical-border: #e9d5ff;
+  /* Source — neutral grey */
+  --badge-source-nav-bg: #f1f5f9; --badge-source-nav-text: #475569; --badge-source-nav-border: #cbd5e1;
+  --badge-source-uio-bg: #e0f2fe; --badge-source-uio-text: #075985; --badge-source-uio-border: #bae6fd;
+  /* Work area — teal */
+  --badge-wa-bg: #ecfdf5; --badge-wa-text: #065f46; --badge-wa-border: #a7f3d0;
+  /* Setup */
+  --badge-setup-bg: #fef3c7; --badge-setup-text: #92400e; --badge-setup-border: #fde68a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -15,6 +40,24 @@
     --surface: #202020;
     --border: #3f3f46;
     --link: #93c5fd;
+
+    /* Badge dark-mode overrides */
+    --badge-domain-general-bg: #1e1b4b; --badge-domain-general-text: #a5b4fc; --badge-domain-general-border: #312e81;
+    --badge-domain-frontend-bg: #1e3a5f; --badge-domain-frontend-text: #93c5fd; --badge-domain-frontend-border: #1e40af;
+    --badge-domain-backend-bg: #083344; --badge-domain-backend-text: #67e8f9; --badge-domain-backend-border: #155e75;
+    --badge-domain-platform-bg: #292524; --badge-domain-platform-text: #d6d3d1; --badge-domain-platform-border: #44403c;
+    --badge-domain-auth-bg: #2e1065; --badge-domain-auth-text: #c4b5fd; --badge-domain-auth-border: #4c1d95;
+    --badge-domain-observability-bg: #431407; --badge-domain-observability-text: #fdba74; --badge-domain-observability-border: #7c2d12;
+    --badge-domain-testing-bg: #022c22; --badge-domain-testing-text: #6ee7b7; --badge-domain-testing-border: #064e3b;
+    --badge-level-beginner-bg: #052e16; --badge-level-beginner-text: #86efac; --badge-level-beginner-border: #064e3b;
+    --badge-level-intermediate-bg: #2d1a00; --badge-level-intermediate-text: #fcd34d; --badge-level-intermediate-border: #78350f;
+    --badge-level-advanced-bg: #2d1515; --badge-level-advanced-text: #fca5a5; --badge-level-advanced-border: #7f1d1d;
+    --badge-technical-bg: #2e1065; --badge-technical-text: #c4b5fd; --badge-technical-border: #4c1d95;
+    --badge-non-technical-bg: #3b0764; --badge-non-technical-text: #d8b4fe; --badge-non-technical-border: #6b21a8;
+    --badge-source-nav-bg: #1e293b; --badge-source-nav-text: #94a3b8; --badge-source-nav-border: #334155;
+    --badge-source-uio-bg: #082f49; --badge-source-uio-text: #7dd3fc; --badge-source-uio-border: #0c4a6e;
+    --badge-wa-bg: #022c22; --badge-wa-text: #6ee7b7; --badge-wa-border: #064e3b;
+    --badge-setup-bg: #2d1a00; --badge-setup-text: #fcd34d; --badge-setup-border: #78350f;
   }
 }
 
@@ -37,4 +80,10 @@ a {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
+}
+
+/* W4: visible focus target for skip-link */
+#hovedinnhold:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
 }

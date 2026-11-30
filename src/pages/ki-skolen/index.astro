@@ -1,73 +1,78 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { base } from "../../utils/base.ts";
 ---
 
-<Layout>
+<Layout title="KI-skolen">
   <main class="container">
-    <nav class="breadcrumb"><a href={base}>Forside</a> / KI-skolen</nav>
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'KI-skolen' },
+    ]} />
 
     <section class="section" style="padding-top:1.25rem;">
       <p class="eyebrow">KI-skolen</p>
       <h1>Læringssti for KI ved UiO</h1>
       <p class="section-lead">
-        En introduksjon til assistenter, agenter, skills, API-er og KI-modeller ved UiO. Denne siden er en
-        enkel oversikt – hver del har sin egen underside der vi kan legge inn mer detaljert innhold etter hvert.
+        En introduksjon til assistenter, agenter, skills, API-er og KI-modeller ved UiO.
+        KI-skolen er tenkt som et rom for grunnleggende opplæring: hvordan bruke KI trygt og effektivt,
+        og hvordan verktøyene henger sammen.
       </p>
 
       <div class="cards" style="margin-top:1.5rem;">
-        <a class="nav-card" href={`${base}ki-skolen/assistenter`}>
+
+        <div class="nav-card">
           <div class="nav-card__icon">🧑‍🏫</div>
           <h3>Assistenter</h3>
           <p>
             Innføring i KI-assistenter: hvordan de brukes, hvordan de konfigureres og hvordan de støtter
             arbeidshverdagen.
           </p>
-          <span class="nav-card__cta">Gå til assistenter →</span>
-        </a>
+          <p><em>Innhold kommer.</em></p>
+        </div>
 
-        <a class="nav-card" href={`${base}ki-skolen/agenter`}>
+        <div class="nav-card">
           <div class="nav-card__icon">🤖</div>
           <h3>Agenter</h3>
           <p>
             Hva er en agent, hvordan skiller den seg fra assistenter, og hvordan agent-skills gir nye ferdigheter.
           </p>
-          <span class="nav-card__cta">Gå til agenter →</span>
-        </a>
+          <p>
+            Konkrete agent-skills finner du i
+            <a href={`${base}praktisk-bruk/agent-skills/kontor`}>Agent-skills for kontor og læring</a> og
+            <a href={`${base}praktisk-bruk/agent-skills/utvikling`}>Utvikler Agent-skills</a>.
+          </p>
+        </div>
 
-        <a class="nav-card" href={`${base}ki-skolen/skills`}>
+        <div class="nav-card">
           <div class="nav-card__icon">🧩</div>
           <h3>Skills</h3>
           <p>
             Grunnleggende om skills, Agent Skills Open Standard og hvordan ferdigheter pakkes og publiseres.
           </p>
-          <span class="nav-card__cta">Gå til skills →</span>
-        </a>
+          <p><em>Innhold kommer.</em></p>
+        </div>
 
-        <a class="nav-card" href={`${base}ki-skolen/api`}>
+        <div class="nav-card">
           <div class="nav-card__icon">🔗</div>
           <h3>API</h3>
           <p>
             Oversikt over API-er som brukes sammen med KI – for eksempel Nettskjema API og andre tjenester ved UiO.
           </p>
-          <span class="nav-card__cta">Gå til API-er →</span>
-        </a>
+          <p><em>Innhold kommer.</em></p>
+        </div>
 
-        <a class="nav-card" href={`${base}ki-skolen/ki-modeller`}>
+        <div class="nav-card">
           <div class="nav-card__icon">🧠</div>
           <h3>KI-modeller</h3>
           <p>
             Oversikt over KI-modeller som er tilgjengelige ved UiO, og hvordan de brukes i tråd med retningslinjene.
           </p>
-          <span class="nav-card__cta">Gå til KI-modeller →</span>
-        </a>
-      </div>
+          <p><em>Innhold kommer.</em></p>
+        </div>
 
-      <p>
-        KI-skolen er tenkt som et rom for grunnleggende opplæring: hvordan bruke KI trygt og effektivt i egen
-        enhet, hvordan forstå forskjellen på assistenter, agenter og skills, og hvordan verktøyene henger
-        sammen med API-er og KI-modeller.
-      </p>
+      </div>
     </section>
   </main>
 </Layout>

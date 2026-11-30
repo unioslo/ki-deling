@@ -1,17 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
 import Content from "../content/ki-fasilitering.mdx";
-
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : import.meta.env.BASE_URL + "/";
+import { base } from "../utils/base.ts";
 ---
 
-<Layout>
+<Layout title="KI-fasilitering">
   <main class="container" style="max-width:960px;">
-    <nav class="breadcrumb">
-      <a href={base}>Forside</a> / KI-fasilitering
-    </nav>
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'KI-fasilitering' },
+    ]} />
 
     <article class="section" style="padding-top:1.25rem;">
       <p class="eyebrow">KI-strategi</p>

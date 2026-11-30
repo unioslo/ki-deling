@@ -1,0 +1,177 @@
+---
+import Layout from "./Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+
+interface Crumb { label: string; href?: string; }
+
+export interface ContentItem {
+  item: any;
+  Content: any;
+  howTo: string;
+  prompt: string;
+}
+
+interface Props {
+  pageTitle: string;
+  eyebrow: string;
+  h1: string;
+  sectionLead: string;
+  breadcrumbs: Crumb[];
+  items: ContentItem[];
+  allCategories: string[];
+  allApps: string[];
+  allDataLevels: string[];
+  /** 'usecases' | 'assistent' */
+  collectionType: string;
+  modalUrlBase: string;
+  emptyMessage: string;
+}
+
+const {
+  pageTitle, eyebrow, h1, sectionLead,
+  breadcrumbs, items,
+  allCategories, allApps, allDataLevels,
+  collectionType, modalUrlBase, emptyMessage,
+} = Astro.props;
+
+const showCopy = collectionType === 'assistent';
+const resultLabel = collectionType === 'assistent' ? 'prompter' : 'bruksområder';
+
+const indexConfig = JSON.stringify({
+  categories: allCategories,
+  apps: allApps,
+  dataLevels: allDataLevels,
+  resultLabel,
+  modalUrlBase,
+  showCopy,
+});
+
+function dataLevelDot(dl: string) {
+  const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
+  const label = dl === 'Grønn' ? 'Datanivå: Grønn (offentlig)' : dl === 'Gul' ? 'Datanivå: Gul (intern)' : dl === 'Rød' ? 'Datanivå: Rød (sensitiv)' : `Datanivå: ${dl}`;
+  return { cls, label };
+}
+---
+
+<Layout title={pageTitle}>
+  <main class="container" data-content-index={indexConfig} id="content-index-root">
+    <Breadcrumb crumbs={breadcrumbs} />
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{h1}</h1>
+      <p class="section-lead">{sectionLead}</p>
+
+      <div class="banner" style="margin:1.5rem 0;">
+        <span>ℹ️</span>
+        <div><strong>Husk:</strong> fjern eller anonymiser persondata før du limer inn tekst i verktøy som ikke er godkjent for røde data.</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="search" placeholder="Søk etter oppgave, verktøy eller nøkkelord …" aria-label="Søk" />
+        </div>
+        <div class="filter-row" id="filter-verktoy"><span class="filter-row__label">Verktøy</span></div>
+        <div class="filter-row" id="filter-kategori"><span class="filter-row__label">Type</span></div>
+        <div class="filter-row" id="filter-data"><span class="filter-row__label">Datanivå</span></div>
+      </div>
+
+      <div class="result-meta">
+        <span id="result-count" role="status" aria-live="polite"></span>
+        <button class="link-btn" id="reset-filters" hidden>Nullstill filtre</button>
+      </div>
+
+      <div class="usecase-grid" id="grid">
+        {items.map(({ item, howTo, prompt }) => {
+          const d = item.data;
+          const searchTerms = [d.title, d.category, ...(d.applications || []), howTo].join(' ').toLowerCase();
+          return (
+            <article
+              class="usecase-card"
+              data-category={d.category}
+              data-apps={JSON.stringify(d.applications || [])}
+              data-datalevels={JSON.stringify(d.dataLevel || [])}
+              data-search={searchTerms}
+              data-slug={d.slug}
+            >
+              <div class="usecase-card__badges">
+                <span class="badge badge--cat">{d.category}</span>
+                {(d.dataLevel || []).map((dl: string) => {
+                  const { cls, label } = dataLevelDot(dl);
+                  return <span class={`dot ${cls}`} role="img" title={dl} aria-label={label}></span>;
+                })}
+              </div>
+              <h3>{d.title}</h3>
+              <p class="usecase-card__desc">{howTo}</p>
+              <div class="usecase-card__meta">
+                <div><strong>Verktøy:</strong> {(d.applications || []).join(', ')}</div>
+                <div><strong>Målgruppe:</strong> {(d.roles || []).join(', ') || 'Alle'}</div>
+              </div>
+              <div class="usecase-card__actions">
+                <button class="btn btn--ghost" data-action="open" data-slug={d.slug}>Veiledning</button>
+                {showCopy && (
+                  <button class="btn btn--primary" data-action="copy" data-prompt={prompt}>Kopier prompt</button>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div style="display:none;">
+        {items.map(({ item, Content }) => {
+          const d = item.data;
+          return (
+            <template id={`uc-modal-${d.slug}`}>
+              <div class="detail-content" style="box-shadow:none;border:none;padding:0;">
+                <Content />
+              </div>
+            </template>
+          );
+        })}
+      </div>
+
+      <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal">
+          <div class="modal__head">
+            <div>
+              <div class="modal__badges" id="modal-badges"></div>
+              <h2 id="modal-title"></h2>
+            </div>
+            <button class="modal__close" id="modal-close" aria-label="Lukk">&times;</button>
+          </div>
+          <div class="modal__body" id="modal-body"></div>
+          <div class="modal__foot">
+            <a href="#" id="modal-link" class="link-btn">Åpne i egen side →</a>
+            <div style="display:flex;gap:.5rem;">
+              <button class="btn btn--ghost" id="modal-close-2">Lukk</button>
+              {showCopy && (
+                <button class="btn btn--primary" id="modal-copy">Kopier prompt</button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {showCopy && <div class="toast" id="toast" role="status" aria-live="polite"></div>}
+
+      <div class="empty-state" id="no-results" style="display:none;">
+        {emptyMessage}
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import { initContentIndex } from '../scripts/content-index-filter.js';
+    function init() {
+      document.querySelectorAll('[data-content-index]').forEach(root => {
+        initContentIndex(root as HTMLElement);
+      });
+    }
+    init();
+    document.addEventListener('astro:page-load', init);
+  </script>
+</Layout>

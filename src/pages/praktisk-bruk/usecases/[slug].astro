@@ -1,31 +1,41 @@
 ---
 import { getCollection, render } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import { base } from "../../../utils/base.ts";
 
 export async function getStaticPaths() {
-  const x = await getCollection("assistent");
+  const x = await getCollection("usecases");
   return x.map(i => ({ params: { slug: i.data.slug }, props: { item: i } }));
 }
 
 const { item } = Astro.props;
 const { Content } = await render(item);
 const data = item.data;
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+
+function dataLevelDot(dl: string) {
+  const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
+  const label = dl === 'Grønn' ? 'Datanivå: Grønn (offentlig)' : dl === 'Gul' ? 'Datanivå: Gul (intern)' : dl === 'Rød' ? 'Datanivå: Rød (sensitiv)' : `Datanivå: ${dl}`;
+  return { cls, label };
+}
 ---
 
-<Layout>
+<Layout title={data.title}>
   <main class="container">
-    <nav class="breadcrumb">
-      <a href={base}>Forside</a> / <a href={`${base}assistent`}>Assistent</a> / {data.title}
-    </nav>
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'Praktisk bruk', href: `${base}praktisk-bruk` },
+      { label: 'Bruksområder', href: `${base}praktisk-bruk/usecases` },
+      { label: data.title },
+    ]} />
 
     <section class="section" style="padding-top:1.25rem;">
       <div class="detail-hero">
         <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem;">
           <span class="badge badge--cat">{data.category}</span>
-          {(data.dataLevel || []).map(dl => {
-            const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
-            return <span class={`dot ${cls}`} title={dl} aria-label={dl}></span>;
+          {(data.dataLevel || []).map((dl: string) => {
+            const { cls, label } = dataLevelDot(dl);
+            return <span class={`dot ${cls}`} role="img" title={dl} aria-label={label}></span>;
           })}
         </div>
         <h1 style="font-size:1.6rem;font-weight:800;">{data.title}</h1>
@@ -40,10 +50,12 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
           </div>
           <div>
             <div class="field-label">Datanivå</div>
-            <div class="level-dots">{(data.dataLevel || []).map(dl => {
-              const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
-              return <span class={`dot ${cls}`} title={dl} aria-label={dl}></span>;
-            })}</div>
+            <div class="level-dots">
+              {(data.dataLevel || []).map((dl: string) => {
+                const { cls, label } = dataLevelDot(dl);
+                return <span class={`dot ${cls}`} role="img" title={dl} aria-label={label}></span>;
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -53,7 +65,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       </div>
 
       <div style="margin-top:1.5rem;">
-        <a href={`${base}assistent`} class="btn btn--ghost">← Tilbake til oversikt</a>
+        <a href={`${base}praktisk-bruk/usecases`} class="btn btn--ghost">← Tilbake til oversikt</a>
       </div>
     </section>
   </main>
@@ -78,19 +90,14 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
           t.classList.add('is-visible');
           setTimeout(() => t.classList.remove('is-visible'), 2400);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, () => {
-            const ta = document.createElement('textarea');
-            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); done(); } catch (e) {}
-            document.body.removeChild(ta);
-          });
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fbCopy(text, done));
+        } else { fbCopy(text, done); }
+        function fbCopy(t, cb) {
+          const ta = document.createElement('textarea'); ta.value = t;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
           document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); done(); } catch (e) {}
+          try { document.execCommand('copy'); cb(); } catch {}
           document.body.removeChild(ta);
         }
       });

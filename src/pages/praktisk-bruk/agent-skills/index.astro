@@ -1,0 +1,45 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import { base } from "../../../utils/base.ts";
+---
+
+<Layout title="Agent-skills">
+  <main class="container">
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'Praktisk bruk', href: `${base}praktisk-bruk` },
+      { label: 'Agent-skills' },
+    ]} />
+
+    <section class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">Praktisk bruk</p>
+      <h1>Agent-skills</h1>
+      <p class="section-lead">
+        Ferdigheter du kan installere i agentverktøy som Claude Code og GitHub Copilot.
+        Velg katalog etter målgruppe.
+      </p>
+
+      <div class="cards" style="margin-top:1.5rem;">
+        <a class="nav-card" href={`${base}praktisk-bruk/agent-skills/kontor`}>
+          <div class="nav-card__icon">🧩</div>
+          <h3>Kontor og læring</h3>
+          <p>
+            Ferdigheter for hverdagsarbeidet utenfor utvikling – klarspråk, bevisst bruk av KI,
+            Nettskjema-API og arbeidsformer for å lære raskere.
+          </p>
+          <span class="nav-card__cta">Åpne kontor-/læringskatalogen →</span>
+        </a>
+
+        <a class="nav-card" href={`${base}praktisk-bruk/agent-skills/utvikling`}>
+          <div class="nav-card__icon">🧑‍💻</div>
+          <h3>Utvikler-skills</h3>
+          <p>
+            Tekniske ferdigheter for utviklere – arkitektur, sikkerhet, observability, testing og mer.
+          </p>
+          <span class="nav-card__cta">Åpne utviklerkatalogen →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

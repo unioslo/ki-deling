@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from "astro:content";
+import ContentIndexLayout from "../../../layouts/ContentIndexLayout.astro";
+import { base } from "../../../utils/base.ts";
+
+const assistent = await getCollection("assistent");
+
+function extractDescription(body: string) {
+  const m = body.match(/##\s*(?:Hvordan bruker du det|Fremgangsmåte)\s*\n\s*([\s\S]*?)(?=##|$)/);
+  if (!m) return "";
+  const text = m[1].trim().replace(/\r/g, "").replace(/\n/g, " ");
+  return text.substring(0, 120) + (text.length > 120 ? "…" : "");
+}
+function extractPrompt(body: string) {
+  const m = body.match(/##\s*Prompt-eksempel[\s\S]*?```(?:\w*\n)?([\s\S]*?)```/);
+  return m ? m[1].trim().replace(/\r/g, "") : "";
+}
+
+const items = await Promise.all(
+  assistent.map(async (item) => {
+    const { Content } = await render(item);
+    return { item, Content, howTo: extractDescription(item.body ?? ''), prompt: extractPrompt(item.body ?? '') };
+  })
+);
+
+const allCategories = [...new Set(items.map(i => i.item.data.category))].sort();
+const allApps = [...new Set(items.flatMap(i => i.item.data.applications || []))].sort();
+const allDataLevels = [...new Set(items.flatMap(i => i.item.data.dataLevel || []))].sort();
+---
+
+<ContentIndexLayout
+  pageTitle="KI-assistenter"
+  eyebrow="KI-assistent"
+  h1="Ferdiglagde prompter til KI-assistenten"
+  sectionLead="En samling med prompter som hjelper deg å skrive e-poster, notater, rapporter og mer. Kopier, tilpass og lim inn i din kommunikasjonsassistent. Filtrer på verktøy, type oppgave og datanivå."
+  breadcrumbs={[
+    { label: 'Forside', href: base },
+    { label: 'Praktisk bruk', href: `${base}praktisk-bruk` },
+    { label: 'KI-assistenter' },
+  ]}
+  items={items}
+  allCategories={allCategories}
+  allApps={allApps}
+  allDataLevels={allDataLevels}
+  collectionType="assistent"
+  modalUrlBase={`${base}praktisk-bruk/assistent/`}
+  emptyMessage="Ingen prompter matcher filtrene dine. Prøv å nullstille filtrene."
+/>
