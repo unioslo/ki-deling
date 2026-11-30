@@ -13,12 +13,13 @@
   --ink-soft: #3d3d47;
   --muted: #6b6b78;
   --line: #e4e4ec;
-  --bg: #f6f6f9;
+  --bg: #fafafc;
   --surface: #ffffff;
   --surface-2: #fbfbfd;
   --accent: #2563eb;
   --accent-dark: #1d4ed8;
   --header-bg: #1e3a8a;
+  --border-strong: #a3a3b8;
 
   /* Datanivå */
   --green-bg: #dcfce7; --green-text: #166534; --green-border: #86efac;
@@ -330,17 +331,17 @@ blockquote p:last-child { margin-bottom: 0; }
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
   color: var(--ink);
 }
-.nav-card:hover {
+a.nav-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: #cfcfdb;
+  border-color: var(--ink);
   text-decoration: none;
 }
 .nav-card__head {
@@ -386,7 +387,7 @@ blockquote p:last-child { margin-bottom: 0; }
 /* ===================================================== PRAKTISK BRUK ====== */
 .toolbar {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   padding: 0.6rem 0.9rem;
   box-shadow: var(--shadow-sm);
@@ -469,7 +470,7 @@ blockquote p:last-child { margin-bottom: 0; }
 }
 .usecase-card {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
@@ -477,7 +478,7 @@ blockquote p:last-child { margin-bottom: 0; }
   flex-direction: column;
   transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
 }
-.usecase-card:hover { box-shadow: var(--shadow-md); border-color: #cfcfdb; transform: translateY(-2px); }
+.usecase-card:hover { box-shadow: var(--shadow-md); border-color: var(--ink); transform: translateY(-2px); }
 .usecase-card__badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
 .usecase-card h3 {
   font-size: 1.12rem;
