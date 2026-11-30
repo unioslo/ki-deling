@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/zip-skills.cjs && node scripts/build-mcp-index.mjs",
+    "prebuild": "node scripts/zip-skills.cjs",
     "build": "node scripts/build-skills-index.mjs && astro build"
   },
   "dependencies": {
