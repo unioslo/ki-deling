@@ -46,6 +46,13 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI delings- og 
 
   <footer class="site-footer">
     <div class="site-footer__inner">
+      <p class="site-footer__disclaimer">
+        <strong>Proof-of-concept under utvikling.</strong> Dette er et arbeid som pågår. Innhold, lenker og funksjonalitet
+        kan endre seg eller være ufullstendig.
+        Spørsmål? Kontakt <a class="js-mail" data-user="ai-contact" data-domain="usit.uio.no" href="#kontakt">ai-contact [på] usit.uio.no</a>.
+      </p>
+    </div>
+    <div class="site-footer__inner">
       <span>UiOs KI delings- og kompetanseplattform · Universitetet i Oslo</span>
       <span>Følg <a href="https://www.uio.no/tjenester/it/ki/" target="_blank" rel="noopener">UiOs retningslinjer for bruk av KI</a></span>
     </div>
@@ -61,6 +68,11 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI delings- og 
         toggle.setAttribute('aria-expanded', String(open));
       });
     }
+    document.querySelectorAll('a.js-mail').forEach((a) => {
+      const address = a.dataset.user + '@' + a.dataset.domain;
+      a.href = 'mailto:' + address;
+      a.textContent = address;
+    });
     document.querySelector('.skip-link')?.addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.getElementById('hovedinnhold');

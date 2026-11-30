@@ -197,6 +197,13 @@ blockquote p:last-child { margin-bottom: 0; }
   background: var(--surface);
   margin-top: 3rem;
 }
+.site-footer__disclaimer {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
 .site-footer__inner {
   max-width: var(--maxw);
   margin: 0 auto;
