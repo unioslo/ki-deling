@@ -30,7 +30,7 @@ function createDeck(title: string): Pptx {
   const pptx = new pptxgen();
   pptx.layout = "LAYOUT_WIDE";
   pptx.title = title;
-  pptx.author = "UiOs plattform for deling og kompetanse";
+  pptx.author = "UiOs KI-hub for deling og læring";
   steps.forEach((st, idx) => {
     pptx.defineSlideMaster({
       title: masterName(idx),
@@ -69,7 +69,7 @@ function titleSlide(pptx: Pptx, i: number) {
   });
   s.addText(steps[i].title, { x: 0.8, y: 2.2, w: 11.5, h: 1.3, fontSize: 54, bold: true, color: C.white, fontFace: FONT });
   s.addText(steps[i].subtitle, { x: 0.8, y: 3.6, w: 11.5, h: 0.8, fontSize: 26, color: C.white, fontFace: FONT });
-  s.addText("Veikart for egen KI-strategi · UiOs plattform for deling og kompetanse", {
+  s.addText("Veikart for egen KI-strategi · UiOs KI-hub for deling og læring", {
     x: 0.8, y: 6.6, w: 11.5, h: 0.4, fontSize: 14, color: "BFDBFE", fontFace: FONT,
   });
 }
@@ -78,7 +78,7 @@ function overviewSlides(pptx: Pptx) {
   const t = pptx.addSlide({ masterName: "TITLE" });
   t.addText(combinedDeck.title, { x: 0.8, y: 2.2, w: 11.5, h: 1.3, fontSize: 54, bold: true, color: C.white, fontFace: FONT });
   t.addText(combinedDeck.subtitle, { x: 0.8, y: 3.6, w: 11.5, h: 0.8, fontSize: 28, color: C.white, fontFace: FONT });
-  t.addText("UiOs plattform for deling og kompetanse", {
+  t.addText("UiOs KI-hub for deling og læring", {
     x: 0.8, y: 6.6, w: 11.5, h: 0.4, fontSize: 14, color: "BFDBFE", fontFace: FONT,
   });
 

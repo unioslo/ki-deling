@@ -6,7 +6,7 @@ interface Props {
   title?: string;
 }
 const { title } = Astro.props;
-const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs plattform for deling og kompetanse';
+const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deling og læring';
 ---
 <!doctype html>
 <html lang="no">
@@ -26,7 +26,7 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs plattform for d
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href={base}>
-        <span>UiOs plattform for deling og kompetanse</span>
+        <span>UiOs KI-hub for deling og læring</span>
       </a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Meny" aria-expanded="false" aria-controls="site-nav">☰</button>
       <nav class="site-nav" id="site-nav" aria-label="Hovednavigasjon">
@@ -52,7 +52,7 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs plattform for d
       </p>
     </div>
     <div class="site-footer__inner">
-      <span>UiOs plattform for deling og kompetanse · Universitetet i Oslo</span>
+      <span>UiOs KI-hub for deling og læring · Universitetet i Oslo</span>
       <span>Følg <a href="https://www.uio.no/tjenester/ki/retningslinjer/index.html" target="_blank" rel="noopener">UiOs retningslinjer for bruk av KI</a></span>
     </div>
   </footer>
