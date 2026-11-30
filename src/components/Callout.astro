@@ -45,6 +45,14 @@ const { icon, label } = meta[type];
   .callout-box--warning { --cb-bg: #fff7ed; --cb-border: #f97316; --cb-text: #7c2d12; }
   .callout-box--tip { --cb-bg: #f0fdf4; --cb-border: #22c55e; --cb-text: #14532d; }
 
+  @media (prefers-color-scheme: dark) {
+    .callout-box { --cb-bg: #202433; --cb-border: #4b5068; --cb-text: #e5e7f0; }
+    .callout-box--note { --cb-bg: #14233f; --cb-border: #3b82f6; --cb-text: #bfdbfe; }
+    .callout-box--example { --cb-bg: #231845; --cb-border: #8b5cf6; --cb-text: #ddd6fe; }
+    .callout-box--warning { --cb-bg: #2b1a0c; --cb-border: #f97316; --cb-text: #fdba74; }
+    .callout-box--tip { --cb-bg: #0d2615; --cb-border: #22c55e; --cb-text: #bbf7d0; }
+  }
+
   .callout-box__head {
     display: flex;
     align-items: center;

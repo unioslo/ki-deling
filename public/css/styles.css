@@ -10,6 +10,7 @@
   --uio-red: #b60000;
   --uio-red-dark: #8f0000;
   --ink: #16161d;
+  --on-ink: #ffffff;
   --ink-soft: #26262e;
   --muted: #3f3f4b;
   --line: #d6dcee;
@@ -33,6 +34,66 @@
   --shadow-md: 0 6px 18px -6px rgba(16, 16, 29, 0.18);
   --shadow-lg: 0 20px 40px -12px rgba(16, 16, 29, 0.28);
   --maxw: 1180px;
+}
+
+/* ------------------------------------------------------------- Dark mode -- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1f2f7;
+    --ink-soft: #d9dbe6;
+    --muted: #b3b6c6;
+    --line: #353a50;
+    --bg: #121212;
+    --surface: #1c2030;
+    --surface-2: #232839;
+    --accent: #60a5fa;
+    --accent-dark: #93c5fd;
+    --header-bg: #1b2a5e;
+    --border-strong: #5a5f7a;
+    --uio-red: #ff6b6b;
+    --uio-red-dark: #ff8a8a;
+    --on-ink: #16161d;
+
+    --green-bg: #052e16; --green-text: #86efac; --green-border: #166534;
+    --yellow-bg: #2d2200; --yellow-text: #fde047; --yellow-border: #854d0e;
+    --red-bg: #2d1515; --red-text: #fca5a5; --red-border: #7f1d1d;
+    --black-bg: #1f2937; --black-text: #e5e7eb; --black-border: #4b5563;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 6px 18px -6px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Elementer som bruker --ink som bakgrunn trenger mørk tekst */
+  .skip-link, .btn--dark, .chip.is-active, .tools-table thead th,
+  .rule__num, .toast { color: var(--on-ink); }
+  .btn--dark:hover { background: #fff; }
+  .btn--primary, .step__num { color: #121212; }
+  .btn--ghost:hover { background: var(--surface-2); }
+  .chip:hover { border-color: var(--border-strong); }
+
+  .hero {
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(255, 107, 107, 0.10), transparent 60%),
+      linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  }
+  .nav-card__icon { background: var(--surface-2); border-color: var(--border-strong); }
+  .search input:focus { background: var(--surface-2); }
+  .modal__close:hover { background: var(--surface); }
+  .embed-frame { background: var(--surface); }
+
+  .banner, .note { background: #14233f; border-color: #1e40af; color: #bfdbfe; }
+  .callout { background: #2b1a0c; border-color: #7c2d12; color: #fdba74; }
+  .info-box--risk { background: #2d1515; }
+
+  .badge--cat { background: #082f49; color: #7dd3fc; }
+  .badge--tool { background: #2e1065; color: #c4b5fd; }
+  .badge--level-beginner { background: #052e16; color: #86efac; border-color: #166534; }
+  .badge--level-intermediate { background: #2d1a00; color: #fcd34d; border-color: #78350f; }
+  .badge--level-advanced { background: #2d1515; color: #fca5a5; border-color: #7f1d1d; }
+  .badge--technical { background: #082f49; color: #7dd3fc; border-color: #0c4a6e; }
+  .badge--non-technical { background: #3b0764; color: #d8b4fe; border-color: #6b21a8; }
+  .badge--platform { background: #292524; color: #d6d3d1; border-color: #44403c; }
 }
 
 /* ------------------------------------------------------------------ Base -- */
