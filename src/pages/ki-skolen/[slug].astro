@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { base } from "../../utils/base.ts";
+
+export async function getStaticPaths() {
+  const lessons = await getCollection("kiSkolen", ({ data }) => !data.draft);
+  return lessons.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const data = item.data;
+---
+
+<Layout title={data.title}>
+  <main class="container" style="max-width:960px;">
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'KI-skolen', href: `${base}ki-skolen` },
+      { label: data.title },
+    ]} />
+
+    <article class="section" style="padding-top:1.25rem;">
+      <p class="eyebrow">KI-skolen</p>
+      <h1>{data.title}</h1>
+      <p class="section-lead">{data.summary}</p>
+
+      <div class="detail-content">
+        <Content />
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <a href={`${base}ki-skolen`} class="btn btn--ghost">← Tilbake til KI-skolen</a>
+      </div>
+    </article>
+  </main>
+</Layout>

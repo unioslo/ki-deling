@@ -58,9 +58,21 @@ const guides = defineCollection({
   }),
 });
 
+const kiSkolen = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/ki-skolen" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    icon: z.string(),
+    order: z.number(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   usecases,
   assistent,
   skills,
-  guides
+  guides,
+  kiSkolen,
 };

@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
+import AssistantInstructionTip from "../../../components/AssistantInstructionTip.astro";
 import { base } from "../../../utils/base.ts";
 
 export async function getStaticPaths() {
@@ -62,6 +63,7 @@ function dataLevelDot(dl: string) {
 
       <div class="detail-content" id="detail-content">
         <Content />
+        <AssistantInstructionTip />
       </div>
 
       <div style="margin-top:1.5rem;">
@@ -72,36 +74,8 @@ function dataLevelDot(dl: string) {
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script is:inline>
-    const pre = document.querySelector('#detail-content pre');
-    if (pre) {
-      const wrap = document.createElement('div');
-      wrap.className = 'prompt-wrap';
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(pre);
-      const btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = 'Kopier';
-      btn.addEventListener('click', () => {
-        const text = pre.textContent;
-        const done = () => {
-          const t = document.getElementById('toast');
-          t.textContent = 'Prompt kopiert til utklippstavlen';
-          t.classList.add('is-visible');
-          setTimeout(() => t.classList.remove('is-visible'), 2400);
-        };
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(() => fbCopy(text, done));
-        } else { fbCopy(text, done); }
-        function fbCopy(t, cb) {
-          const ta = document.createElement('textarea'); ta.value = t;
-          ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); cb(); } catch {}
-          document.body.removeChild(ta);
-        }
-      });
-      wrap.appendChild(btn);
-    }
+  <script>
+    import { addCopyButtons } from '../../../scripts/prompt-copy.js';
+    addCopyButtons(document.getElementById('detail-content'));
   </script>
 </Layout>

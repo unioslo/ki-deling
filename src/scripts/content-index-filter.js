@@ -6,6 +6,8 @@
  *                        "modalUrlBase":"...", "resultLabel":"..."}'
  */
 
+import { addCopyButtons } from './prompt-copy.js';
+
 const initialized = new WeakSet();
 
 export function initContentIndex(root) {
@@ -116,7 +118,7 @@ export function initContentIndex(root) {
     if (badgesEl) badgesEl.innerHTML = bh;
 
     const body = get('modal-body');
-    if (body) { body.innerHTML = ''; body.appendChild(tpl.content.cloneNode(true)); }
+    if (body) { body.innerHTML = ''; body.appendChild(tpl.content.cloneNode(true)); if (showCopy) addCopyButtons(body); }
 
     const linkEl = get('modal-link');
     if (linkEl) linkEl.href = modalUrlBase + slug;

@@ -1,3 +1,4 @@
+import { addCopyButtons } from "./prompt-copy.js";
 import { domainLabels, domainClasses, levelLabels } from "../utils/labels.ts";
 
 const initialized = new WeakSet();
@@ -496,6 +497,7 @@ function parseArray(value, context) {
     }
 
     modalBody.replaceChildren(template.content.cloneNode(true));
+    addCopyButtons(modalBody);
 
     if (!modalOpen) {
       lastFocused = document.activeElement;

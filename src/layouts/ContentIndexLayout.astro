@@ -1,6 +1,7 @@
 ---
 import Layout from "./Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import AssistantInstructionTip from "../components/AssistantInstructionTip.astro";
 
 interface Crumb { label: string; href?: string; }
 
@@ -128,6 +129,7 @@ function dataLevelDot(dl: string) {
             <template id={`uc-modal-${d.slug}`}>
               <div class="detail-content" style="box-shadow:none;border:none;padding:0;">
                 <Content />
+                {showCopy && <AssistantInstructionTip />}
               </div>
             </template>
           );

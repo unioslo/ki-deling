@@ -1,0 +1,58 @@
+---
+type CalloutType = "note" | "example" | "warning" | "tip";
+
+interface Props {
+  type?: CalloutType;
+  title?: string;
+}
+
+const { type = "note", title } = Astro.props;
+
+const meta: Record<CalloutType, { icon: string; label: string }> = {
+  note: { icon: "📝", label: "Merk" },
+  example: { icon: "💡", label: "Eksempel" },
+  warning: { icon: "⚠️", label: "Obs" },
+  tip: { icon: "✅", label: "Tips" },
+};
+
+const { icon, label } = meta[type];
+---
+
+<aside class={`callout-box callout-box--${type}`} aria-label={title ?? label}>
+  <div class="callout-box__head">
+    <span aria-hidden="true">{icon}</span>
+    <strong>{title ?? label}</strong>
+  </div>
+  <div class="callout-box__body"><slot /></div>
+</aside>
+
+<style>
+  .callout-box {
+    --cb-bg: #f4f4f8;
+    --cb-border: #c9c9d6;
+    --cb-text: #2b2b36;
+    margin: 1.25rem 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--cb-bg);
+    border: 1px solid var(--cb-border);
+    border-left-width: 5px;
+    border-radius: var(--radius-sm, 9px);
+    color: var(--cb-text);
+    font-size: 0.95rem;
+  }
+  .callout-box--note { --cb-bg: #eff6ff; --cb-border: #3b82f6; --cb-text: #1e3a8a; }
+  .callout-box--example { --cb-bg: #f5f3ff; --cb-border: #8b5cf6; --cb-text: #4c1d95; }
+  .callout-box--warning { --cb-bg: #fff7ed; --cb-border: #f97316; --cb-text: #7c2d12; }
+  .callout-box--tip { --cb-bg: #f0fdf4; --cb-border: #22c55e; --cb-text: #14532d; }
+
+  .callout-box__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .callout-box__body > :first-child { margin-top: 0; }
+  .callout-box__body > :last-child { margin-bottom: 0; }
+  .callout-box__body :global(ul),
+  .callout-box__body :global(ol) { margin-left: 1.25rem; }
+</style>

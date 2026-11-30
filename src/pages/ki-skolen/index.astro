@@ -1,7 +1,10 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { base } from "../../utils/base.ts";
+
+const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Layout title="KI-skolen">
@@ -21,57 +24,23 @@ import { base } from "../../utils/base.ts";
       </p>
 
       <div class="cards" style="margin-top:1.5rem;">
-
-        <div class="nav-card">
-          <div class="nav-card__icon">🧑‍🏫</div>
-          <h3>Assistenter</h3>
-          <p>
-            Innføring i KI-assistenter: hvordan de brukes, hvordan de konfigureres og hvordan de støtter
-            arbeidshverdagen.
-          </p>
-          <p><em>Innhold kommer.</em></p>
-        </div>
-
-        <div class="nav-card">
-          <div class="nav-card__icon">🤖</div>
-          <h3>Agenter</h3>
-          <p>
-            Hva er en agent, hvordan skiller den seg fra assistenter, og hvordan agent-skills gir nye ferdigheter.
-          </p>
-          <p>
-            Konkrete agent-skills finner du i
-            <a href={`${base}praktisk-bruk/agent-skills/kontor`}>Agent-skills for kontor og læring</a> og
-            <a href={`${base}praktisk-bruk/agent-skills/utvikling`}>Utvikler Agent-skills</a>.
-          </p>
-        </div>
-
-        <div class="nav-card">
-          <div class="nav-card__icon">🧩</div>
-          <h3>Skills</h3>
-          <p>
-            Grunnleggende om skills, Agent Skills Open Standard og hvordan ferdigheter pakkes og publiseres.
-          </p>
-          <p><em>Innhold kommer.</em></p>
-        </div>
-
-        <div class="nav-card">
-          <div class="nav-card__icon">🔗</div>
-          <h3>API</h3>
-          <p>
-            Oversikt over API-er som brukes sammen med KI – for eksempel Nettskjema API og andre tjenester ved UiO.
-          </p>
-          <p><em>Innhold kommer.</em></p>
-        </div>
-
-        <div class="nav-card">
-          <div class="nav-card__icon">🧠</div>
-          <h3>KI-modeller</h3>
-          <p>
-            Oversikt over KI-modeller som er tilgjengelige ved UiO, og hvordan de brukes i tråd med retningslinjene.
-          </p>
-          <p><em>Innhold kommer.</em></p>
-        </div>
-
+        {lessons.map(({ id, data }) => {
+          const inner = (
+            <>
+              <div class="nav-card__head">
+                <div class="nav-card__icon" aria-hidden="true">{data.icon}</div>
+                <h3>{data.title}</h3>
+              </div>
+              <p>{data.summary}</p>
+              {data.draft
+                ? <p><em>Innhold kommer.</em></p>
+                : <span class="nav-card__cta">Les mer →</span>}
+            </>
+          );
+          return data.draft
+            ? <div class="nav-card">{inner}</div>
+            : <a class="nav-card" href={`${base}ki-skolen/${id}/`}>{inner}</a>;
+        })}
       </div>
     </section>
   </main>
