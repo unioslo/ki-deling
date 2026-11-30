@@ -1,7 +1,7 @@
 ---
 title: canvas-api
 slug: canvas-api
-name: uio-canvas-api
+name: canvas-api
 description: "Use when an agent needs to work with the UiO Canvas LMS API from scratch, including bearer-token auth, developer-key integrations, user-scoped permissions, and safe read-before-write workflows on /api/v1 endpoints."
 category: "Læringsplattform"
 status: "beta"           
