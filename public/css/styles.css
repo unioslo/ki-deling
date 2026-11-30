@@ -315,9 +315,9 @@ blockquote p:last-child { margin-bottom: 0; }
     linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--line);
 }
-.hero__inner { max-width: var(--maxw); margin: 0 auto; padding: 3.5rem 1.25rem 2.75rem; }
-.hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
-.hero p { color: var(--ink-soft); font-size: 1.1rem; max-width: 62ch; margin-top: 1rem; }
+.hero__inner { max-width: var(--maxw); margin: 0 auto; padding: 1.75rem 1.25rem 1.5rem; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; }
+.hero p { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; max-width: 100ch; margin-top: 0.6rem; }
 .hero__meta { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* Section-kort på forsiden */
