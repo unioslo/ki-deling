@@ -3,6 +3,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "check:content": "node scripts/check-content.mjs",
     "prebuild": "node scripts/zip-skills.cjs",
     "build": "node scripts/build-skills-index.mjs && astro build"
   },
