@@ -1,39 +1,140 @@
 ---
 interface Props {
   title: string;
+  subtitle?: string;
+  /** Step number; gives the accordion the numbered "steg" look */
+  step?: number;
+  id?: string;
+  /** Title of the next step; shows a "Neste steg" button when set together with nextId */
+  nextId?: string;
+  nextTitle?: string;
   open?: boolean;
 }
 
-const { title, open = false } = Astro.props;
+const { title, subtitle, step, id, nextId, nextTitle, open = false } = Astro.props;
 ---
 
-<details class="accordion" open={open}>
-  <summary>{title}</summary>
+<details class:list={["accordion", { "accordion--step": step }]} id={id} open={open}>
+  <summary>
+    {step && <span class="accordion__num"><span class="sr-only">Steg </span>{step}</span>}
+    <span class="accordion__title">
+      <span class="accordion__title-main">{title}</span>
+      {subtitle && <span class="accordion__title-sub">{subtitle}</span>}
+    </span>
+    <span class="accordion__chevron" aria-hidden="true">▾</span>
+  </summary>
   <div class="accordion-content">
     <slot />
+    {nextId && (
+      <p class="accordion__next">
+        <button type="button" class="btn btn--primary" data-next-step={nextId}>
+          Neste steg{nextTitle ? `: ${nextTitle}` : ""} →
+        </button>
+      </p>
+    )}
   </div>
 </details>
 
 <style>
   .accordion {
     margin-block: 1rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid #dce3ed;
-    border-radius: 0.75rem;
-    background: #f8faff;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 80px;
+    position: relative;
   }
 
   summary {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1.1rem;
     cursor: pointer;
+    list-style: none;
     font-weight: 600;
+    border-radius: var(--radius);
   }
-
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--surface-2); }
   summary:focus-visible {
-    outline: 2px solid #3459c7;
-    outline-offset: 4px;
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
   }
 
-  .accordion-content {
-    padding-top: 0.75rem;
+  .accordion__num {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--header-bg);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+  }
+  .accordion__title {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  .accordion__title-main { font-size: 1.05rem; }
+  .accordion__title-sub { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+  .accordion__chevron {
+    margin-left: auto;
+    transition: transform 0.2s;
+    color: var(--ink-soft);
+  }
+  details[open] > summary .accordion__chevron { transform: rotate(180deg); }
+  details[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
+
+  .accordion-content { padding: 1rem 1.25rem 1.25rem; }
+  .accordion__next { margin-top: 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accordion__chevron { transition: none; }
   }
 </style>
+
+<script>
+  function openStep(id: string, focus = true) {
+    const el = document.getElementById(id);
+    if (!(el instanceof HTMLDetailsElement)) return false;
+    el.open = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (focus) el.querySelector("summary")?.focus({ preventScroll: true });
+    return true;
+  }
+
+  function fromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id) openStep(id, false);
+  }
+
+  // Open steps from the roadmap cards and "Neste steg" buttons without
+  // leaving a #hash in the URL, so a page refresh starts with all steps closed.
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+
+    const btn = target.closest<HTMLElement>("[data-next-step]");
+    if (btn) {
+      const current = btn.closest("details");
+      if (current) current.open = false;
+      openStep(btn.dataset.nextStep!);
+      return;
+    }
+
+    const link = target.closest<HTMLAnchorElement>('a[href^="#steg-"]');
+    if (link) {
+      e.preventDefault();
+      openStep(link.getAttribute("href")!.slice(1));
+    }
+  });
+
+  // Manually typed #steg-N in the address bar still opens that step
+  window.addEventListener("hashchange", fromHash);
+</script>
