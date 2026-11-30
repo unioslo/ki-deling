@@ -10,16 +10,16 @@
   --uio-red: #b60000;
   --uio-red-dark: #8f0000;
   --ink: #16161d;
-  --ink-soft: #3d3d47;
-  --muted: #6b6b78;
-  --line: #e4e4ec;
-  --bg: #fafafc;
-  --surface: #ffffff;
-  --surface-2: #fbfbfd;
+  --ink-soft: #33333d;
+  --muted: #52525f;
+  --line: #d6dcee;
+  --bg: #ffffff;
+  --surface: #f4f6fe; /* UiO blue-gray – cards */
+  --surface-2: #f4f6fe;
   --accent: #2563eb;
   --accent-dark: #1d4ed8;
   --header-bg: #1e3a8a;
-  --border-strong: #a3a3b8;
+  --border-strong: #80809a;
 
   /* Datanivå */
   --green-bg: #dcfce7; --green-text: #166534; --green-border: #86efac;
