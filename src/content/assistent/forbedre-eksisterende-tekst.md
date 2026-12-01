@@ -18,8 +18,6 @@ tags:
   - ki
 ---
 
-# Forbedre eksisterende tekst
-
 ## Hvordan bruker du det
 
 Gjøre tekster mer pedagogiske og oversiktlig

@@ -18,8 +18,6 @@ tags:
   - ki
 ---
 
-# Lage utkast til mail
-
 ## Verdi
 
 Sparer tid

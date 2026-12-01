@@ -15,8 +15,6 @@ tags:
   - ki
 ---
 
-# Tolke dårlig formulerte innmeldte saker
-
 ## Hvordan bruker du det
 
 Du limer inn en uklar henvendelse og ber modellen tolke hva innmelder egentlig trenger.

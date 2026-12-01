@@ -18,8 +18,6 @@ tags:
   - ki
 ---
 
-# Møtereferater (fra notater)
-
 ## Hvordan bruker du det
 
 Renskriver kladd/notater til et pent referat

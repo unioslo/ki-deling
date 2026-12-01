@@ -15,8 +15,6 @@ tags:
   - ki
 ---
 
-# Brukerveiledning
-
 ## Hvordan bruker du det
 
 Last opp eller lenk til alle relevante veiledninger i Gemini LM (FKA Gemini Notebook) og bruk den som veilednings-chatbot

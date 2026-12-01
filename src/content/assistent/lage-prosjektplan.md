@@ -16,8 +16,6 @@ tags:
   - ki
 ---
 
-# Lage prosjektplan
-
 ## Hvordan bruker du det
 
 Få utkast til prosjektplaner. Kan bli ganske detaljert gitt at du prompter godt.

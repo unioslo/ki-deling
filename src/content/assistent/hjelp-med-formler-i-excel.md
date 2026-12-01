@@ -16,8 +16,6 @@ tags:
   - ki
 ---
 
-# Hjelp med formler i excel
-
 ## Hvordan bruker du det
 
 Spør med "vanlig språk" hvordan jeg kan få til ting som trenger en eller flere formler i excel

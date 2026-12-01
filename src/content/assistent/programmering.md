@@ -16,8 +16,6 @@ tags:
   - ki
 ---
 
-# Programmering
-
 ## Hvordan bruker du det
 
 Ber GPT UiO eller Gemini om å opptre som en erfaren programmerer og bistå med programmeringsoppgave / problem som kan løses med kode. OBS: Viktig at noen med kompetanse nok kan verifisere at koden vil fungere

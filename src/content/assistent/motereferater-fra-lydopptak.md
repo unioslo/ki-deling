@@ -17,8 +17,6 @@ tags:
   - ki
 ---
 
-# Møtereferater (fra lydopptak)
-
 ## Hvordan bruker du det
 
 Tar opptak på datamaskinen, laster opp til autotekst, fjerner alle ev. røde data fra trasnkripsjon, ber så GPT UiO eller gemini om å lage et møtereferat bsert på transkripsjonen og møteagendaen.

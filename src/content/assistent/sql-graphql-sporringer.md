@@ -16,8 +16,6 @@ tags:
   - ki
 ---
 
-# SQL / GraphQL-spørringer 
-
 ## Hvordan bruker du det
 
 Du ber modellen lage en ny spørring, forklare en eksisterende eller finne feil i en som ikke virker.

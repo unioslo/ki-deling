@@ -17,8 +17,6 @@ tags:
   - ki
 ---
 
-# Veiledning med krevende saker
-
 ## Hvordan bruker du det
 
 Legger inn bakgrunnsinfo/tekster/relevante kilder og ber om hjelp med å forstå en problemstilling du selv ikke mestrer helt. Be KI om hjelp til hvordan det kan følges opp, og deretter tar du kontakt med personen med ansvaret for oppfølging.

@@ -16,8 +16,6 @@ tags:
   - ki
 ---
 
-# Brainstorming/diskutere ideer
-
 ## Hvordan bruker du det
 
 Diskuterer problemstillinger/utfordringer for å få ideer og sjekke logikk

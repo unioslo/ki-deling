@@ -17,8 +17,6 @@ tags:
   - ki
 ---
 
-# Oversette til/fra Engelsk
-
 ## Hvordan bruker du det
 
 Oversetter tekster til og fra engelsk

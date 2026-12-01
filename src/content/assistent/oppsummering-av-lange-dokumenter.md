@@ -16,8 +16,6 @@ tags:
   - ki
 ---
 
-# Oppsummering av lange dokumenter
-
 ## Hvordan bruker du det
 
 Du limer inn teksten (eller laster opp dokumentet) og ber om en oppsummering, hovedpunkter eller en liste over beslutninger og oppgaver.

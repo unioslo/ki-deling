@@ -15,8 +15,6 @@ tags:
   - ki
 ---
 
-# Lage presentasjon
-
 ## Fremgangsmåte
 
 Beskriv tema, målgruppe og ønsket lengde/antall slides for presentasjonen. Gemini (med tilgang til Google Slides) kan generere et utkast til presentasjon direkte som du deretter kan redigere videre i Slides. Be gjerne om forslag til talepunkter/notater til hver slide i tillegg til selve slidene.
