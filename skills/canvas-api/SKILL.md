@@ -1,8 +1,8 @@
 ---
-title: canvas-api
+title: Canvas API
 slug: canvas-api
 name: canvas-api
-description: "Use when an agent needs to work with the UiO Canvas LMS API from scratch, including bearer-token auth, developer-key integrations, user-scoped permissions, and safe read-before-write workflows on /api/v1 endpoints."
+description: "Bruk når en agent må arbeide med UiO Canvas LMS API fra bunnen av, inkludert autentisering med bearer-token, integrasjoner med utviklernøkler, brukerspesifikke tillatelser og sikre arbeidsflyter der man leser før man skriver på `/api/v1`-endepunkter."
 category: "Læringsplattform"
 status: "beta"           
 owner: "Lex Nederbragt" 
@@ -28,55 +28,54 @@ docs_url: "https://github.uio.no/alexajo/agent-skolen"
 
 ---
 
-# UiO Canvas API
+# Canvas API ved UiO
 
-Use this skill for work against the UiO Canvas instance:
+Bruk denne skillen når du jobber mot Canvas-instansen til UiO:
 
-- base site: `https://uio.instructure.com`
-- API base pattern: `https://uio.instructure.com/api/v1`
+- nettsted: `https://uio.instructure.com`
+- mønster for API-adressen: `https://uio.instructure.com/api/v1`
 
-Treat Canvas access as user-scoped bearer-token access. In practice, that means:
+Behandle tilgangen til Canvas som tilgang med bearertoken knyttet til en bruker. Det betyr i praksis:
 
-- the token usually represents a user session or app grant with that user's permissions
-- the accessible data depends on that user's Canvas role and permissions
-- for app integrations, developer-key scopes still matter
+- tokenet representerer vanligvis en brukerøkt eller en app-tillatelse med den brukerens rettigheter
+- hvilke data du får tilgang til, avhenger av brukerens rolle og rettigheter i Canvas
+- for app-integrasjoner gjelder fortsatt scopene som er satt på developer key
 
-Do not assume "the app authenticates as itself and automatically sees all courses". That assumption is wrong here.
+Ikke anta at «appen autentiserer seg som seg selv og automatisk ser alle emner». Den antakelsen er feil her.
 
-## Canonical docs
+## Offisiell dokumentasjon
 
-- general docs: `https://developerdocs.instructure.com/services/canvas`
-- OAuth docs: `https://developerdocs.instructure.com/services/canvas/oauth2/file.oauth`
-- developer key docs: `https://developerdocs.instructure.com/services/canvas/oauth2/file.developer_keys`
-- REST API reference root: `https://developerdocs.instructure.com/services/canvas/resources`
+- generell dokumentasjon: `https://developerdocs.instructure.com/services/canvas`
+- OAuth: `https://developerdocs.instructure.com/services/canvas/oauth2/file.oauth`
+- developer keys: `https://developerdocs.instructure.com/services/canvas/oauth2/file.developer_keys`
+- REST API-referanse: `https://developerdocs.instructure.com/services/canvas/resources`
 
-## Auth model
+## Autentiseringsmodell
 
-Use OAuth2 with a Canvas developer key.
+Bruk OAuth2 med en developer key i Canvas.
 
-This is the correct model for multi-user or reusable applications. Expect:
+Dette er riktig modell for applikasjoner som har flere brukere eller skal gjenbrukes. Forvent:
 
-- a client id and client secret tied to a developer key
-- user authorization in Canvas
-- short-lived access tokens
-- refresh-token handling
-- scope restrictions defined on the developer key
+- en klient-ID og en klienthemmelighet knyttet til en developer key
+- at brukeren godkjenner tilgangen i Canvas
+- tilgangstokener med kort levetid
+- håndtering av refresh-token
+- scope-begrensninger som er definert på developer key
 
+## Regler for tokenhåndtering
 
-## Token handling rules
+- aldri commit tilgangstokener, klienthemmeligheter, kopierte øktdata eller lokale konfigurasjonsfiler som inneholder dem
+- lagre lokale påloggingsopplysninger i en konfigurasjonsfil eller i miljøvariabler
+- gjenbruk et tilgangstoken til det utløper
+- med OAuth2: forny tokenet i stedet for å starte en ny godkjenningsflyt
+- hvis du ikke har et gyldig token, stopp og finn ut om det som mangler er brukergodkjenning, oppsett av developer key eller godkjenning fra institusjonen
 
-- never commit access tokens, client secrets, copied session data, or local config files containing them
-- store local credentials in config or environment variables
-- reuse an access token until expiry
-- if using OAuth2, refresh the token rather than forcing a new authorization flow
-- if no valid token is available, stop and identify whether the missing piece is user authorization, developer-key setup, or institutional approval
+## Lokal konfigurasjon
 
-## Local config convention
+En praktisk konvensjon er en TOML-fil som bare brukeren selv har tilgang til:
 
-In this repo, a practical local convention is a user-only JSON config file such as:
-
-- path: `~/.config\uio-apis.toml`
-- Canvas section example:
+- sti: `~/.config/uio-apis.toml`
+- eksempel på Canvas-seksjonen:
 
 ```toml
 [Canvas]
@@ -84,74 +83,74 @@ api_token = "<your_api_token>"
 endpoint = "https://uio.instructure.com/api/v1"
 ```
 
-If the config file is missing or the fields are empty, stop and ask for the correct credential source instead of guessing.
+Hvis konfigurasjonsfilen mangler eller feltene er tomme, stopp og spør hvor påloggingsopplysningene skal hentes fra, i stedet for å gjette.
 
-## Permission model
+## Tillatelsesmodell
 
-Canvas access is layered.
+Tilgangen til Canvas har flere lag.
 
-A request can fail even with a valid bearer token if:
+En forespørsel kan feile selv med et gyldig bearertoken hvis:
 
-- the user behind the token lacks permission in the target course or account
-- the developer key does not have the required scope
-- the integration has not been enabled by the institution
+- brukeren bak tokenet mangler rettigheter i emnet eller kontoen
+- developer key mangler nødvendig scope
+- institusjonen ikke har aktivert integrasjonen
 
-For UiO specifically, do not assume developer-key setup is self-service. If the integration needs new scopes or app registration, institutional Canvas administrators may need to be involved.
+Ved UiO kan du ikke anta at du kan sette opp developer key selv. Hvis integrasjonen trenger nye scopes eller app-registrering, må Canvas-administratorene ved institusjonen kanskje involveres.
 
-## Request pattern
+## Mønster for forespørsler
 
-Use:
+Bruk:
 
-- base URL `https://uio.instructure.com/api/v1`
-- header `Authorization: Bearer <token>`
-- `curl` plus `jq` for one-off exploration and payload construction
+- adressen `https://uio.instructure.com/api/v1`
+- headeren `Authorization: Bearer <token>`
+- `curl` og `jq` for enkeltstående utforsking og for å bygge opp innholdet i forespørsler
 
-General workflow:
+Generell arbeidsflyt:
 
-1. determine which auth mode is available
-2. confirm the token is valid
-3. confirm the user and integration have access to the target resource
-4. read the existing resource before changing it
-5. perform the write
-6. verify with a follow-up GET
+1. finn ut hvilken autentiseringsmåte som er tilgjengelig
+2. bekreft at tokenet er gyldig
+3. bekreft at brukeren og integrasjonen har tilgang til ressursen
+4. les den eksisterende ressursen før du endrer den
+5. gjør endringen
+6. kontroller resultatet med en ny GET
 
-Do not debug writes blind. Read first.
+Ikke feilsøk endringer i blinde. Les først.
 
-## First-step discovery pattern
+## Finn riktig objekt først
 
-For any new task, start by identifying the real target object:
+Ved hver ny oppgave starter du med å finne det faktiske objektet du skal jobbe med:
 
-- course
-- module
-- module item
-- page
-- announcement
-- assignment
-- enrollment
-- file
+- emne (course)
+- modul (module)
+- modulelement (module item)
+- side (page)
+- kunngjøring (announcement)
+- oppgave (assignment)
+- registrering (enrollment)
+- fil (file)
 
-Then find the exact object id or stable URL before writing.
+Finn den nøyaktige objekt-IDen eller den stabile adressen før du skriver.
 
-Typical safe sequence:
+Typisk trygg rekkefølge:
 
-1. fetch the relevant parent object
-2. fetch the target object collection
-3. identify the specific resource id or page URL
-4. perform the mutation
-5. verify the changed representation
+1. hent det relevante overordnede objektet
+2. hent samlingen med målobjekter
+3. finn den konkrete ressurs-IDen eller sideadressen
+4. gjør endringen
+5. kontroller den endrede versjonen
 
-## Common read patterns
+## Vanlige lesemønstre
 
-### Course metadata
+### Emnedata
 
-Use the course endpoint for the basic course record:
+Bruk emne-endepunktet for de grunnleggende opplysningene om emnet:
 
 ```bash
 curl -sS -H "Authorization: Bearer $API_KEY" \
   "$API_BASE/courses/{course_id}?include[]=term&include[]=teachers&include[]=total_students"
 ```
 
-Useful fields commonly returned:
+Nyttige felt som ofte returneres:
 
 - `name`
 - `course_code`
@@ -161,43 +160,43 @@ Useful fields commonly returned:
 - `teachers`
 - `total_students`
 
-### Pages
+### Sider
 
-List pages:
+List opp sider:
 
 ```bash
 curl -sS -H "Authorization: Bearer $API_KEY" \
   "$API_BASE/courses/{course_id}/pages?per_page=100"
 ```
 
-Read the current front page:
+Les gjeldende forside:
 
 ```bash
 curl -sS -H "Authorization: Bearer $API_KEY" \
   "$API_BASE/courses/{course_id}/front_page"
 ```
 
-### Modules
+### Moduler
 
-List modules with items:
+List opp moduler med elementer:
 
 ```bash
 curl -sS -H "Authorization: Bearer $API_KEY" \
   "$API_BASE/courses/{course_id}/modules?include[]=items&include[]=content_details&per_page=100"
 ```
 
-### Course settings
+### Emneinnstillinger
 
-Useful before changing home-page behavior or announcements:
+Nyttig før du endrer startsiden eller kunngjøringer:
 
 ```bash
 curl -sS -H "Authorization: Bearer $API_KEY" \
   "$API_BASE/courses/{course_id}/settings"
 ```
 
-## Common write patterns
+## Vanlige skrivemønstre
 
-### Create a page
+### Opprett en side
 
 ```bash
 curl -sS -X POST \
@@ -209,7 +208,7 @@ curl -sS -X POST \
   "$API_BASE/courses/{course_id}/pages"
 ```
 
-### Update a page
+### Oppdater en side
 
 ```bash
 curl -sS -X PUT \
@@ -219,9 +218,9 @@ curl -sS -X PUT \
   "$API_BASE/courses/{course_id}/pages/velkommen"
 ```
 
-Important: changing a page title can also change the page `url` slug. Always verify the returned `url` and `html_url` after an update.
+Viktig: Hvis du endrer tittelen på en side, kan også `url`-sluggen endre seg. Kontroller alltid `url` og `html_url` i svaret etter en oppdatering.
 
-### Set a page as the course front page
+### Gjør en side til forside for emnet
 
 ```bash
 curl -sS -X PUT \
@@ -230,7 +229,7 @@ curl -sS -X PUT \
   "$API_BASE/courses/{course_id}/pages/velkommen"
 ```
 
-Then set the course home view to the wiki/front page:
+Sett deretter startvisningen for emnet til forsiden (wiki):
 
 ```bash
 curl -sS -X PUT \
@@ -239,7 +238,7 @@ curl -sS -X PUT \
   "$API_BASE/courses/{course_id}"
 ```
 
-### Create a module
+### Opprett en modul
 
 ```bash
 curl -sS -X POST \
@@ -249,9 +248,9 @@ curl -sS -X POST \
   "$API_BASE/courses/{course_id}/modules"
 ```
 
-Important: Canvas may still return the new module with `published: false` even if `module[published]=true` was provided. Verify the response and issue an explicit follow-up `PUT` if needed.
+Viktig: Canvas kan returnere den nye modulen med `published: false` selv om du sendte `module[published]=true`. Kontroller svaret, og send en egen `PUT` etterpå om nødvendig.
 
-### Reposition a module
+### Flytt en modul
 
 ```bash
 curl -sS -X PUT \
@@ -260,7 +259,7 @@ curl -sS -X PUT \
   "$API_BASE/courses/{course_id}/modules/236045"
 ```
 
-### Add a page to a module
+### Legg en side til i en modul
 
 ```bash
 curl -sS -X POST \
@@ -271,11 +270,11 @@ curl -sS -X POST \
   "$API_BASE/courses/{course_id}/modules/236045/items"
 ```
 
-Use the page URL slug, not only the title, when attaching a page to a module.
+Bruk sidens URL-slug, ikke bare tittelen, når du knytter en side til en modul.
 
-### Create an announcement
+### Opprett en kunngjøring
 
-Use the discussions endpoint with `is_announcement=true`:
+Bruk diskusjons-endepunktet med `is_announcement=true`:
 
 ```bash
 curl -sS -X POST \
@@ -287,9 +286,9 @@ curl -sS -X POST \
   "$API_BASE/courses/{course_id}/discussion_topics"
 ```
 
-### Schedule an announcement for later
+### Planlegg en kunngjøring til senere
 
-Use `delayed_post_at` with an explicit offset:
+Bruk `delayed_post_at` med eksplisitt tidssone:
 
 ```bash
 curl -sS -X POST \
@@ -302,43 +301,43 @@ curl -sS -X POST \
   "$API_BASE/courses/{course_id}/discussion_topics"
 ```
 
-Important:
+Viktig:
 
-- Canvas often stores delayed publish times in UTC, for example `2026-04-09T11:00:00Z`
-- verify that the stored UTC time matches the intended local time
-- when the user says "today", resolve it against the current local date before scheduling
+- Canvas lagrer ofte planlagte publiseringstidspunkter i UTC, for eksempel `2026-04-09T11:00:00Z`
+- kontroller at det lagrede UTC-tidspunktet stemmer med ønsket lokal tid
+- når brukeren sier «i dag», regn ut datoen ut fra gjeldende lokale dato før du planlegger
 
-## Practical operational guidance
+## Praktiske råd
 
-- keep requests small and explicit
-- prefer id-based URLs or verified page slugs over title-based assumptions
-- expect pagination on list endpoints
-- inspect full error bodies; `401` and `403` often mean different things
-- treat user role and developer-key scope as separate checks
-- for HTML content, send concise markup and verify the exact stored body afterward
-- expect Canvas to inject account-level scripts into stored page and announcement HTML
-- when a workflow changes multiple related objects, verify each object separately
+- hold forespørslene små og tydelige
+- bruk ID-baserte adresser eller kontrollerte side-slugs fremfor antakelser basert på tittel
+- regn med paginering på endepunkter som returnerer lister
+- les hele feilmeldingen; `401` og `403` betyr ofte forskjellige ting
+- sjekk brukerrolle og scope på developer key hver for seg
+- for HTML-innhold: send enkel markup og kontroller nøyaktig hva som ble lagret
+- regn med at Canvas legger inn skript på kontonivå i lagret HTML for sider og kunngjøringer
+- når en arbeidsflyt endrer flere relaterte objekter, kontroller hvert objekt for seg
 
-## Failure triage
+## Feilsøking
 
-If a request fails:
+Hvis en forespørsel feiler:
 
-1. check whether the token is expired or invalid
-2. check whether the token is scoped to someone who actually has access
-3. check whether the endpoint requires a scope not granted to the developer key
-4. check whether the target course, account, object id, or page slug is correct
-5. read the current object again before retrying a write
+1. sjekk om tokenet er utløpt eller ugyldig
+2. sjekk om tokenet tilhører en bruker som faktisk har tilgang
+3. sjekk om endepunktet krever et scope som developer key ikke har fått
+4. sjekk at emnet, kontoen, objekt-IDen eller side-sluggen er riktig
+5. les objektet på nytt før du prøver en endring igjen
 
-Interpret common failures conservatively:
+Tolk vanlige feil forsiktig:
 
-- `401`: token problem or missing integration scope
-- `403`: authenticated, but the user is not allowed to perform that action
-- `404`: wrong id, wrong slug, hidden object, or insufficient visibility
+- `401`: problem med tokenet eller manglende scope for integrasjonen
+- `403`: autentisert, men brukeren har ikke lov til å utføre handlingen
+- `404`: feil ID, feil slug, skjult objekt eller manglende synlighet
 
-## Preferred style
+## Foretrukket arbeidsmåte
 
-- treat Canvas access as user-scoped
-- read before write and verify after write
-- keep secrets out of tracked files
-- use exact course ids, module ids, discussion ids, and page slugs
-- when blocked on scopes or app registration, surface that clearly instead of guessing
+- behandle tilgangen til Canvas som knyttet til en bruker
+- les før du skriver, og kontroller etter at du har skrevet
+- hold hemmeligheter utenfor filer som spores i Git
+- bruk nøyaktige ID-er for emner, moduler og diskusjoner, og nøyaktige side-slugs
+- hvis du står fast på grunn av scopes eller app-registrering, si tydelig fra i stedet for å gjette

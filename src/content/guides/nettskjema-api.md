@@ -33,7 +33,7 @@ For hvert skjema agenten skal kunne lese eller redigere:
 
 Opprett mappen `.config` i hjemmekatalogen dersom den ikke finnes. Opprett deretter filen `uio-apis.toml`.
 
-- Windows: `C:\Users\USERNAME\.config\uio-apis.toml`
+- Windows: `C:\Users\BRUKERNAVN\.config\uio-apis.toml`
 - macOS: `~/.config/uio-apis.toml`
 
 ```toml
@@ -41,10 +41,10 @@ Opprett mappen `.config` i hjemmekatalogen dersom den ikke finnes. Opprett deret
 client_id = "<your_client_id>"
 client_secret = "<your_client_secret>"
 bearer_token = "dummy_bearer_token"
-expiry_date = "<yyyy-dd-mm>"
+expiry_date = "<yyyy-mm-dd>"
 endpoint = "nettskjema.no/api/v3/"
 ```
 
-Erstatt `<your_client_id>`, `<your_client_secret>` og `<yyyy-dd-mm>` med dine verdier.
+Erstatt `<your_client_id>`, `<your_client_secret>` og `<yyyy-mm-dd>` med dine verdier.
 
-> **Note:** Enkelte programmer legger automatisk til `.txt` i filnavnet. Kontroller at filen heter nøyaktig `uio-apis.toml`, ikke `uio-apis.toml.txt`.
+> **Merk:** Enkelte programmer legger automatisk til `.txt` i filnavnet. Kontroller at filen heter nøyaktig `uio-apis.toml`, ikke `uio-apis.toml.txt`.

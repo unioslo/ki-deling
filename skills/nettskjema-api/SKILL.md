@@ -1,8 +1,8 @@
 ---
 name: nettskjema-api
-title: nettskjema-api
+title: Nettskjema API
 slug: nettskjema-api
-description: "Use when an agent needs to work with the Nettskjema API v3 from scratch, including OAuth 2.1 client-credentials auth, form permissions, form creation, response export, and attachment upload."
+description: "Bruk når en agent skal jobbe med Nettskjema API v3 fra bunnen av, inkludert autentisering med OAuth 2.1 client credentials, skjematillatelser, opprettelse av skjema, eksport av svar og opplasting av vedlegg."
 domain: platform
 level: intermediate
 technical: true
@@ -16,33 +16,33 @@ tags: []
 
 # Nettskjema API v3
 
-Use this skill for work against `https://nettskjema.no/api/v3`.
+Bruk denne skillen når du jobber mot `https://nettskjema.no/api/v3`.
 
-The goal is to let a new agent operate safely without assuming prior repo context.
+Målet er at en ny agent skal kunne jobbe trygt uten å kjenne repositoriet fra før.
 
-## Canonical endpoints
+## Offisielle adresser
 
-- API docs: `https://www.uio.no/tjenester/it/adm-app/nettskjema/hjelp/api-clients-v3.md`
+- API-dokumentasjon: `https://www.uio.no/tjenester/it/adm-app/nettskjema/hjelp/api-clients-v3.md`
 - Swagger: `https://nettskjema.no/apidoc`
-- Auth server: `https://authorization.nettskjema.no/`
-- API base URL: `https://nettskjema.no/api/v3`
+- Autorisasjonsserver: `https://authorization.nettskjema.no/`
+- API-adresse: `https://nettskjema.no/api/v3`
 
-## Operating model
+## Slik fungerer det
 
-Nettskjema API v3 uses OAuth 2.1 client credentials flow.
+Nettskjema API v3 bruker OAuth 2.1 med client credentials-flyt.
 
-The agent authenticates as the API client itself, not as a human user. The practical consequences are:
+Agenten autentiserer seg som API-klienten selv, ikke som en person. Det betyr i praksis:
 
-- you need `client_id` and `client_secret`
-- you exchange them for a bearer token
-- the bearer token is reused until expiry
-- the API client must also have editor access on each target form
+- du trenger `client_id` og `client_secret`
+- du bytter dem mot et bearertoken
+- bearertokenet gjenbrukes til det utløper
+- API-klienten må også ha redigeringstilgang til hvert skjema den skal jobbe med
 
-## Local credential convention
+## Lokale påloggingsopplysninger
 
-In this repo, credentials are expected in `~/.config/uio-apis.toml`.
+Påloggingsopplysningene skal ligge i `~/.config/uio-apis.toml`.
 
-Expected structure:
+Forventet struktur:
 
 ```toml
 [Nettskjema]
@@ -53,18 +53,18 @@ expiry_date = "2026-03-27T10:15:00+00:00"
 endpoint = "nettskjema.no/api/v3/"
 ```
 
-Rules:
+Regler:
 
-- never commit secrets or bearer tokens
-- prefer config file or environment variables
-- reuse the cached bearer token until expired
-- do not mint a new token for every request
+- aldri commit hemmeligheter eller bearertokener
+- bruk helst konfigurasjonsfil eller miljøvariabler
+- gjenbruk det lagrede bearertokenet til det utløper
+- ikke lag et nytt token for hver forespørsel
 
-## Auth workflow
+## Autentisering
 
-1. Read `client_id`, `client_secret`, cached bearer token, and expiry.
-2. If the cached token is still valid, reuse it.
-3. If expired or missing, request a new token:
+1. Les `client_id`, `client_secret`, lagret bearertoken og utløpstidspunkt.
+2. Hvis det lagrede tokenet fortsatt er gyldig, gjenbruk det.
+3. Hvis det er utløpt eller mangler, be om et nytt token:
 
 ```bash
 curl -X POST \
@@ -73,40 +73,40 @@ curl -X POST \
   "https://authorization.nettskjema.no/oauth2/token"
 ```
 
-4. Store the new `access_token` and expiry back in the local config.
+4. Lagre det nye `access_token` og utløpstidspunktet i den lokale konfigurasjonen.
 
-## Permission model
+## Tillatelser
 
-Before debugging endpoint failures, verify that the API client user has been added as an editor on the form:
+Før du feilsøker feil fra et endepunkt, sjekk at API-klientens bruker er lagt til som redaktør på skjemaet:
 
-- username format: `<client_id>@apiclient`
+- brukernavnformat: `<client_id>@apiclient`
 
-Without that permission, reads or writes may fail or show incomplete visibility.
+Uten denne tillatelsen kan lesing eller skriving feile, eller du ser bare deler av innholdet.
 
-If the agent does not have rights to a form, tell the user to add `<client_id>@apiclient` under:
+Hvis agenten ikke har rettigheter til et skjema, be brukeren legge til `<client_id>@apiclient` under:
 
-- `Settings > Permissions > Editing permissions`
-- UI link pattern: `https://nettskjema.no/user/form/{formId}/settings`
+- `Settings > Permissions > Editing permissions` i skjemainnstillingene
+- adressemønster i nettleseren: `https://nettskjema.no/user/form/{formId}/settings`
 
-## Request pattern
+## Mønster for forespørsler
 
-Use:
+Bruk:
 
-- base URL `https://nettskjema.no/api/v3`
-- header `Authorization: Bearer <token>`
-- `curl` plus `jq -n` for one-off JSON payloads
+- adressen `https://nettskjema.no/api/v3`
+- headeren `Authorization: Bearer <token>`
+- `curl` og `jq -n` for enkeltstående JSON-forespørsler
 
-General workflow:
+Generell arbeidsflyt:
 
-1. verify auth state
-2. verify form permissions
-3. read current form state before changing anything
-4. perform the write
-5. immediately verify with a follow-up GET
+1. kontroller autentiseringen
+2. kontroller tillatelsene på skjemaet
+3. les gjeldende tilstand for skjemaet før du endrer noe
+4. gjør endringen
+5. kontroller resultatet med en ny GET med én gang
 
-Do not assume a write behaved correctly until the read-back confirms it.
+Ikke anta at en endring gikk som den skulle før du har lest den tilbake.
 
-## Core read endpoints
+## Viktige endepunkter for lesing
 
 - `GET /form/me`
 - `GET /form/{formId}/answers`
@@ -115,21 +115,21 @@ Do not assume a write behaved correctly until the read-back confirms it.
 - `GET /form/{formId}/elements`
 - `GET /form/submission/attachment/{answerAttachmentId}`
 
-When cloning, repairing, or inspecting a form, fetch both:
+Når du kopierer, reparerer eller undersøker et skjema, hent begge disse:
 
 - `/form/{formId}/settings?is-for-create-form=true`
 - `/form/{formId}/elements`
 
-## Form creation workflow
+## Opprette skjema
 
-Create forms with `POST /form`.
+Opprett skjemaer med `POST /form`.
 
-The request body accepts:
+Forespørselen kan inneholde:
 
 - `formSettings`
-- optionally `elements`
+- eventuelt `elements`
 
-Minimum reliable `formSettings` fields for simple forms:
+Felt i `formSettings` som minst bør være med for enkle skjemaer:
 
 - `title`
 - `formType`
@@ -139,84 +139,84 @@ Minimum reliable `formSettings` fields for simple forms:
 - `respondentGroup`
 - `editors`
 
-Always include both:
+Ta alltid med begge disse i `editors`:
 
-- the API client user: `<client_id>@apiclient`
-- the human owner, in the form `username@uio.no`. Ask for the owner's username is necessary.
+- API-klientens bruker: `<client_id>@apiclient`
+- personen som eier skjemaet, på formen `brukernavn@uio.no`. Spør etter eierens brukernavn om nødvendig.
 
-If `editors` are omitted, the API client may become the sole editor.
+Hvis du utelater `editors`, kan API-klienten bli eneste redaktør.
 
-After creation:
+Etter at skjemaet er opprettet:
 
-1. capture the returned form id
-2. read back `GET /form/{formId}/elements`
-3. confirm the resulting structure matches the intended form
+1. ta vare på skjema-IDen som returneres
+2. les tilbake med `GET /form/{formId}/elements`
+3. bekreft at strukturen er slik du ville ha den
 
-## Form update constraints
+## Begrensninger ved oppdatering
 
-Use `PATCH /form/{formId}/settings` for settings-level changes.
+Bruk `PATCH /form/{formId}/settings` for endringer i innstillingene.
 
-Do not assume there is a documented general endpoint for editing form structure in place. The safe working assumption is:
+Ikke anta at det finnes et dokumentert, generelt endepunkt for å endre strukturen i et eksisterende skjema. Det trygge utgangspunktet er:
 
-- settings can be patched
-- structure should be treated as read-only unless the live API clearly supports the intended change
-- replacing the form may be simpler than mutating it
+- innstillinger kan endres med PATCH
+- strukturen bør regnes som skrivebeskyttet, med mindre APIet tydelig støtter endringen du vil gjøre
+- det kan være enklere å erstatte skjemaet enn å endre det
 
-If a form must be replaced because the structure cannot be edited safely:
+Hvis et skjema må erstattes fordi strukturen ikke kan endres trygt:
 
-1. rename the old form to `slettmeg - <original title>`
-2. use `PATCH /form/{formId}/settings` for the rename
-3. create the replacement form
-4. verify the replacement with `GET /form/{formId}/elements`
+1. gi det gamle skjemaet nytt navn: `slettmeg - <opprinnelig tittel>`
+2. bruk `PATCH /form/{formId}/settings` til å endre navnet
+3. opprett det nye skjemaet
+4. kontroller det nye skjemaet med `GET /form/{formId}/elements`
 
-## Date handling caveat
+## Datoer
 
-Do not assume Nettskjema behaves like a general scheduler.
+Ikke anta at Nettskjema fungerer som et generelt planleggingsverktøy.
 
-Important rule:
+Viktig regel:
 
-- `openTo` without `openFrom` is rejected
+- `openTo` uten `openFrom` blir avvist
 
-If the goal is "open now and close later", set both:
+Hvis målet er «åpent nå og stenger senere», sett begge:
 
 - `openFrom`
 - `openTo`
 
-If a user asks for a future opening pattern, call out that this may not behave as expected and verify carefully.
+Hvis brukeren vil at skjemaet skal åpne på et senere tidspunkt, si fra om at dette kanskje ikke fungerer som forventet, og kontroller nøye.
 
-## Attachment upload workflow
+## Opplasting av vedlegg
 
-Attachment upload is a two-step process.
+Opplasting av vedlegg skjer i to steg.
 
-1. Submit the form with `POST /form/{formId}/submission`
-2. Read `submissionId` and `attachmentToken` from the response
-3. Upload the file with `PUT /form/submission/{submissionId}/attachment`
-4. Include header `X-nettskjema-attachment-token: <attachmentToken>`
+1. Send inn skjemaet med `POST /form/{formId}/submission`
+2. Les `submissionId` og `attachmentToken` fra svaret
+3. Last opp filen med `PUT /form/submission/{submissionId}/attachment`
+4. Ta med headeren `X-nettskjema-attachment-token: <attachmentToken>`
 
-Without that header, the upload will fail.
+Uten denne headeren feiler opplastingen.
 
-## Conditional follow-up questions
+## Betingede oppfølgingsspørsmål
 
-To show a dependent question only when a specific answer option was chosen:
+Slik viser du et oppfølgingsspørsmål bare når et bestemt svaralternativ er valgt:
 
-1. give the source question an `externalElementId`
-2. give the relevant answer option an `externalAnswerOptionId`
-3. set `answerOptionsVisibilityFilter` on the dependent question with that pair
+1. gi spørsmålet det avhenger av en `externalElementId`
+2. gi det aktuelle svaralternativet en `externalAnswerOptionId`
+3. sett `answerOptionsVisibilityFilter` på oppfølgingsspørsmålet med dette paret
 
-After creation, always verify by reading back `GET /form/{formId}/elements`.
+Kontroller alltid etterpå ved å lese tilbake med `GET /form/{formId}/elements`.
 
-## Failure triage
+## Feilsøking
 
-If a request fails:
+Hvis en forespørsel feiler:
 
-1. check whether the bearer token is missing or expired
-2. check whether `<client_id>@apiclient` has editor access on the form
-3. check the live Swagger schema and example payloads
-4. read the current form settings and elements before trying another write
-5. prefer creating a disposable probe form if the behavior is unclear
+1. sjekk om bearertokenet mangler eller er utløpt
+2. sjekk om `<client_id>@apiclient` har redigeringstilgang til skjemaet
+3. sjekk det gjeldende Swagger-skjemaet og eksemplene der
+4. les gjeldende innstillinger og elementer for skjemaet før du prøver en ny endring
+5. lag gjerne et testskjema du kan slette, hvis det er uklart hvordan APIet oppfører seg
 
-## Preferred style
+## Foretrukket arbeidsmåte
 
-- keep secrets out of tracked files
-- verify every write with a GET
-- treat returned payloads and live schemas as the source of truth
+- hold hemmeligheter utenfor filer som spores i Git
+- kontroller hver endring med en GET
+- stol på svarene og de gjeldende skjemaene fra APIet, ikke på antakelser
