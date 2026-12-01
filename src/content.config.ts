@@ -2,20 +2,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-const usecases = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/usecases" }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    category: z.string(),
-    level: z.string(),
-    applications: z.array(z.string()),
-    roles: z.array(z.string()),
-    dataLevel: z.array(z.string()),
-    tags: z.array(z.string()),
-  }),
-});
-
 const assistent = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/assistent" }),
   schema: z.object({
@@ -70,7 +56,6 @@ const kiSkolen = defineCollection({
 });
 
 export const collections = {
-  usecases,
   assistent,
   skills,
   guides,
