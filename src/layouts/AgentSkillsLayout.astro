@@ -7,7 +7,6 @@ import { domainLabels, domainClasses, workAreaLabels } from "../utils/labels.ts"
 interface Crumb { label: string; href?: string; }
 interface Props {
   pageTitle: string;
-  eyebrow: string;
   h1: string;
   sectionLead: string;
   breadcrumbs: Crumb[];
@@ -20,7 +19,7 @@ interface Props {
 }
 
 const {
-  pageTitle, eyebrow, h1, sectionLead,
+  pageTitle, h1, sectionLead,
   breadcrumbs, crossLinkText, crossLinkHref,
   items, guidesRendered, filterConfig, base,
 } = Astro.props;
@@ -34,7 +33,6 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
       <Breadcrumb crumbs={breadcrumbs} />
 
       <section class="section" style="padding-top:1.25rem;">
-        <p class="eyebrow">{eyebrow}</p>
         <h1>{h1}</h1>
         <p class="section-lead">
           {sectionLead}

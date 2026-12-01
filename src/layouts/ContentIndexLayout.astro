@@ -14,7 +14,6 @@ export interface ContentItem {
 
 interface Props {
   pageTitle: string;
-  eyebrow: string;
   h1: string;
   sectionLead: string;
   breadcrumbs: Crumb[];
@@ -29,7 +28,7 @@ interface Props {
 }
 
 const {
-  pageTitle, eyebrow, h1, sectionLead,
+  pageTitle, h1, sectionLead,
   breadcrumbs, items,
   allCategories, allApps, allDataLevels,
   collectionType, modalUrlBase, emptyMessage,
@@ -59,7 +58,6 @@ function dataLevelDot(dl: string) {
     <Breadcrumb crumbs={breadcrumbs} />
 
     <section class="section" style="padding-top:1.25rem;">
-      <p class="eyebrow">{eyebrow}</p>
       <h1>{h1}</h1>
       <p class="section-lead">{sectionLead}</p>
 

@@ -180,14 +180,6 @@ blockquote p:last-child { margin-bottom: 0; }
 .section { padding: 3rem 0; }
 .section-lead { color: var(--muted); max-width: 70ch; margin-top: 0.4rem; }
 
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--uio-red);
-}
-
 /* ----------------------------------------------------------- Header / Nav -- */
 .site-header {
   position: sticky;
