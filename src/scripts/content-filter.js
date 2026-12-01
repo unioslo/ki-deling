@@ -1,5 +1,5 @@
 import { addCopyButtons } from "./prompt-copy.js";
-import { domainLabels, domainClasses, levelLabels } from "../utils/labels.ts";
+import { levelLabels } from "../utils/labels.ts";
 
 const initialized = new WeakSet();
 
@@ -39,7 +39,6 @@ function parseArray(value, context) {
     workAreaLabels = {},
     tags = [],
     tagCounts = {},
-    hidden = [],
   } = config;
 
    function get(id) {
@@ -470,38 +469,6 @@ function parseArray(value, context) {
 
     if (type === "guide") {
       addBadge("🔧 Oppsettveiledning", "badge--setup");
-    } else if (card) {
-      if (!hidden.includes("domain")) {
-        addBadge(
-          domainLabels[card.domain] || card.domain || "",
-          domainClasses[card.domain] || "badge--neutral"
-        );
-      }
-
-      const levelClass = Object.hasOwn(levelLabels, card.level)
-        ? `badge--level-${card.level}`
-        : "badge--neutral";
-
-      if (!hidden.includes("level")) {
-        addBadge(
-          levelLabels[card.level] || card.level || "",
-          levelClass
-        );
-      }
-
-      if (card.source === "nav") {
-        addBadge("NAV-opprinnelse", "badge--source-nav");
-      }
-
-      if (card.source === "uio") {
-        addBadge("UiO", "badge--source-uio");
-      }
-
-      if (!hidden.includes("workarea")) {
-        card.workAreas.forEach((area) => {
-          addBadge(workAreaLabels[area] || area, "badge--wa");
-        });
-      }
     }
 
     modalBody.replaceChildren(template.content.cloneNode(true));
@@ -542,10 +509,6 @@ function parseArray(value, context) {
 
     const button = event.target.closest("[data-action]");
     if (!button || !grid.contains(button)) return;
-
-    if (button.dataset.action === "open-skill") {
-      openModal(button.dataset.slug, "skill");
-    }
 
     if (button.dataset.action === "open-guide") {
       openModal(button.dataset.slug, "guide");

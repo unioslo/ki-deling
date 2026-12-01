@@ -577,6 +577,14 @@ a.nav-card:hover {
   text-decoration: none;
 }
 .usecase-card__tech-links a:hover { text-decoration: underline; }
+.usecase-card--link { position: relative; cursor: pointer; }
+/* Stretched link: the whole card opens the skill page */
+.usecase-card__link { color: inherit; text-decoration: none; }
+.usecase-card__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.usecase-card__link:hover { text-decoration: none; }
+.usecase-card__link:focus-visible { outline: none; }
+.usecase-card--link:has(.usecase-card__link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.usecase-card--link .usecase-card__actions { position: relative; z-index: 1; }
 .usecase-card__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.1rem; }
 .usecase-card__actions .btn,
 .usecase-card__actions a.btn { flex: 1 1 9rem; padding: 0.7rem 0.9rem; font-size: 0.9rem; text-align: center; }

@@ -46,11 +46,15 @@ const tree = [];
 })("", "");
 const hasCompanion = tree.some((t) => !t.path.startsWith("SKILL.md"));
 
+const isDeveloperSkill = (d.workArea || []).includes("development");
+const catalogueHref = `${base}praktisk-bruk/agent-skills/${isDeveloperSkill ? "utvikling" : "kontor"}`;
+const catalogueLabel = isDeveloperSkill ? "Utvikling" : "Kontor og læring";
+
 const REPO = "unioslo/ki-deling-it-avdelingen";
 ---
 <Layout>
   <main class="container">
-    <nav class="breadcrumb"><a href={base}>Forside</a> / <a href={`${base}skills`}>Agent Skills</a> / {d.name}</nav>
+    <nav class="breadcrumb"><a href={base}>Forside</a> / <a href={`${base}praktisk-bruk`}>Praktisk bruk</a> / <a href={`${base}praktisk-bruk/agent-skills`}>Agent-skills</a> / <a href={catalogueHref}>{catalogueLabel}</a> / {d.name}</nav>
 
     <section class="section" style="padding-top:1.25rem;">
       <h1>{d.name}</h1>
@@ -90,12 +94,15 @@ const REPO = "unioslo/ki-deling-it-avdelingen";
               </li>
             ))}
           </ul>
-          {indexEntry && (
-            <p class="skill-panel__links">
-              <a href={base + indexEntry.url} target="_blank" rel="noopener">Last ned {indexEntry.type === "archive" ? "arkivet" : "SKILL.md"}</a>
-              · <a href={`${base}skills-downloads/${d.slug}.zip`} download>Last ned ZIP</a>
-            </p>
-          )}
+          <p class="skill-panel__links">
+            {indexEntry && (
+              <>
+                <a href={base + indexEntry.url} target="_blank" rel="noopener">Last ned {indexEntry.type === "archive" ? "arkivet" : "SKILL.md"}</a>
+                {" · "}
+              </>
+            )}
+            <a href={`${base}skills-downloads/${d.slug}.zip`} download>Last ned ZIP</a>
+          </p>
         </div>
       </div>
 
@@ -147,7 +154,7 @@ const REPO = "unioslo/ki-deling-it-avdelingen";
       width: 100%;
       text-align: left;
       background: var(--ink);
-      color: #fff;
+      color: var(--on-ink, #fff);
       border: none;
       border-radius: 8px;
       padding: 0.9rem 1rem;
@@ -167,7 +174,7 @@ const REPO = "unioslo/ki-deling-it-avdelingen";
       top: 50%;
       transform: translateY(-50%);
       font-size: .65rem;
-      color: #cbd5e1;
+      opacity: 0.7;
     }
     .skill-doc { border: 1px solid var(--line); border-radius: 12px; padding: 1.75rem; }
   </style>

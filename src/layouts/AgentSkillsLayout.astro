@@ -46,7 +46,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
 
         <div class="banner" style="margin:1.5rem 0;">
           <span>&#x1F9ED;</span>
-          <div><strong>Tips:</strong> Velg en skill etter domene, eller søk fritt. Klikk på et kort for å se hele prompt-malene og bruksanvisningen.</div>
+          <div><strong>Tips:</strong> Finn en skill ved å filtrere eller søke. Klikk på et kort for å åpne skillen med bruksanvisning, installering og nedlasting.</div>
         </div>
 
         <div class="toolbar">
@@ -107,7 +107,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
             const domainLabel = domainLabels[d.domain] || d.domain;
             return (
               <article
-                class="usecase-card"
+                class="usecase-card usecase-card--link"
                 data-domain={d.domain}
                 data-level={d.level}
                 data-technical={d.technical ? 'technical' : 'non-technical'}
@@ -137,54 +137,24 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                   {d.source === 'uio' && <span class="badge badge--source-uio">UiO</span>}
                   {guideMap[d.slug] && <span class="badge badge--setup">🔧 Oppsett</span>}
                 </div>
-                <h3>{d.title}</h3>
+                <h3><a class="usecase-card__link" href={`${base}skills/${d.slug}`}>{d.title}</a></h3>
                 <p class="usecase-card__desc">{d.description}</p>
-                <div class="usecase-card__meta">
-                  {!hide.has('tag') && <div><strong>Tags:</strong> {(d.tags || []).join(', ')}</div>}
-                  <div><strong>Installer:</strong> <code>npx skills add unioslo/ki-deling --skill {d.slug}</code></div>
-                  <div class="usecase-card__tech-links">
-                    <a href={`${base}skills/${d.slug}`}>Teknisk visning</a>
-                    <span aria-hidden="true">·</span>
-                    <a href={`${base}skills/${d.slug}/SKILL.md`} target="_blank" rel="noopener">SKILL.md</a>
+                {!hide.has('tag') && (
+                  <div class="usecase-card__meta">
+                    <div><strong>Tags:</strong> {(d.tags || []).join(', ')}</div>
                   </div>
-                </div>
-                <div class="usecase-card__actions">
-                  {guideMap[d.slug] && (
-                    <button class="btn btn--ghost" data-action="open-guide" data-slug={d.slug}>1. 🔧 Oppsett</button>
-                  )}
-                  <a
-                    class="btn btn--primary"
-                    href={`${base}skills-downloads/${d.slug}.zip`}
-                    download
-                    title={`Last ned ${d.title} som zip`}
-                  >
-                    {guideMap[d.slug] ? '2. ⬇ Last ned' : '⬇ Last ned'}
-                  </a>
-                  <button class="btn btn--ghost" data-action="open-skill" data-slug={d.slug}>
-                    {guideMap[d.slug] ? '3. Les skill' : 'Les skill'}
-                  </button>
-                </div>
+                )}
+                {guideMap[d.slug] && (
+                  <div class="usecase-card__actions">
+                    <button class="btn btn--ghost" data-action="open-guide" data-slug={d.slug}>🔧 Oppsett</button>
+                  </div>
+                )}
               </article>
             );
           })}
         </div>
 
         <div style="display:none;">
-          {items.map(({ item, Content }) => {
-            const d = item.data;
-            return (
-              <template id={`skill-modal-${d.slug}`}>
-                <div class="modal-download" style="margin-bottom:1.25rem;">
-                  <a class="btn btn--primary" href={`${base}skills-downloads/${d.slug}.zip`} download style="display:inline-flex;align-items:center;gap:.35rem;">
-                    <span>⬇</span> Last ned skill (.zip)
-                  </a>
-                </div>
-                <div class="detail-content" style="box-shadow:none;border:none;padding:0;">
-                  <Content />
-                </div>
-              </template>
-            );
-          })}
           {guidesRendered.map(({ item, Content }) => (
             <template id={`guide-modal-${item.data.slug}`}>
               <div class="detail-content" style="box-shadow:none;border:none;padding:0;">

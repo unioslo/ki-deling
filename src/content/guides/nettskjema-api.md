@@ -59,7 +59,7 @@ Erstatt `<your_client_id>`, `<your_client_secret>` og `<yyyy-dd-mm>` med dine ve
 
 Når oppsettet over er ferdig:
 
-1. Gå tilbake til Nettskjema API-kortet og velg **2. Last ned**. Dette laster ned en ZIP-fil med `SKILL.md`.
+1. Gå tilbake til Nettskjema API-kortet, åpne skillen og velg **Last ned ZIP**. Dette laster ned en ZIP-fil med `SKILL.md`.
 2. Pakk ut ZIP-filen.
 3. Plasser `SKILL.md` i mappen `.agents/skills/nettskjema-api`. Opprett mappene dersom de ikke finnes.
    - Windows: `C:\Users\USERNAME\.agents\skills\nettskjema-api\SKILL.md`
@@ -72,7 +72,7 @@ Når oppsettet over er ferdig:
 3. Beskriv hva du vil gjøre, for eksempel: "List de fem sist endrede skjemaene mine" eller "Opprett et nytt skjema med disse spørsmålene: ...".
 4. Agenten leser `uio-apis.toml`, bruker den eksisterende tokenen når den fortsatt er gyldig, og henter en ny token ved behov.
 
-> **Tips:** Velg **3. Les skill** på kortet dersom du vil se hva agenten kan gjøre og hvilke sikkerhetsregler den følger.
+> **Tips:** Åpne kortet dersom du vil se hva agenten kan gjøre og hvilke sikkerhetsregler den følger.
 
 ## 4. Test oppsettet
 
