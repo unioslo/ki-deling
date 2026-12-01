@@ -16,7 +16,7 @@ import Icon from "../components/Icon.astro";
     </div>
   </section>
 
-  <main class="container section">
+  <main class="container section" style="padding-top:1.75rem;">
     <div class="cards">
 
       <div class="nav-card nav-card--wide">
@@ -48,34 +48,32 @@ import Icon from "../components/Icon.astro";
         </div>
       </div>
 
+      <div class="subcards nav-card--wide">
+        <a class="nav-card" href={`${base}ki-skolen`}>
+          <div class="nav-card__head">
+            <div class="nav-card__icon" aria-hidden="true"><Icon name="graduation" /></div>
+            <h3>KI-skolen</h3>
+          </div>
+          <p>
+            Læringssti for KI ved UiO – introduksjon til assistenter, agenter, skills, API-er og KI-modeller.
+          </p>
+          <span class="nav-card__cta">Gå til KI-skolen →</span>
+        </a>
+
+        <a class="nav-card" href={`${base}ki-strategi`}>
+          <div class="nav-card__head">
+            <div class="nav-card__icon" aria-hidden="true"><Icon name="signpost" /></div>
+            <h3>KI-strategi</h3>
+          </div>
+          <p>
+            Her finner du et foreslått veikart for å komme i gang med KI-arbeidet i din enhet/arbeidsgruppe.
+          </p>
+          <span class="nav-card__cta">Les gjennomgangen →</span>
+        </a>
+      </div>
     </div>
-    <br><br>
 
-    <a class="nav-card" href={`${base}ki-skolen`}>
-      <div class="nav-card__head">
-        <div class="nav-card__icon" aria-hidden="true"><Icon name="graduation" /></div>
-        <h3>KI-skolen</h3>
-      </div>
-      <p>
-        Læringssti for KI ved UiO – introduksjon til assistenter, agenter, skills, API-er og KI-modeller.
-      </p>
-      <span class="nav-card__cta">Gå til KI-skolen →</span>
-    </a>
-
-    <br><br>
-
-    <a class="nav-card nav-card--wide" href={`${base}ki-strategi`}>
-      <div class="nav-card__head">
-        <div class="nav-card__icon" aria-hidden="true"><Icon name="signpost" /></div>
-        <h3>KI-strategi</h3>
-      </div>
-      <p>
-        Her finner du et foreslått veikart for å komme i gang med KI-arbeidet i din enhet/arbeidsgruppe.
-      </p>
-      <span class="nav-card__cta">Les gjennomgangen →</span>
-    </a>
-
-    <div class="banner" style="margin-top:2rem;">
+    <div class="banner" style="margin-top:1.25rem;">
       <span>ℹ️</span>
       <div>
         <strong>Husk datasikkerhet.</strong> Forslagene her er inspirasjon og et startpunkt – ikke en fasit.
