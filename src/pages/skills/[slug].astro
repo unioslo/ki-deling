@@ -55,6 +55,14 @@ const guide = (await getCollection("guides", (g) => g.data.slug === slug))[0] ||
 const GuideContent = guide ? (await render(guide)).Content : null;
 
 const REPO = "unioslo/ki-deling-it-avdelingen";
+
+// Skills adapted from Nav: link to the original. Most share the folder name upstream;
+// those without an exact match link to Nav's skills folder.
+const NAV_SKILLS = "https://github.com/navikt/copilot/tree/main/skills";
+const navNoExactMatch = new Set(["project-review", "service-troubleshooting"]);
+const navUrl = d.source === "nav"
+  ? (navNoExactMatch.has(slug) ? NAV_SKILLS : `${NAV_SKILLS}/${slug}`)
+  : null;
 ---
 <Layout>
   <main class="container">
@@ -64,6 +72,16 @@ const REPO = "unioslo/ki-deling-it-avdelingen";
       <div class="back-sticky"><a href={catalogueHref} class="btn btn--ghost back-sticky__btn">← Tilbake til oversikt</a></div>
       <h1>{d.name}</h1>
       <p class="section-lead">{d.description}</p>
+
+      {navUrl && (
+        <div class="banner" style="margin:1rem 0 0;">
+          <span aria-hidden="true">🔗</span>
+          <div>
+            Denne skillen er en tilpasset og generalisert versjon av en skill fra Nav.{" "}
+            <a href={navUrl} target="_blank" rel="noopener">{navNoExactMatch.has(slug) ? "Se Navs skills" : "Se originalen hos Nav"}<span class="sr-only"> (åpnes i ny fane)</span></a>
+          </div>
+        </div>
+      )}
 
       <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;">
         {d.license && <span class="badge badge--platform">License: {d.license}</span>}

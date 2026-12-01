@@ -265,7 +265,6 @@
   .badge--technical     { background: var(--badge-technical-bg);     color: var(--badge-technical-text);     border: 1px solid var(--badge-technical-border); }
   .badge--non-technical { background: var(--badge-non-technical-bg); color: var(--badge-non-technical-text); border: 1px solid var(--badge-non-technical-border); }
   /* Source: neutral grey family */
-  .badge--source-nav { background: var(--badge-source-nav-bg); color: var(--badge-source-nav-text); border: 1px solid var(--badge-source-nav-border); }
   .badge--source-uio { background: var(--badge-source-uio-bg); color: var(--badge-source-uio-text); border: 1px solid var(--badge-source-uio-border); }
   /* Work area and setup */
   .badge--wa    { background: var(--badge-wa-bg);    color: var(--badge-wa-text);    border: 1px solid var(--badge-wa-border); }

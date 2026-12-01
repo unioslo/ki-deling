@@ -30,7 +30,6 @@
   --badge-technical-bg: #ede9fe; --badge-technical-text: #5b21b6; --badge-technical-border: #ddd6fe;
   --badge-non-technical-bg: #f3e8ff; --badge-non-technical-text: #6b21a8; --badge-non-technical-border: #e9d5ff;
   /* Source — neutral grey */
-  --badge-source-nav-bg: #f1f5f9; --badge-source-nav-text: #475569; --badge-source-nav-border: #cbd5e1;
   --badge-source-uio-bg: #e0f2fe; --badge-source-uio-text: #075985; --badge-source-uio-border: #bae6fd;
   /* Work area — teal */
   --badge-wa-bg: #ecfdf5; --badge-wa-text: #065f46; --badge-wa-border: #a7f3d0;
@@ -63,7 +62,6 @@
     --badge-level-advanced-bg: #2d1515; --badge-level-advanced-text: #fca5a5; --badge-level-advanced-border: #7f1d1d;
     --badge-technical-bg: #2e1065; --badge-technical-text: #c4b5fd; --badge-technical-border: #4c1d95;
     --badge-non-technical-bg: #3b0764; --badge-non-technical-text: #d8b4fe; --badge-non-technical-border: #6b21a8;
-    --badge-source-nav-bg: #1e293b; --badge-source-nav-text: #94a3b8; --badge-source-nav-border: #334155;
     --badge-source-uio-bg: #082f49; --badge-source-uio-text: #7dd3fc; --badge-source-uio-border: #0c4a6e;
     --badge-wa-bg: #022c22; --badge-wa-text: #6ee7b7; --badge-wa-border: #064e3b;
     --badge-setup-bg: #2d1a00; --badge-setup-text: #fcd34d; --badge-setup-border: #78350f;

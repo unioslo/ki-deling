@@ -140,7 +140,6 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
                   {!hide.has('workarea') && (d.workArea || []).map((wa: string) => (
                     <span class="badge badge--wa">{workAreaLabels[wa] || wa}</span>
                   ))}
-                  {d.source === 'nav' && <span class="badge badge--source-nav">NAV-opprinnelse</span>}
                   {d.source === 'uio' && <span class="badge badge--source-uio">UiO</span>}
                   {guideMap[d.slug] && <span class="badge badge--setup">🔧 Krever oppsett</span>}
                 </div>
@@ -165,10 +164,10 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
         <div class="banner" style="margin:2rem 0 0;">
           <span>🔗</span>
           <div>
-            <strong>Opphav:</strong> Skillene er merket med kilde. Mange er tilpassede og generaliserte versjoner fra{" "}
+            <strong>Opphav:</strong> Mange av skillene er tilpassede og generaliserte versjoner fra{" "}
             <a href="https://github.com/navikt/copilot" target="_blank" rel="noopener">Nav Copilot-repositoriet</a> og{" "}
             <a href="https://github.com/navikt/copilot/tree/main/skills" target="_blank" rel="noopener">skills-mappen</a>.
-            Andre er laget for UiO, eller kan komme fra andre kilder.
+            Disse har en merknad øverst på skill-siden med lenke til originalen. Andre er laget for UiO, eller kan komme fra andre kilder.
           </div>
         </div>
       </section>
