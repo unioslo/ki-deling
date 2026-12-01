@@ -26,6 +26,8 @@ const {
 } = Astro.props;
 
 const hide = new Set(hideFilters);
+// "Flere filtre" only makes sense when at least one advanced filter is shown.
+const hasAdvanced = !hide.has('workarea') || !hide.has('tag');
 // Tell the client script which filter groups are not rendered on this page.
 const filterConfig = { ...baseFilterConfig, hidden: hideFilters };
 
@@ -60,15 +62,18 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
           </div>
 
           {!hide.has('domain') && <div class="filter-row" id="filter-domain"><span class="filter-row__label">Domene</span></div>}
+          <div class="filter-row" id="filter-purpose"><span class="filter-row__label">Formål</span></div>
           {!hide.has('level') && <div class="filter-row" id="filter-level"><span class="filter-row__label">Nivå</span></div>}
           {!hide.has('technical') && <div class="filter-row" id="filter-technical"><span class="filter-row__label">Type</span></div>}
 
+          {hasAdvanced && (
           <button class="link-btn toolbar__advanced-toggle" type="button" id="toggle-advanced" aria-expanded="false">
             Flere filtre
           </button>
+          )}
 
+          {hasAdvanced && (
           <div class="toolbar__advanced" id="toolbar-advanced">
-            <div class="filter-row" id="filter-purpose"><span class="filter-row__label">Formål</span></div>
             {!hide.has('workarea') && <div class="filter-row" id="filter-workarea">
               <span class="filter-row__label">Arbeidsområde</span>
               <div class="tag-dropdown">
@@ -92,6 +97,7 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
               <div class="tag-pills" id="tag-pills"></div>
             </div>}
           </div>
+          )}
         </div>
 
         <div class="result-meta">
