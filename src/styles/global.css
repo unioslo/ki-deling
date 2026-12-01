@@ -17,6 +17,11 @@
   --badge-domain-auth-bg: #ffe4e6; --badge-domain-auth-text: #9f1239; --badge-domain-auth-border: #fecdd3; --badge-domain-auth-solid: #e11d48;
   --badge-domain-observability-bg: #ffedd5; --badge-domain-observability-text: #9a3412; --badge-domain-observability-border: #fed7aa; --badge-domain-observability-solid: #c2410c;
   --badge-domain-testing-bg: #ecfccb; --badge-domain-testing-text: #3f6212; --badge-domain-testing-border: #d9f99d; --badge-domain-testing-solid: #4d7c0f;
+  /* Purpose — tinted with a dark outline (distinct from domain) */
+  --badge-purpose-create-bg: #fef3c7; --badge-purpose-create-text: #78350f;
+  --badge-purpose-review-bg: #cffafe; --badge-purpose-review-text: #164e63;
+  --badge-purpose-plan-bg: #fae8ff; --badge-purpose-plan-text: #701a75;
+  --badge-purpose-learn-bg: #d1fae5; --badge-purpose-learn-text: #064e3b;
   /* Level — traffic-light */
   --badge-level-beginner-bg: #dcfce7; --badge-level-beginner-text: #166534; --badge-level-beginner-border: #bbf7d0;
   --badge-level-intermediate-bg: #fef3c7; --badge-level-intermediate-text: #92400e; --badge-level-intermediate-border: #fde68a;
@@ -49,6 +54,10 @@
     --badge-domain-auth-bg: #4c0519; --badge-domain-auth-text: #fda4af; --badge-domain-auth-border: #881337; --badge-domain-auth-solid: #fb7185;
     --badge-domain-observability-bg: #431407; --badge-domain-observability-text: #fdba74; --badge-domain-observability-border: #7c2d12; --badge-domain-observability-solid: #fb923c;
     --badge-domain-testing-bg: #1a2e05; --badge-domain-testing-text: #bef264; --badge-domain-testing-border: #365314; --badge-domain-testing-solid: #a3e635;
+    --badge-purpose-create-bg: #2d1a00; --badge-purpose-create-text: #fcd34d;
+    --badge-purpose-review-bg: #083344; --badge-purpose-review-text: #67e8f9;
+    --badge-purpose-plan-bg: #3b0764; --badge-purpose-plan-text: #f0abfc;
+    --badge-purpose-learn-bg: #022c22; --badge-purpose-learn-text: #6ee7b7;
     --badge-level-beginner-bg: #052e16; --badge-level-beginner-text: #86efac; --badge-level-beginner-border: #064e3b;
     --badge-level-intermediate-bg: #2d1a00; --badge-level-intermediate-text: #fcd34d; --badge-level-intermediate-border: #78350f;
     --badge-level-advanced-bg: #2d1515; --badge-level-advanced-text: #fca5a5; --badge-level-advanced-border: #7f1d1d;

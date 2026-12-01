@@ -1,4 +1,4 @@
-import { levelLabels } from "../utils/labels.ts";
+import { levelLabels, purposeLabels } from "../utils/labels.ts";
 
 const initialized = new WeakSet();
 
@@ -7,12 +7,6 @@ const technicalLabels = {
   "non-technical": "Ikke-tekniske skills",
 };
 
-const purposeLabels = {
-  create: "Lage og sette opp",
-  review: "Gjennomgå og kvalitetssikre",
-  plan: "Planlegge og forstå",
-  learn: "Lære og forbedre arbeidsform",
-};
 
 function parseArray(value, context) {
   try {

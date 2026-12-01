@@ -30,3 +30,10 @@ export const workAreaLabels: Record<string, string> = {
   learning: 'Læring',
   automation: 'Automatisering',
 };
+
+export const purposeLabels: Record<string, string> = {
+  create: 'Lage og sette opp',
+  review: 'Gjennomgå og kvalitetssikre',
+  plan: 'Planlegge og forstå',
+  learn: 'Lære og forbedre arbeidsform',
+};

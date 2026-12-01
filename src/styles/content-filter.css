@@ -237,6 +237,26 @@
   @media (prefers-color-scheme: dark) {
     .chip[data-group="domain"].is-active:not([data-value="ALL"]) { color: #0b1220; }
   }
+  /* Purpose: tinted with a dark outline in the text colour, so it reads differently from domain */
+  [data-purpose="create"], .chip[data-group="purpose"][data-value="create"] { --p-bg: var(--badge-purpose-create-bg); --p-fg: var(--badge-purpose-create-text); }
+  [data-purpose="review"], .chip[data-group="purpose"][data-value="review"] { --p-bg: var(--badge-purpose-review-bg); --p-fg: var(--badge-purpose-review-text); }
+  [data-purpose="plan"],   .chip[data-group="purpose"][data-value="plan"]   { --p-bg: var(--badge-purpose-plan-bg);   --p-fg: var(--badge-purpose-plan-text); }
+  [data-purpose="learn"],  .chip[data-group="purpose"][data-value="learn"]  { --p-bg: var(--badge-purpose-learn-bg);  --p-fg: var(--badge-purpose-learn-text); }
+  .badge--purpose {
+    background: var(--p-bg, var(--surface-2));
+    color: var(--p-fg, var(--ink-soft));
+    border: 1.5px solid var(--p-fg, var(--border-strong));
+  }
+  .chip[data-group="purpose"]:not([data-value="ALL"]) {
+    background: var(--p-bg, var(--surface-2));
+    color: var(--p-fg, var(--ink-soft));
+    border: 1.5px solid var(--p-fg, var(--border-strong));
+  }
+  .chip[data-group="purpose"].is-active:not([data-value="ALL"]) {
+    background: var(--p-fg, var(--ink));
+    color: var(--p-bg, #fff);
+    border-color: var(--p-fg, var(--ink));
+  }
   /* Level: traffic-light — beginner=green, intermediate=amber, advanced=red */
   .badge--level-beginner     { background: var(--badge-level-beginner-bg);     color: var(--badge-level-beginner-text);     border: 1px solid var(--badge-level-beginner-border); }
   .badge--level-intermediate { background: var(--badge-level-intermediate-bg); color: var(--badge-level-intermediate-text); border: 1px solid var(--badge-level-intermediate-border); }

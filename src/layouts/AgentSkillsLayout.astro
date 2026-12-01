@@ -3,7 +3,7 @@ import Layout from "./Layout.astro";
 import { getCollection } from "astro:content";
 import ContentFilter from "../components/ContentFilter.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
-import { domainLabels, domainClasses, workAreaLabels } from "../utils/labels.ts";
+import { domainLabels, domainClasses, workAreaLabels, purposeLabels } from "../utils/labels.ts";
 
 interface Crumb { label: string; href?: string; }
 interface Props {
@@ -126,6 +126,7 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
               >
                 <div class="usecase-card__badges">
                   {!hide.has('domain') && <span class={`badge ${domainClass}`}>{domainLabel}</span>}
+                  {d.purpose && <span class="badge badge--purpose" data-purpose={d.purpose}>{purposeLabels[d.purpose] || d.purpose}</span>}
                   {!hide.has('level') && (
                     <span class={`badge badge--level-${d.level}`}>
                       {d.level === 'beginner' ? 'Begynner' : d.level === 'intermediate' ? 'Middels' : 'Avansert'}
