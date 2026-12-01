@@ -1,12 +1,11 @@
 :root {
   color-scheme: light dark;
 
-  /* Core palette */
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --surface: #f4f6fe; /* UiO blue-gray */
-  --border: #d4d4d8;
-  --link: #2563eb;
+  /* Core palette – verdiene settes i public/css/styles.css (lys og mørk) */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --border: var(--line);
+  --link: var(--accent);
 
   /* Badge colour families — semantic grouping (C1/C2) */
   /* Domain */
@@ -39,12 +38,6 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #121212;
-    --foreground: #f5f5f5;
-    --surface: #202020;
-    --border: #3f3f46;
-    --link: #93c5fd;
-
     /* Badge dark-mode overrides */
     --badge-domain-general-bg: #1e293b; --badge-domain-general-text: #cbd5e1; --badge-domain-general-border: #334155; --badge-domain-general-solid: #94a3b8;
     --badge-domain-frontend-bg: #082f49; --badge-domain-frontend-text: #7dd3fc; --badge-domain-frontend-border: #0c4a6e; --badge-domain-frontend-solid: #38bdf8;

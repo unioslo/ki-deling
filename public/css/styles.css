@@ -43,9 +43,9 @@
     --ink-soft: #d9dbe6;
     --muted: #b3b6c6;
     --line: #353a50;
-    --bg: #121212;
-    --surface: #1c2030;
-    --surface-2: #232839;
+    --bg: #0f1320;
+    --surface: #181d2f;
+    --surface-2: #20263a;
     --accent: #60a5fa;
     --accent-dark: #93c5fd;
     --header-bg: #1b2a5e;
@@ -63,37 +63,6 @@
     --shadow-md: 0 6px 18px -6px rgba(0, 0, 0, 0.6);
     --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
   }
-
-  /* Elementer som bruker --ink som bakgrunn trenger mørk tekst */
-  .skip-link, .btn--dark, .chip.is-active, .tools-table thead th,
-  .rule__num, .toast { color: var(--on-ink); }
-  .btn--dark:hover { background: #fff; }
-  .btn--primary, .step__num { color: #121212; }
-  .btn--ghost:hover { background: var(--surface-2); }
-  .chip:hover { border-color: var(--border-strong); }
-
-  .hero {
-    background:
-      radial-gradient(900px 400px at 85% -10%, rgba(255, 107, 107, 0.10), transparent 60%),
-      linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
-  }
-  .nav-card__icon { background: var(--surface-2); border-color: var(--border-strong); }
-  .search input:focus { background: var(--surface-2); }
-  .modal__close:hover { background: var(--surface); }
-  .embed-frame { background: var(--surface); }
-
-  .banner, .note { background: #14233f; border-color: #1e40af; color: #bfdbfe; }
-  .callout { background: #2b1a0c; border-color: #7c2d12; color: #fdba74; }
-  .info-box--risk { background: #2d1515; }
-
-  .badge--cat { background: #082f49; color: #7dd3fc; }
-  .badge--tool { background: #2e1065; color: #c4b5fd; }
-  .badge--level-beginner { background: #052e16; color: #86efac; border-color: #166534; }
-  .badge--level-intermediate { background: #2d1a00; color: #fcd34d; border-color: #78350f; }
-  .badge--level-advanced { background: #2d1515; color: #fca5a5; border-color: #7f1d1d; }
-  .badge--technical { background: #082f49; color: #7dd3fc; border-color: #0c4a6e; }
-  .badge--non-technical { background: #3b0764; color: #d8b4fe; border-color: #6b21a8; }
-  .badge--platform { background: #292524; color: #d6d3d1; border-color: #44403c; }
 }
 
 /* ------------------------------------------------------------------ Base -- */
@@ -572,7 +541,7 @@ a.nav-card:hover {
   transition: background 0.12s, color 0.12s, border-color 0.12s;
 }
 .chip:hover { border-color: #c7c7d4; }
-.chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip.is-active { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .chip[data-value="Grønn"] { border-left: 3px solid #22c55e; padding-left: 0.65rem; }
 .chip[data-value="Gul"]   { border-left: 3px solid #f59e0b; padding-left: 0.65rem; }
 .chip[data-value="Rød"]   { border-left: 3px solid #ef4444; padding-left: 0.65rem; }
@@ -1162,3 +1131,42 @@ a.nav-card:hover {
 }
 .copy-btn:hover { background: var(--line); }
 .copy-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ------------------------------------------- Dark mode: komponenter --
+   Må ligge sist i fila slik at de overstyrer de lyse standardreglene. */
+@media (prefers-color-scheme: dark) {
+  /* Elementer som bruker --ink som bakgrunn trenger mørk tekst */
+  .skip-link, .btn--dark, .chip.is-active, .tools-table thead th,
+  .rule__num, .toast { color: var(--on-ink); }
+  .btn--dark:hover { background: #fff; }
+  .btn--primary, .step__num { color: #121212; }
+  .btn--ghost:hover { background: var(--surface-2); }
+  .chip:hover { border-color: var(--border-strong); }
+
+  .hero {
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(255, 107, 107, 0.10), transparent 60%),
+      linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  }
+  .nav-card__icon { background: #4a5578; border-color: #6b78a3; }
+  .search input:focus { background: var(--surface-2); }
+  .modal__close:hover { background: var(--surface); }
+  .embed-frame { background: var(--surface); }
+
+  .banner, .note { background: #14233f; border-color: #1e40af; color: #bfdbfe; }
+  .callout { background: #2b1a0c; border-color: #7c2d12; color: #fdba74; }
+  .info-box--risk { background: #2d1515; }
+
+  .badge--cat { background: #082f49; color: #7dd3fc; }
+  .badge--tool { background: #2e1065; color: #c4b5fd; }
+  .badge--level-beginner { background: #052e16; color: #86efac; border-color: #166534; }
+  .badge--level-intermediate { background: #2d1a00; color: #fcd34d; border-color: #78350f; }
+  .badge--level-advanced { background: #2d1515; color: #fca5a5; border-color: #7f1d1d; }
+  .badge--technical { background: #082f49; color: #7dd3fc; border-color: #0c4a6e; }
+  .badge--non-technical { background: #3b0764; color: #d8b4fe; border-color: #6b21a8; }
+  .badge--platform { background: #292524; color: #d6d3d1; border-color: #44403c; }
+
+  .search input:focus { background: var(--surface-2); }
+  .modal__close:hover { background: var(--surface-2); }
+  .info-box--risk { background: #2d1515; }
+}

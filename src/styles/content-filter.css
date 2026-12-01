@@ -151,7 +151,7 @@
  
  .chip.is-active {
    background: var(--ink);
-   color: white;
+   color: var(--on-ink);
    border-color: var(--ink);
  }
  
