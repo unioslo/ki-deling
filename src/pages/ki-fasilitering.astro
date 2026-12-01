@@ -4,7 +4,6 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 import Content from "../content/ki-fasilitering.mdx";
 import Intro from "../content/ki-fasilitering-intro.mdx";
 import { base } from "../utils/base.ts";
-import { steps } from "../content/ki-fasilitering-steps.ts";
 import { combinedDeck } from "../content/ki-fasilitering-workshop.ts";
 ---
 
@@ -26,20 +25,6 @@ import { combinedDeck } from "../content/ki-fasilitering-workshop.ts";
         <h2 id="intro-title">Slik bruker du veikartet</h2>
         <Intro />
       </section>
-
-      <nav aria-label="Stegene i veikartet">
-        <ol class="roadmap">
-          {steps.map((s, i) => (
-            <li>
-              <a class="roadmap__step" href={`#${s.id}`}>
-                <span class="roadmap__num"><span class="sr-only">Steg </span>{i + 1}</span>
-                <span class="roadmap__title">{s.title}</span>
-                <span class="roadmap__summary">{s.summary}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
 
       <div class="toggle-all">
         <a class="btn btn--primary" href={`${base}downloads/${combinedDeck.file}`} download>⬇ Last ned alle stegene som presentasjon (.pptx)</a>
@@ -85,60 +70,12 @@ import { combinedDeck } from "../content/ki-fasilitering-workshop.ts";
   }
   .intro h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
   .intro :global(ul) { padding-left: 1.2rem; margin: 0; display: grid; gap: 0.35rem; }
-  .toggle-all { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .toggle-all { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; margin-top: 1.75rem; margin-bottom: 0.5rem; }
 
   /* Checklist look for tip callouts on this page */
   .detail-content :global(.callout-box--tip ul) { list-style: none; padding-left: 0; }
   .detail-content :global(.callout-box--tip ul > li) { position: relative; padding-left: 1.6rem; margin-block: 0.4rem; }
   .detail-content :global(.callout-box--tip ul > li)::before {
     content: "✓"; position: absolute; left: 0; font-weight: 800; color: #166534;
-  }
-  .roadmap {
-    list-style: none;
-    padding: 0;
-    margin: 1.25rem 0 1.5rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
-    gap: 0.9rem;
-  }
-  .roadmap__step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    height: 100%;
-    min-width: 0;
-    padding: 0.9rem;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    color: var(--ink);
-    text-decoration: none;
-    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-  }
-  .roadmap__step:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--ink);
-    text-decoration: none;
-  }
-  .roadmap__step:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .roadmap__num {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: var(--header-bg);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    margin-bottom: 0.25rem;
-  }
-  .roadmap__title { font-weight: 700; font-size: 1rem; overflow-wrap: anywhere; hyphens: auto; }
-  .roadmap__summary { color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
-  @media (prefers-reduced-motion: reduce) {
-    .roadmap__step { transition: none; }
-    .roadmap__step:hover { transform: none; }
   }
 </style>
