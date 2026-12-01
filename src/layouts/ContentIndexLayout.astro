@@ -21,7 +21,7 @@ interface Props {
   items: ContentItem[];
   allCategories: string[];
   allApps: string[];
-  /** 'usecases' | 'assistent' */
+  /** Currently only "assistent" */
   collectionType: string;
   modalUrlBase: string;
   emptyMessage: string;
@@ -37,7 +37,7 @@ const {
 const showCopy = collectionType === 'assistent';
 // Assistant cards are plain links to the detail page (no buttons, no modal)
 const linkCards = collectionType === 'assistent';
-const resultLabel = collectionType === 'assistent' ? 'prompter' : 'bruksområder';
+const resultLabel = collectionType === 'assistent' ? 'prompter' : 'oppføringer';
 
 const indexConfig = JSON.stringify({
   categories: allCategories,

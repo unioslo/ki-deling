@@ -1,8 +1,8 @@
 /**
- * Shared filter + modal logic for usecases and assistent index pages.
+ * Shared filter + modal logic for the assistent index page.
  * Config is read from a JSON data attribute on the root element:
  *   data-content-index='{"categories":[],"apps":[],
- *                        "collectionType":"usecases"|"assistent",
+ *                        "resultLabel":"...",
  *                        "modalUrlBase":"...", "resultLabel":"..."}'
  */
 

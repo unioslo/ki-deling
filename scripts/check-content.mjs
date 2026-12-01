@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Static safety checks for submitted content (skills, use-cases, assistants, guides).
+// Static safety checks for submitted content (skills, assistants, guides).
 // No dependencies. Run: `npm run check:content`
 //
 // ERROR   -> fails CI. Must be fixed (or allowlisted in scripts/content-check-allow.json

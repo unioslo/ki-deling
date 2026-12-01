@@ -1,5 +1,5 @@
 ## Hva legges til eller endres?
-<!-- Skill, bruksområde, assistent, veiledning … og hvem som har laget det (enhet + kontaktperson) -->
+<!-- Skill, assistent, veiledning … og hvem som har laget det (enhet + kontaktperson) -->
 
 ## Sjekkliste for reviewer (leses i diffen, ikke bare på den ferdige siden)
 - [ ] Jeg har lest all råtekst, også kommentarer, frontmatter og referansefiler

@@ -1,16 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { base } from "../utils/base.ts";
 ---
 
-<Layout>
+<Layout title="Del">
   <main class="container">
-    <nav class="breadcrumb"><a href={base}>Forside</a> / Del</nav>
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'Del' },
+    ]} />
 
     <section class="section" style="padding-top:1.25rem;max-width:720px;">
-      <h1>Del bruksområder, assistenter og skills</h1>
+      <h1>Del assistenter og skills</h1>
       <p class="section-lead">
-        Her kan du dele egne bruksområder for KI, beskrivelser av assistenter du bruker, og forslag til nye
+        Her kan du dele beskrivelser av assistenter du bruker, erfaringer med KI i arbeidet, og forslag til nye
         agent-skills som kan være nyttige for andre ved UiO.
       </p>
 
@@ -26,9 +30,9 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
       </p>
 
       <p style="margin-top:1.5rem;font-size:0.9rem;color:var(--muted);">
-        Skjemaet kan brukes til å foreslå nye brukstilfeller, beskrive hvordan du har satt opp en assistent,
+        Skjemaet kan brukes til å foreslå nye prompter, beskrive hvordan du har satt opp en assistent,
         eller sende inn utkast til agent-skills. Bidragene kan bli brukt til å oppdatere katalogene for
-        Bruksområder, KI-assistent og Agent-skills.
+        KI-assistenter og Agent-skills.
       </p>
     </section>
   </main>

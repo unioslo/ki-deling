@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { base } from "../../utils/base.ts";
 
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const skills = await getCollection("skills");
 const rendered = await Promise.all(
   skills.map(async (item) => {
@@ -11,9 +12,12 @@ const rendered = await Promise.all(
   })
 );
 ---
-<Layout>
+<Layout title="Agent Skills">
   <main class="container">
-    <nav class="breadcrumb"><a href={base}>Forside</a> / Agent Skills</nav>
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'Agent Skills' },
+    ]} />
 
     <section class="section" style="padding-top:1.25rem;">
       <h1>Agent Skills</h1>

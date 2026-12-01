@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { base } from "../../utils/base.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -9,7 +11,6 @@ export async function getStaticPaths() {
   return skills.map((item) => ({ params: { slug: item.data.slug } }));
 }
 
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const { slug } = Astro.params;
 
 const item = (await getCollection("skills", (s) => s.data.slug === slug))[0];
@@ -61,9 +62,15 @@ const navUrl = d.source === "nav"
   ? `https://github.com/navikt/copilot/tree/main/skills/${slug}`
   : null;
 ---
-<Layout>
+<Layout title={d.name}>
   <main class="container">
-    <nav class="breadcrumb"><a href={base}>Forside</a> / <a href={`${base}praktisk-bruk`}>Praktisk bruk</a> / <a href={`${base}praktisk-bruk/agent-skills`}>Agent-skills</a> / <a href={catalogueHref}>{catalogueLabel}</a> / {d.name}</nav>
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'Praktisk bruk', href: `${base}praktisk-bruk` },
+      { label: 'Agent-skills', href: `${base}praktisk-bruk/agent-skills` },
+      { label: catalogueLabel, href: catalogueHref },
+      { label: d.name },
+    ]} />
 
     <section class="section" style="padding-top:1.25rem;">
       <div class="back-sticky"><a href={catalogueHref} class="btn btn--ghost back-sticky__btn">← Tilbake til oversikt</a></div>

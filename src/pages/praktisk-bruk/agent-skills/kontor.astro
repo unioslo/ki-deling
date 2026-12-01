@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import AgentSkillsLayout from "../../../layouts/AgentSkillsLayout.astro";
 import { base } from "../../../utils/base.ts";
+import { workAreaLabels } from "../../../utils/labels.ts";
 
 const isDeveloperSkill = (data: any) => (data.workArea || []).includes("development");
 const skills = await getCollection("skills", ({ data }) => !isDeveloperSkill(data));
@@ -16,7 +17,6 @@ const allDomains = [...new Set(items.map(i => i.item.data.domain))].sort();
 const allLevels = ['beginner', 'intermediate', 'advanced'];
 const allTechnical = ['technical', 'non-technical'];
 const allPurposes = ['create', 'review', 'plan', 'learn'];
-const workAreaLabels = { development: 'Utvikling', office: 'Kontor', learning: 'Læring', automation: 'Automatisering' };
 const allWorkAreas = ['development', 'office', 'learning', 'automation'].filter(
   wa => items.some(i => (i.item.data.workArea || []).includes(wa))
 );
