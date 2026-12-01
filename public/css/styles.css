@@ -451,10 +451,10 @@ a.nav-card:hover {
   margin-bottom: 0.6rem;
 }
 .nav-card__icon {
-  width: 42px; height: 42px;
-  border-radius: 10px;
+  width: 54px; height: 54px;
+  border-radius: 12px;
   display: grid; place-items: center;
-  font-size: 1.3rem;
+  font-size: 1.7rem;
   flex-shrink: 0;
   background: var(--surface-2);
   border: 1px solid var(--line);

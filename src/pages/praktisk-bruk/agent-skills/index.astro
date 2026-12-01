@@ -2,6 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import { base } from "../../../utils/base.ts";
+import Icon from "../../../components/Icon.astro";
 ---
 
 <Layout title="Agent-skills">
@@ -21,7 +22,7 @@ import { base } from "../../../utils/base.ts";
 
       <div class="cards" style="margin-top:1.5rem;">
         <a class="nav-card" href={`${base}praktisk-bruk/agent-skills/kontor`}>
-          <div class="nav-card__icon">🧩</div>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="puzzle" /></div>
           <h3>Kontor og læring</h3>
           <p>
             Skills for hverdagsarbeidet utenfor utvikling – klarspråk, bevisst bruk av KI,
@@ -31,7 +32,7 @@ import { base } from "../../../utils/base.ts";
         </a>
 
         <a class="nav-card" href={`${base}praktisk-bruk/agent-skills/utvikling`}>
-          <div class="nav-card__icon">🧑‍💻</div>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="developer" /></div>
           <h3>Utvikler-skills</h3>
           <p>
             Tekniske skills for utviklere – arkitektur, sikkerhet, observability, testing og mer.

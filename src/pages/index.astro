@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { base } from "../utils/base.ts";
+import Icon from "../components/Icon.astro";
 ---
 
 <Layout title="Forside">
@@ -20,7 +21,7 @@ import { base } from "../utils/base.ts";
 
       <div class="nav-card nav-card--wide">
         <div class="nav-card__head">
-          <div class="nav-card__icon" aria-hidden="true">🧰</div>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="toolbox" /></div>
           <h3>Praktisk bruk</h3>
         </div>
         <p>
@@ -30,7 +31,7 @@ import { base } from "../utils/base.ts";
         <div class="subcards" style="margin-top: 1.25rem;">
           <a class="nav-card nav-card--sub" href={`${base}praktisk-bruk/assistent`}>
             <div class="nav-card__head">
-              <div class="nav-card__icon" aria-hidden="true">💬</div>
+              <div class="nav-card__icon" aria-hidden="true"><Icon name="chat" /></div>
               <h3>KI-assistent</h3>
             </div>
             <p>Finn prompter du kan kopiere og tilpasse — e-post, notater, Excel, oversetting og mer.</p>
@@ -38,7 +39,7 @@ import { base } from "../utils/base.ts";
           </a>
           <a class="nav-card nav-card--sub" href={`${base}praktisk-bruk/agent-skills`}>
             <div class="nav-card__head">
-              <div class="nav-card__icon" aria-hidden="true">🔧</div>
+              <div class="nav-card__icon" aria-hidden="true"><Icon name="wrench" /></div>
               <h3>Agent-skills</h3>
             </div>
             <p>Finn agent-skills for utviklerverktøy — arkitektur, sikkerhet, kodegenerering og testing.</p>
@@ -52,7 +53,7 @@ import { base } from "../utils/base.ts";
 
     <a class="nav-card" href={`${base}ki-skolen`}>
       <div class="nav-card__head">
-        <div class="nav-card__icon" aria-hidden="true">🎓</div>
+        <div class="nav-card__icon" aria-hidden="true"><Icon name="graduation" /></div>
         <h3>KI-skolen</h3>
       </div>
       <p>
@@ -65,7 +66,7 @@ import { base } from "../utils/base.ts";
 
     <a class="nav-card nav-card--wide" href={`${base}ki-strategi`}>
       <div class="nav-card__head">
-        <div class="nav-card__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="11" y="9" width="2" height="14" rx="1" fill="#8a6a43"/><path d="M2 4h13.5l5.5 4-5.5 4H2z" fill="#f59e0b" stroke="#b45309" stroke-width="1" stroke-linejoin="round"/></svg></div>
+        <div class="nav-card__icon" aria-hidden="true"><Icon name="signpost" /></div>
         <h3>KI-strategi</h3>
       </div>
       <p>

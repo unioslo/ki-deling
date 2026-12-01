@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { base } from "../../utils/base.ts";
+import Icon from "../../components/Icon.astro";
 ---
 
 <Layout title="Praktisk bruk">
@@ -19,7 +20,7 @@ import { base } from "../../utils/base.ts";
 
       <div class="cards" style="margin-top:1.5rem;">
         <a class="nav-card" href={`${base}praktisk-bruk/assistent`}>
-          <div class="nav-card__icon">🧑‍💻</div>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="developer" /></div>
           <h3>KI-assistenter</h3>
           <p>
             Tilgjengelige KI-assistenter du kan kopiere og bruke – med oppsett og anbefalt bruk.
@@ -28,7 +29,7 @@ import { base } from "../../utils/base.ts";
         </a>
 
         <a class="nav-card" href={`${base}praktisk-bruk/agent-skills`}>
-          <div class="nav-card__icon">🧩</div>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="puzzle" /></div>
           <h3>Agent-skills</h3>
           <p>
             Skills for agenter – både for kontor/læring og for utviklere. Her finner du skills som kan
