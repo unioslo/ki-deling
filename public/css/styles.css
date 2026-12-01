@@ -157,6 +157,12 @@ code {
   border-radius: 4px;
   border: 1px solid var(--line);
 }
+pre {
+  padding: 1.1rem 1.4rem 1.6rem;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  line-height: 1.55;
+}
 pre code {
   background: transparent;
   padding: 0;
@@ -1011,7 +1017,7 @@ a.nav-card:hover {
 .prompt-box {
   background: #0f172a; color: #e2e8f0;
   border-radius: var(--radius-sm);
-  padding: 1rem;
+  padding: 1.1rem 1.4rem 1.6rem;
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-size: 0.82rem;
   white-space: pre-wrap;
@@ -1066,7 +1072,7 @@ a.nav-card:hover {
 
 /* Copy button inside prompt code blocks */
 .prompt-wrap { position: relative; margin: 1rem 0; }
-.prompt-wrap pre { margin: 0; padding-top: 2.5rem; }
+.prompt-wrap pre { margin: 0; padding: 2.75rem 1.4rem 1.75rem; }
 .copy-btn {
   position: absolute; top: .5rem; right: .5rem;
   font: inherit; font-size: .8rem; font-weight: 600;
