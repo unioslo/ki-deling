@@ -33,21 +33,18 @@ function dataLevelDot(dl: string) {
     <section class="section" style="padding-top:1.25rem;">
       <div class="back-sticky"><a href={`${base}praktisk-bruk/assistent`} class="btn btn--ghost back-sticky__btn">← Tilbake til oversikt</a></div>
       <div class="detail-hero">
-        <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem;">
-          <span class="badge badge--cat">{data.category}</span>
-          {(data.dataLevel || []).map((dl: string) => {
-            const { cls, label } = dataLevelDot(dl);
-            return <span class={`dot ${cls}`} role="img" title={dl} aria-label={label}></span>;
-          })}
-        </div>
         <h1 style="font-size:1.6rem;font-weight:800;">{data.title}</h1>
         <div class="detail-meta-grid">
-          <div>
-            <div class="field-label">Verktøy</div>
-            <div style="font-weight:600;font-size:.95rem;">{(data.applications || []).join(', ') || '-'}</div>
+          <div class="detail-meta-item">
+            <span class="field-label">Type</span>
+            <span class="detail-meta-value">{data.category}</span>
           </div>
-          <div>
-            <div class="field-label">Datanivå</div>
+          <div class="detail-meta-item">
+            <span class="field-label">Verktøy</span>
+            <span class="detail-meta-value">{(data.applications || []).join(', ') || '-'}</span>
+          </div>
+          <div class="detail-meta-item">
+            <span class="field-label">Datanivå</span>
             <div class="level-dots">
               {(data.dataLevel || []).map((dl: string) => {
                 const { cls, label } = dataLevelDot(dl);

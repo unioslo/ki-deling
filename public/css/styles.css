@@ -278,6 +278,10 @@ blockquote p:last-child { margin-bottom: 0; }
 }
 .breadcrumb a { color: var(--muted); }
 
+.detail-meta-grid { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+.detail-meta-item { display: flex; align-items: center; gap: 0.6rem; }
+.detail-meta-item .field-label { margin: 0; min-width: 5.5rem; }
+.detail-meta-value { font-weight: 600; font-size: 0.95rem; }
 .prompt-hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.75rem; }
 
 .back-sticky {
