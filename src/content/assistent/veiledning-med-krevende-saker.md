@@ -1,7 +1,7 @@
 ---
 title: Veiledning med krevende saker
 slug: veiledning-med-krevende-saker
-category: Tekstbehandling/Teknisk
+category: Tekstbehandling
 level: beginner
 
 applications:
