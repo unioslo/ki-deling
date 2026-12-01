@@ -1,10 +1,10 @@
 /**
  * Bygger workshop-presentasjoner (.pptx) fra data i
- * src/content/ki-fasilitering-workshop/*.md. Her ligger bare design og layout.
+ * src/content/ki-strategi-workshop/*.md. Her ligger bare design og layout.
  */
 import pptxgen from "pptxgenjs";
-import { steps } from "../content/ki-fasilitering-steps.ts";
-import { combinedDeck } from "../content/ki-fasilitering-workshop.ts";
+import { steps } from "../content/ki-strategi-steps.ts";
+import { combinedDeck } from "../content/ki-strategi-workshop.ts";
 import { getWorkshopSlides, type Slide } from "./workshop-parse.ts";
 
 const C = {

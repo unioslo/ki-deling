@@ -1,15 +1,15 @@
 /**
- * Definisjon av workshop-presentasjonene (.pptx) for KI-fasilitering.
+ * Definisjon av workshop-presentasjonene (.pptx) for KI-strategi.
  *
- * Slide-teksten ligger i markdown: src/content/ki-fasilitering-workshop/<steg-id>.md
+ * Slide-teksten ligger i markdown: src/content/ki-strategi-workshop/<steg-id>.md
  * (format beskrevet i src/lib/workshop-parse.ts). Presentasjonene bygges ved
  * `astro build` (src/pages/downloads/[file].pptx.ts, src/lib/workshop-pptx.ts).
- * Stegtitler og filnavn hentes fra ki-fasilitering-steps.ts.
+ * Stegtitler og filnavn hentes fra ki-strategi-steps.ts.
  *
  * NB: Diskusjonsspørsmål og øvelser er forslag til workshop og bør
  * gjennomgås før bruk.
  */
-import { steps } from "./ki-fasilitering-steps.ts";
+import { steps } from "./ki-strategi-steps.ts";
 
 /** Samlet presentasjon med alle stegene */
 export const combinedDeck = {
