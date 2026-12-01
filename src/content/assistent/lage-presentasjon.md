@@ -7,10 +7,6 @@ level: beginner
 applications:
   - Gemini
 
-dataLevel:
-  - Grønn
-  - Gul
-
 tags:
   - ki
 ---

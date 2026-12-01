@@ -8,11 +8,6 @@ applications:
   - Gemini Notebook
   - UiO GPT
 
-dataLevel:
-  - Grønn
-  - Gul
-  - Rød
-
 tags:
   - ki
 ---

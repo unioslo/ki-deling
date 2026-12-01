@@ -7,10 +7,6 @@ level: beginner
 applications:
   - Gemini Notebook
 
-dataLevel:
-  - Grønn
-  - Gul
-
 tags:
   - ki
 ---

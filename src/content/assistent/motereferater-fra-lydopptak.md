@@ -8,11 +8,6 @@ applications:
   - Autotekst
   - Gemini
 
-dataLevel:
-  - Grønn
-  - Gul
-  - Rød
-
 tags:
   - ki
 ---

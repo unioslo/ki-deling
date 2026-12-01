@@ -8,10 +8,6 @@ applications:
   - Gemini
   - UiO GPT
 
-dataLevel:
-  - Grønn
-  - Gul
-
 tags:
   - ki
 ---

@@ -2,6 +2,7 @@
 import Layout from "./Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import AssistantInstructionTip from "../components/AssistantInstructionTip.astro";
+import DataLevelNotice from "../components/DataLevelNotice.astro";
 
 interface Crumb { label: string; href?: string; }
 
@@ -20,7 +21,6 @@ interface Props {
   items: ContentItem[];
   allCategories: string[];
   allApps: string[];
-  allDataLevels: string[];
   /** 'usecases' | 'assistent' */
   collectionType: string;
   modalUrlBase: string;
@@ -30,7 +30,7 @@ interface Props {
 const {
   pageTitle, h1, sectionLead,
   breadcrumbs, items,
-  allCategories, allApps, allDataLevels,
+  allCategories, allApps,
   collectionType, modalUrlBase, emptyMessage,
 } = Astro.props;
 
@@ -42,17 +42,11 @@ const resultLabel = collectionType === 'assistent' ? 'prompter' : 'bruksområder
 const indexConfig = JSON.stringify({
   categories: allCategories,
   apps: allApps,
-  dataLevels: allDataLevels,
   resultLabel,
   modalUrlBase,
   showCopy,
 });
 
-function dataLevelDot(dl: string) {
-  const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
-  const label = dl === 'Grønn' ? 'Datanivå: Grønn (offentlig)' : dl === 'Gul' ? 'Datanivå: Gul (intern)' : dl === 'Rød' ? 'Datanivå: Rød (sensitiv)' : `Datanivå: ${dl}`;
-  return { cls, label };
-}
 ---
 
 <Layout title={pageTitle}>
@@ -63,10 +57,7 @@ function dataLevelDot(dl: string) {
       <h1>{h1}</h1>
       <p class="section-lead">{sectionLead}</p>
 
-      <div class="banner" style="margin:1.5rem 0;">
-        <span>ℹ️</span>
-        <div><strong>Husk:</strong> fjern eller anonymiser persondata før du limer inn tekst i verktøy som ikke er godkjent for røde data.</div>
-      </div>
+      <DataLevelNotice />
 
       <div class="toolbar">
         <div class="search">
@@ -77,7 +68,6 @@ function dataLevelDot(dl: string) {
         </div>
         <div class="filter-row" id="filter-verktoy"><span class="filter-row__label">Verktøy</span></div>
         <div class="filter-row" id="filter-kategori"><span class="filter-row__label">Type</span></div>
-        <div class="filter-row" id="filter-data"><span class="filter-row__label">Datanivå</span></div>
       </div>
 
       <div class="result-meta">
@@ -94,16 +84,11 @@ function dataLevelDot(dl: string) {
               class={`usecase-card${linkCards ? ' usecase-card--link' : ''}`}
               data-category={d.category}
               data-apps={JSON.stringify(d.applications || [])}
-              data-datalevels={JSON.stringify(d.dataLevel || [])}
               data-search={searchTerms}
               data-slug={d.slug}
             >
               <div class="usecase-card__badges">
                 <span class="badge badge--cat">{d.category}</span>
-                {(d.dataLevel || []).map((dl: string) => {
-                  const { cls, label } = dataLevelDot(dl);
-                  return <span class={`dot ${cls}`} role="img" title={dl} aria-label={label}></span>;
-                })}
               </div>
               <h3>
                 {linkCards

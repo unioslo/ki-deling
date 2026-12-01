@@ -9,9 +9,6 @@ applications:
   - Gemini
   - Copilot
 
-dataLevel:
-  - Grønn
-
 tags:
   - ki
 ---

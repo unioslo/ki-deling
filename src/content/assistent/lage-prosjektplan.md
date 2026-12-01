@@ -7,11 +7,6 @@ level: beginner
 applications:
   - Alle språkmodeller
 
-dataLevel:
-  - Grønn
-  - Gul
-  - Rød
-
 tags:
   - ki
 ---

@@ -10,7 +10,6 @@ const assistent = defineCollection({
     category: z.string(),
     level: z.string(),
     applications: z.array(z.string()),
-    dataLevel: z.array(z.string()),
     tags: z.array(z.string()),
   }),
 });

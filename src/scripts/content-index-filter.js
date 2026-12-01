@@ -1,7 +1,7 @@
 /**
  * Shared filter + modal logic for usecases and assistent index pages.
  * Config is read from a JSON data attribute on the root element:
- *   data-content-index='{"categories":[],"apps":[],"dataLevels":[],
+ *   data-content-index='{"categories":[],"apps":[],
  *                        "collectionType":"usecases"|"assistent",
  *                        "modalUrlBase":"...", "resultLabel":"..."}'
  */
@@ -18,7 +18,6 @@ export function initContentIndex(root) {
   const {
     categories = [],
     apps = [],
-    dataLevels = [],
     resultLabel = 'oppføringer',
     modalUrlBase = '',
     showCopy = false,
@@ -28,7 +27,7 @@ export function initContentIndex(root) {
     return root.querySelector(`#${id}`);
   }
 
-  const state = { search: '', verktoy: 'ALL', kategori: 'ALL', data: 'ALL' };
+  const state = { search: '', verktoy: 'ALL', kategori: 'ALL' };
   const cards = Array.from(root.querySelectorAll('.usecase-card'));
 
   // ── Filters ──────────────────────────────────────────────────────────────
@@ -76,8 +75,7 @@ export function initContentIndex(root) {
     const s = !q || (card.dataset.search || '').includes(q);
     const v = state.verktoy === 'ALL' || JSON.parse(card.dataset.apps || '[]').includes(state.verktoy);
     const k = state.kategori === 'ALL' || card.dataset.category === state.kategori;
-    const d = state.data === 'ALL' || JSON.parse(card.dataset.datalevels || '[]').includes(state.data);
-    return s && v && k && d;
+    return s && v && k;
   }
 
   function render() {
@@ -85,7 +83,7 @@ export function initContentIndex(root) {
     cards.forEach(c => { const ok = matches(c); c.style.display = ok ? '' : 'none'; if (ok) visible++; });
     const countEl = get('result-count');
     if (countEl) countEl.textContent = `Viser ${visible} av ${cards.length} ${resultLabel}`;
-    const active = state.search || state.verktoy !== 'ALL' || state.kategori !== 'ALL' || state.data !== 'ALL';
+    const active = state.search || state.verktoy !== 'ALL' || state.kategori !== 'ALL';
     const resetBtn = get('reset-filters');
     if (resetBtn) resetBtn.hidden = !active;
     const noResults = get('no-results');
@@ -104,16 +102,9 @@ export function initContentIndex(root) {
     const titleEl = get('modal-title');
     if (titleEl) titleEl.textContent = card ? (card.querySelector('h3')?.textContent || '') : '';
 
-    // Badges: category + data-level dots (W5: role="img" + aria-label)
+    // Badge: category
     let bh = '';
     if (card?.dataset.category) bh += `<span class="badge badge--cat">${card.dataset.category}</span>`;
-    if (card) {
-      JSON.parse(card.dataset.datalevels || '[]').forEach(dl => {
-        const cls = dl === 'Grønn' ? 'dot--green' : dl === 'Gul' ? 'dot--yellow' : dl === 'Rød' ? 'dot--red' : 'dot--neutral';
-        const label = dl === 'Grønn' ? 'Datanivå: Grønn (offentlig)' : dl === 'Gul' ? 'Datanivå: Gul (intern)' : dl === 'Rød' ? 'Datanivå: Rød (sensitiv)' : `Datanivå: ${dl}`;
-        bh += `<span class="dot ${cls}" role="img" aria-label="${label}"></span>`;
-      });
-    }
     const badgesEl = get('modal-badges');
     if (badgesEl) badgesEl.innerHTML = bh;
 
@@ -192,7 +183,6 @@ export function initContentIndex(root) {
 
   buildFilters('filter-verktoy', apps, 'verktoy');
   buildFilters('filter-kategori', categories, 'kategori');
-  buildFilters('filter-data', dataLevels, 'data');
 
   get('search')?.addEventListener('input', (e) => {
     state.search = e.target.value.trim().toLowerCase();
@@ -218,7 +208,7 @@ export function initContentIndex(root) {
   }
 
   get('reset-filters')?.addEventListener('click', () => {
-    state.search = ''; state.verktoy = state.kategori = state.data = 'ALL';
+    state.search = ''; state.verktoy = state.kategori = 'ALL';
     const searchEl = get('search');
     if (searchEl) searchEl.value = '';
     root.querySelectorAll('.chip').forEach(c => {

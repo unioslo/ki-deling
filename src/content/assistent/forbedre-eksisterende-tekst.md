@@ -9,11 +9,6 @@ applications:
   - Gemini
   - Gemini Notebook
 
-dataLevel:
-  - Grønn
-  - Gul
-  - Rød
-
 tags:
   - ki
 ---
