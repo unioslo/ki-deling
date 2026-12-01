@@ -248,19 +248,20 @@ blockquote p:last-child { margin-bottom: 0; }
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--surface);
-  margin-top: 3rem;
+  margin-top: 2rem;
 }
 .site-footer__disclaimer {
   flex-basis: 100%;
   font-size: 0.9rem;
   color: var(--ink-soft);
-  padding-bottom: 1rem;
+  padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--line);
+  margin: 0;
 }
 .site-footer__inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 1.75rem 1.25rem;
+  padding: 0.9rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
