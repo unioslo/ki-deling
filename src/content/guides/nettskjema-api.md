@@ -1,7 +1,7 @@
 ---
 title: Nettskjema API
 slug: nettskjema-api
-summary: "Hvordan få tilgang til Nettskjema API v3 — OAuth 2.1-oppsett, API-nøkler, og forberedelser før du bruker ferdigheten."
+summary: "Hvordan få tilgang til Nettskjema API v3 — OAuth 2.1-oppsett, API-nøkler, og forberedelser før du bruker skillen."
 tags:
   - oppsett
   - api
@@ -9,7 +9,7 @@ tags:
 
 # Kom i gang med Nettskjema API
 
-Følg stegene i denne rekkefølgen: **1. Gjør oppsettet → 2. Last ned og installer ferdigheten → 3. Start en ny samtale med agenten.**
+Følg stegene i denne rekkefølgen: **1. Gjør oppsettet → 2. Last ned og installer skillen → 3. Start en ny samtale med agenten.**
 
 ## 1. Oppsett: Opprett API-klient og legg inn tilganger
 
@@ -55,7 +55,7 @@ Erstatt `<your_client_id>`, `<your_client_secret>` og `<yyyy-dd-mm>` med dine ve
 
 > **Note:** Enkelte programmer legger automatisk til `.txt` i filnavnet. Kontroller at filen heter nøyaktig `uio-apis.toml`, ikke `uio-apis.toml.txt`.
 
-## 2. Last ned og installer ferdigheten
+## 2. Last ned og installer skillen
 
 Når oppsettet over er ferdig:
 
@@ -65,16 +65,16 @@ Når oppsettet over er ferdig:
    - Windows: `C:\Users\USERNAME\.agents\skills\nettskjema-api\SKILL.md`
    - macOS: `~/.agents/skills/nettskjema-api/SKILL.md`
 
-## 3. Bruk ferdigheten i agenten
+## 3. Bruk skillen i agenten
 
 1. Start en **ny samtale** med agenten, etter at `SKILL.md` er lagt på plass.
-2. Aktiver ferdigheten ved å skrive `/nettskjema` og velge **nettskjema-api** eller **Nettskjema API**.
+2. Aktiver skillen ved å skrive `/nettskjema` og velge **nettskjema-api** eller **Nettskjema API**.
 3. Beskriv hva du vil gjøre, for eksempel: "List de fem sist endrede skjemaene mine" eller "Opprett et nytt skjema med disse spørsmålene: ...".
 4. Agenten leser `uio-apis.toml`, bruker den eksisterende tokenen når den fortsatt er gyldig, og henter en ny token ved behov.
 
-> **Tips:** Velg **3. Les ferdighet** på kortet dersom du vil se hva agenten kan gjøre og hvilke sikkerhetsregler den følger.
+> **Tips:** Velg **3. Les skill** på kortet dersom du vil se hva agenten kan gjøre og hvilke sikkerhetsregler den følger.
 
 ## 4. Test oppsettet
 
-Be agenten om å liste de sist endrede skjemaene dine. Hvis dette virker, er både tilgangene, den lokale konfigurasjonen og ferdigheten installert riktig.
+Be agenten om å liste de sist endrede skjemaene dine. Hvis dette virker, er både tilgangene, den lokale konfigurasjonen og skillen installert riktig.
 

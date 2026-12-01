@@ -41,7 +41,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
 
         <div class="banner" style="margin:1.5rem 0;">
           <span>&#x1F9ED;</span>
-          <div><strong>Tips:</strong> Velg en ferdighet etter domene, eller søk fritt. Klikk på et kort for å se hele prompt-malene og bruksanvisningen.</div>
+          <div><strong>Tips:</strong> Velg en skill etter domene, eller søk fritt. Klikk på et kort for å se hele prompt-malene og bruksanvisningen.</div>
         </div>
 
         <div class="toolbar">
@@ -50,7 +50,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
               <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
-              <input type="text" id="search" placeholder="Søk etter ferdighet, tag eller nøkkelord …" aria-label="Søk" />
+              <input type="text" id="search" placeholder="Søk etter skill, tag eller nøkkelord …" aria-label="Søk" />
             </div>
           </div>
 
@@ -152,7 +152,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                     {guideMap[d.slug] ? '2. ⬇ Last ned' : '⬇ Last ned'}
                   </a>
                   <button class="btn btn--ghost" data-action="open-skill" data-slug={d.slug}>
-                    {guideMap[d.slug] ? '3. Les ferdighet' : 'Les ferdighet'}
+                    {guideMap[d.slug] ? '3. Les skill' : 'Les skill'}
                   </button>
                 </div>
               </article>
@@ -167,7 +167,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
               <template id={`skill-modal-${d.slug}`}>
                 <div class="modal-download" style="margin-bottom:1.25rem;">
                   <a class="btn btn--primary" href={`${base}skills-downloads/${d.slug}.zip`} download style="display:inline-flex;align-items:center;gap:.35rem;">
-                    <span>⬇</span> Last ned ferdighet (.zip)
+                    <span>⬇</span> Last ned skill (.zip)
                   </a>
                 </div>
                 <div class="detail-content" style="box-shadow:none;border:none;padding:0;">
@@ -204,13 +204,13 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
         <div class="empty-state" id="no-results" style="display:none;">
-          Ingen ferdigheter matcher filtrene dine.<br>Prøv å nullstille filtrene.
+          Ingen skills matcher filtrene dine.<br>Prøv å nullstille filtrene.
         </div>
 
         <div class="banner" style="margin:2rem 0 0;">
           <span>🔗</span>
           <div>
-            <strong>Opphav:</strong> Ferdighetene er merket med kilde. Mange er tilpassede og generaliserte versjoner fra
+            <strong>Opphav:</strong> Skillene er merket med kilde. Mange er tilpassede og generaliserte versjoner fra
             <a href="https://github.com/navikt/copilot" target="_blank" rel="noopener">Nav Copilot-repositoriet</a> og
             <a href="https://github.com/navikt/copilot/tree/main/skills" target="_blank" rel="noopener">skills-mappen</a>.
             Andre er laget for UiO, eller kan komme fra andre kilder.

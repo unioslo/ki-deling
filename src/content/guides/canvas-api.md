@@ -1,7 +1,7 @@
 ---
 title: "Canvas API"
 slug: canvas-api
-summary: "Hvordan få tilgang til Canvas API v3 — OAuth 2.1-oppsett, API-nøkler, og forberedelser før du bruker ferdigheten."
+summary: "Hvordan få tilgang til Canvas API v3 — OAuth 2.1-oppsett, API-nøkler, og forberedelser før du bruker skillen."
 tags:
   - oppsett
   - api

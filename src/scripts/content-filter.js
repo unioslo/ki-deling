@@ -4,8 +4,8 @@ import { domainLabels, domainClasses, levelLabels } from "../utils/labels.ts";
 const initialized = new WeakSet();
 
 const technicalLabels = {
-  technical: "Tekniske ferdigheter",
-  "non-technical": "Ikke-tekniske ferdigheter",
+  technical: "Tekniske skills",
+  "non-technical": "Ikke-tekniske skills",
 };
 
 const purposeLabels = {
@@ -140,7 +140,7 @@ function parseArray(value, context) {
     });
 
     resultCount.textContent =
-      `Viser ${visible} av ${cards.length} ferdigheter`;
+      `Viser ${visible} av ${cards.length} skills`;
 
     const active =
       Boolean(state.search) ||
