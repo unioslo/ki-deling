@@ -74,5 +74,14 @@ function dataLevelDot(dl: string) {
   <script>
     import { addCopyButtons } from '../../../scripts/prompt-copy.js';
     addCopyButtons(document.getElementById('detail-content'));
+
+    // Forklar hvordan prompt-eksempelet brukes
+    document.querySelectorAll('#detail-content h2').forEach((h) => {
+      if (!h.textContent.trim().toLowerCase().startsWith('prompt')) return;
+      const hint = document.createElement('p');
+      hint.className = 'prompt-hint';
+      hint.textContent = 'Slik bruker du prompten: Trykk «Kopier», og lim den inn i KI-chatten du bruker (for eksempel UiO GPT eller Gemini). Erstatt tekst i [hakeparenteser] med din egen informasjon før du sender.';
+      h.insertAdjacentElement('afterend', hint);
+    });
   </script>
 </Layout>
