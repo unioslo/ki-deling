@@ -6,7 +6,7 @@ level: beginner
 
 applications:
   - Copilot
-  - GPT UiO
+  - UiO GPT
   - Gemini
 
 roles:

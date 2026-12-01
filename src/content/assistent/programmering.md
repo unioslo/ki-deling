@@ -5,7 +5,8 @@ category: Teknisk
 level: beginner
 
 applications:
-  - Gemini eller GPT UiO
+  - Gemini
+  - UiO GPT
 
 roles:
   - DIG

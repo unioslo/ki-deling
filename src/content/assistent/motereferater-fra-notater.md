@@ -6,7 +6,7 @@ level: beginner
 
 applications:
   - Gemini
-  - GPT UiO
+  - UiO GPT
   - Gemini Notebook
 
 roles:

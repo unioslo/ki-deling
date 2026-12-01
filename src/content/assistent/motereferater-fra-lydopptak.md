@@ -5,7 +5,8 @@ category: Tekstbehandling
 level: beginner
 
 applications:
-  - Autotekst + Gemini
+  - Autotekst
+  - Gemini
 
 roles:
   - Alle
