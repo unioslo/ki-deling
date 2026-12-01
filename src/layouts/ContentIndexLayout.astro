@@ -35,6 +35,8 @@ const {
 } = Astro.props;
 
 const showCopy = collectionType === 'assistent';
+// Assistant cards are plain links to the detail page (no buttons, no modal)
+const linkCards = collectionType === 'assistent';
 const resultLabel = collectionType === 'assistent' ? 'prompter' : 'bruksområder';
 
 const indexConfig = JSON.stringify({
@@ -89,7 +91,7 @@ function dataLevelDot(dl: string) {
           const searchTerms = [d.title, d.category, ...(d.applications || []), howTo].join(' ').toLowerCase();
           return (
             <article
-              class="usecase-card"
+              class={`usecase-card${linkCards ? ' usecase-card--link' : ''}`}
               data-category={d.category}
               data-apps={JSON.stringify(d.applications || [])}
               data-datalevels={JSON.stringify(d.dataLevel || [])}
@@ -103,23 +105,31 @@ function dataLevelDot(dl: string) {
                   return <span class={`dot ${cls}`} role="img" title={dl} aria-label={label}></span>;
                 })}
               </div>
-              <h3>{d.title}</h3>
+              <h3>
+                {linkCards
+                  ? <a class="usecase-card__link" href={`${modalUrlBase}${d.slug}`}>{d.title}</a>
+                  : d.title}
+              </h3>
               <p class="usecase-card__desc">{howTo}</p>
               <div class="usecase-card__meta">
                 <div><strong>Verktøy:</strong> {(d.applications || []).join(', ')}</div>
                 <div><strong>Målgruppe:</strong> {(d.roles || []).join(', ') || 'Alle'}</div>
               </div>
-              <div class="usecase-card__actions">
-                <button class="btn btn--ghost" data-action="open" data-slug={d.slug}>Veiledning</button>
-                {showCopy && (
-                  <button class="btn btn--primary" data-action="copy" data-prompt={prompt}>Kopier prompt</button>
-                )}
-              </div>
+              {!linkCards && (
+                <div class="usecase-card__actions">
+                  <button class="btn btn--ghost" data-action="open" data-slug={d.slug}>Veiledning</button>
+                  {showCopy && (
+                    <button class="btn btn--primary" data-action="copy" data-prompt={prompt}>Kopier prompt</button>
+                  )}
+                </div>
+              )}
             </article>
           );
         })}
       </div>
 
+      {!linkCards && (
+      <>
       <div style="display:none;">
         {items.map(({ item, Content }) => {
           const d = item.data;
@@ -157,6 +167,8 @@ function dataLevelDot(dl: string) {
       </div>
 
       {showCopy && <div class="toast" id="toast" role="status" aria-live="polite"></div>}
+      </>
+      )}
 
       <div class="empty-state" id="no-results" style="display:none;">
         {emptyMessage}
