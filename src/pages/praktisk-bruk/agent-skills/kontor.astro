@@ -5,17 +5,6 @@ import { base } from "../../../utils/base.ts";
 
 const isDeveloperSkill = (data: any) => (data.workArea || []).includes("development");
 const skills = await getCollection("skills", ({ data }) => !isDeveloperSkill(data));
-const guides = await getCollection("guides");
-
-guides.sort((a, b) => a.data.title.localeCompare(b.data.title));
-
-const guidesRendered = await Promise.all(
-  guides.map(async (item) => {
-    const { Content } = await render(item);
-    return { item, Content };
-  })
-);
-
 const items = await Promise.all(
   skills.map(async (item) => {
     const { Content } = await render(item);
@@ -60,7 +49,6 @@ const filterConfig = {
   crossLinkText="Utvikler Agent-skills"
   crossLinkHref={`${base}praktisk-bruk/agent-skills/utvikling`}
   items={items}
-  guidesRendered={guidesRendered}
   filterConfig={filterConfig}
   base={base}
   hideFilters={['domain', 'workarea', 'tag']}

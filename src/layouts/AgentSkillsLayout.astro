@@ -1,5 +1,6 @@
 ---
 import Layout from "./Layout.astro";
+import { getCollection } from "astro:content";
 import ContentFilter from "../components/ContentFilter.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { domainLabels, domainClasses, workAreaLabels } from "../utils/labels.ts";
@@ -13,7 +14,6 @@ interface Props {
   crossLinkText: string;
   crossLinkHref: string;
   items: Array<{ item: any; Content: any }>;
-  guidesRendered: Array<{ item: any; Content: any }>;
   filterConfig: any;
   base: string;
   hideFilters?: Array<'domain' | 'level' | 'technical' | 'workarea' | 'tag'>;
@@ -22,14 +22,14 @@ interface Props {
 const {
   pageTitle, h1, sectionLead,
   breadcrumbs, crossLinkText, crossLinkHref,
-  items, guidesRendered, filterConfig: baseFilterConfig, base, hideFilters = [],
+  items, filterConfig: baseFilterConfig, base, hideFilters = [],
 } = Astro.props;
 
 const hide = new Set(hideFilters);
 // Tell the client script which filter groups are not rendered on this page.
 const filterConfig = { ...baseFilterConfig, hidden: hideFilters };
 
-const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g]));
+const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.data.slug, g]));
 ---
 
 <Layout title={pageTitle}>
@@ -135,7 +135,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                   ))}
                   {d.source === 'nav' && <span class="badge badge--source-nav">NAV-opprinnelse</span>}
                   {d.source === 'uio' && <span class="badge badge--source-uio">UiO</span>}
-                  {guideMap[d.slug] && <span class="badge badge--setup">🔧 Oppsett</span>}
+                  {guideMap[d.slug] && <span class="badge badge--setup">🔧 Krever oppsett</span>}
                 </div>
                 <h3><a class="usecase-card__link" href={`${base}skills/${d.slug}`}>{d.title}</a></h3>
                 <p class="usecase-card__desc">{d.description}</p>
@@ -144,40 +144,9 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                     <div><strong>Tags:</strong> {(d.tags || []).join(', ')}</div>
                   </div>
                 )}
-                {guideMap[d.slug] && (
-                  <div class="usecase-card__actions">
-                    <button class="btn btn--ghost" data-action="open-guide" data-slug={d.slug}>🔧 Oppsett</button>
-                  </div>
-                )}
               </article>
             );
           })}
-        </div>
-
-        <div style="display:none;">
-          {guidesRendered.map(({ item, Content }) => (
-            <template id={`guide-modal-${item.data.slug}`}>
-              <div class="detail-content" style="box-shadow:none;border:none;padding:0;">
-                <Content />
-              </div>
-            </template>
-          ))}
-        </div>
-
-        <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-          <div class="modal">
-            <div class="modal__head">
-              <div>
-                <div class="modal__badges" id="modal-badges"></div>
-                <h2 id="modal-title"></h2>
-              </div>
-              <button class="modal__close" id="modal-close" aria-label="Lukk">&times;</button>
-            </div>
-            <div class="modal__body" id="modal-body"></div>
-            <div class="modal__foot">
-              <button class="btn btn--ghost" id="modal-close-2">Lukk</button>
-            </div>
-          </div>
         </div>
 
         <div class="toast" id="toast" role="status" aria-live="polite"></div>

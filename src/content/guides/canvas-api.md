@@ -7,9 +7,7 @@ tags:
   - api
 ---
 
-# Interacting with Canvas
-
-## Setting up API access
+### 1. Setting up API access
 
 - Log in to Canvas and visit your account’s Settings page
 - Under ’Aproved Integrations”, click on “+ New Access Token”
@@ -19,7 +17,7 @@ tags:
 - You will need:
     - The API token you just generated
 
-## Preparing your computer
+### 2. Preparing your computer
 
 You should have a folder in your home area called .config, create the folder if it does not exist yet. In this folder, you will need a file called uio-apis.toml, create it if necessary.
 
@@ -34,21 +32,3 @@ expiry_date = "<yyyy-dd-mm>"
 ```
 
 Replace `<your_api_token>` with your API token value and `<yyyy-dd-mm>` with the appropriate expiration date
-
-
-## Using the Canvas API
-
-To ‘teach’ you agentic application to interact with Nettskjema, you can use a so-called ‘Skill’ file. These type of text files are widely used to instruct agents, and can be shared so other don’t have to ‘reinvent the wheel’. For more information about agentic AI and skills, see the page on skills.
-
-To use the provided canvas-api/SKILL.md file:
-
-- download the raw file (look for the download button at the top of the text)
-- place it in `.agents/skills/uio-canvas-api` (create the .agents/skills/ folder if it does not exist yet)
-    - on Windows, the standard file path is `C:\Users\"USERNAME"\.agents\skills\uio-canvas-api/SKILL.md`
-    - on Mac OS it is `~/.agents/skills/uio-canvas-api/SKILL.md`.
-- with your agent, start a new converstion and point it to this file. Usually, this can be done by typing /canvas, and selecting uio-canvas-api or UiO Canvas API.
-
-Alternatively, point your agent to your uio-apis.toml file and the API documentation, and ask it to figure things out for itself.
-Testing your setup
-
-You can for example ask your agent to list your active courses.

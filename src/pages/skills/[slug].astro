@@ -50,6 +50,10 @@ const isDeveloperSkill = (d.workArea || []).includes("development");
 const catalogueHref = `${base}praktisk-bruk/agent-skills/${isDeveloperSkill ? "utvikling" : "kontor"}`;
 const catalogueLabel = isDeveloperSkill ? "Utvikling" : "Kontor og læring";
 
+// Optional prerequisites (manual setup) – only shown when a guide exists for this skill
+const guide = (await getCollection("guides", (g) => g.data.slug === slug))[0] || null;
+const GuideContent = guide ? (await render(guide)).Content : null;
+
 const REPO = "unioslo/ki-deling-it-avdelingen";
 ---
 <Layout>
@@ -67,6 +71,21 @@ const REPO = "unioslo/ki-deling-it-avdelingen";
         {indexEntry && <span class="badge badge--platform">type: {indexEntry.type}</span>}
         {indexEntry && <span class="badge badge--platform">{indexEntry.digest}</span>}
       </div>
+
+      {GuideContent && (
+        <details class="setup" open>
+          <summary>
+            <span class="setup__icon" aria-hidden="true">🔧</span>
+            <span>
+              <strong>Forutsetninger: oppsett før du bruker skillen</strong>
+              <span class="setup__sub">Dette må gjøres manuelt, utenfor selve skillen.</span>
+            </span>
+          </summary>
+          <div class="detail-content setup__body" style="box-shadow:none;border:none;padding:0;">
+            <GuideContent />
+          </div>
+        </details>
+      )}
 
       <div class="skill-panels">
         <div class="skill-panel">
@@ -112,6 +131,25 @@ const REPO = "unioslo/ki-deling-it-avdelingen";
     </section>
   </main>
   <style>
+    .setup {
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--header-bg);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .setup > summary {
+      display: flex; gap: 0.75rem; align-items: center;
+      cursor: pointer; list-style: none;
+    }
+    .setup > summary::-webkit-details-marker { display: none; }
+    .setup > summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+    .setup:not([open]) > summary::after { content: "▸"; }
+    .setup__icon { font-size: 1.4rem; }
+    .setup__sub { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
+    .setup__body { margin-top: 1rem; }
+    .setup__body :global(h3) { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
     .skill-panels {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -178,6 +216,11 @@ const REPO = "unioslo/ki-deling-it-avdelingen";
     }
     .skill-doc { border: 1px solid var(--line); border-radius: 12px; padding: 1.75rem; }
   </style>
+  <script>
+    import { addCopyButtons } from "../../scripts/prompt-copy.js";
+    const setupBody = document.querySelector(".setup__body");
+    if (setupBody) addCopyButtons(setupBody);
+  </script>
   <script is:inline>
     document.querySelectorAll(".cmd").forEach((el) => {
       el.addEventListener("click", () => {

@@ -1,4 +1,3 @@
-import { addCopyButtons } from "./prompt-copy.js";
 import { levelLabels } from "../utils/labels.ts";
 
 const initialized = new WeakSet();
@@ -52,16 +51,9 @@ function parseArray(value, context) {
    }
 
   const searchInput = get("search");
-  const grid = get("grid");
   const resultCount = get("result-count");
   const resetButton = get("reset-filters");
   const noResults = get("no-results");
-
-  const overlay = get("modal-overlay");
-  const modalTitle = get("modal-title");
-  const modalBadges = get("modal-badges");
-  const modalBody = get("modal-body");
-  const modalClose = get("modal-close");
 
   const state = {
     search: "",
@@ -432,129 +424,9 @@ function parseArray(value, context) {
     });
   }
 
-  let lastFocused = null;
-  let previousOverflow = "";
-  let modalOpen = false;
-
-  overlay.setAttribute("role", "dialog");
-  overlay.setAttribute("aria-modal", "true");
-  overlay.setAttribute("aria-labelledby", "modal-title");
-
-  function addBadge(text, className) {
-    const badge = document.createElement("span");
-    badge.className = `badge ${className}`;
-    badge.textContent = text;
-    modalBadges.appendChild(badge);
-  }
-
-  function openModal(slug, type) {
-    const template = root.querySelector(
-      `#${CSS.escape(`${type}-modal-${slug}`)}`
-    );
-
-    if (!(template instanceof HTMLTemplateElement)) return;
-
-    const card = cardsBySlug.get(slug);
-    const title =
-      card?.element.querySelector("h3")?.textContent || "";
-
-    modalTitle.textContent =
-      type === "guide"
-        ? title
-          ? `Oppsett: ${title}`
-          : "Oppsettveiledning"
-        : title;
-
-    modalBadges.replaceChildren();
-
-    if (type === "guide") {
-      addBadge("🔧 Oppsettveiledning", "badge--setup");
-    }
-
-    modalBody.replaceChildren(template.content.cloneNode(true));
-    addCopyButtons(modalBody);
-
-    if (!modalOpen) {
-      lastFocused = document.activeElement;
-      previousOverflow = document.body.style.overflow;
-    }
-
-    modalOpen = true;
-    overlay.classList.add("is-open");
-    overlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modalClose.focus();
-  }
-
-  function closeModal() {
-    if (!modalOpen) return;
-
-    modalOpen = false;
-    overlay.classList.remove("is-open");
-    overlay.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = previousOverflow;
-
-    if (lastFocused instanceof HTMLElement && lastFocused.isConnected) {
-      lastFocused.focus();
-    }
-  }
-
   searchInput.addEventListener("input", () => {
     state.search = searchInput.value.trim().toLowerCase();
     render();
-  });
-
-  grid.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
-
-    const button = event.target.closest("[data-action]");
-    if (!button || !grid.contains(button)) return;
-
-    if (button.dataset.action === "open-guide") {
-      openModal(button.dataset.slug, "guide");
-    }
-  });
-
-  modalClose.addEventListener("click", closeModal);
-  get("modal-close-2").addEventListener("click", closeModal);
-
-  overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) closeModal();
-  });
-
-  root.addEventListener("keydown", (event) => {
-    if (!modalOpen) return;
-
-    if (event.key === "Escape") {
-      closeModal();
-      return;
-    }
-
-    if (event.key !== "Tab") return;
-
-    const focusable = Array.from(
-      overlay.querySelectorAll(
-        'a[href], button, input, select, textarea, ' +
-        '[tabindex]:not([tabindex="-1"])'
-      )
-    ).filter(
-      (element) =>
-        !element.matches(":disabled") &&
-        element.tabIndex >= 0 &&
-        element.getClientRects().length > 0
-    );
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (!first || !last) return;
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
   });
 
   resetButton.addEventListener("click", () => {
@@ -578,11 +450,6 @@ function parseArray(value, context) {
     tagDropdown?.close();
     workAreaDropdown?.close();
     render();
-  });
-
-  // Restore scroll before ClientRouter replaces the page.
-  document.addEventListener("astro:before-swap", closeModal, {
-    once: true,
   });
 
   initialized.add(root);
