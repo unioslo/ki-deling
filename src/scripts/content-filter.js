@@ -39,6 +39,7 @@ function parseArray(value, context) {
     workAreaLabels = {},
     tags = [],
     tagCounts = {},
+    hidden = [],
   } = config;
 
    function get(id) {
@@ -155,8 +156,8 @@ function parseArray(value, context) {
   }
 
    function buildFilters(containerId, values, group) {
-     const container = get(containerId);
-     
+     const container = root.querySelector(`#${containerId}`);
+     if (!container) return;
       const labelElement = container.querySelector('.filter-group__label, .filter-card__label, .filter-row__label');
      container.innerHTML = '';
      if (labelElement) {
@@ -252,6 +253,7 @@ function parseArray(value, context) {
     title,
     emptyMessage,
   }) {
+    if (!root.querySelector(`#${prefix}-list`)) return null;
     const list = get(`${prefix}-list`);
     const trigger = get(`${prefix}-trigger`);
     const panel = get(`${prefix}-panel`);
@@ -469,19 +471,23 @@ function parseArray(value, context) {
     if (type === "guide") {
       addBadge("🔧 Oppsettveiledning", "badge--setup");
     } else if (card) {
-      addBadge(
-        domainLabels[card.domain] || card.domain || "",
-        domainClasses[card.domain] || "badge--neutral"
-      );
+      if (!hidden.includes("domain")) {
+        addBadge(
+          domainLabels[card.domain] || card.domain || "",
+          domainClasses[card.domain] || "badge--neutral"
+        );
+      }
 
       const levelClass = Object.hasOwn(levelLabels, card.level)
         ? `badge--level-${card.level}`
         : "badge--neutral";
 
-      addBadge(
-        levelLabels[card.level] || card.level || "",
-        levelClass
-      );
+      if (!hidden.includes("level")) {
+        addBadge(
+          levelLabels[card.level] || card.level || "",
+          levelClass
+        );
+      }
 
       if (card.source === "nav") {
         addBadge("NAV-opprinnelse", "badge--source-nav");
@@ -491,9 +497,11 @@ function parseArray(value, context) {
         addBadge("UiO", "badge--source-uio");
       }
 
-      card.workAreas.forEach((area) => {
-        addBadge(workAreaLabels[area] || area, "badge--wa");
-      });
+      if (!hidden.includes("workarea")) {
+        card.workAreas.forEach((area) => {
+          addBadge(workAreaLabels[area] || area, "badge--wa");
+        });
+      }
     }
 
     modalBody.replaceChildren(template.content.cloneNode(true));
@@ -596,14 +604,16 @@ function parseArray(value, context) {
     state.workAreas.clear();
 
     searchInput.value = "";
-    get("tag-search").value = "";
-    get("workarea-search").value = "";
+    const tagSearch = root.querySelector("#tag-search");
+    const workAreaSearch = root.querySelector("#workarea-search");
+    if (tagSearch) tagSearch.value = "";
+    if (workAreaSearch) workAreaSearch.value = "";
 
     updateChips();
-    tagDropdown.refresh();
-    workAreaDropdown.refresh();
-    tagDropdown.close();
-    workAreaDropdown.close();
+    tagDropdown?.refresh();
+    workAreaDropdown?.refresh();
+    tagDropdown?.close();
+    workAreaDropdown?.close();
     render();
   });
 

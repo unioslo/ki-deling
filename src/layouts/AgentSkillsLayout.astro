@@ -16,13 +16,18 @@ interface Props {
   guidesRendered: Array<{ item: any; Content: any }>;
   filterConfig: any;
   base: string;
+  hideFilters?: Array<'domain' | 'level' | 'technical' | 'workarea' | 'tag'>;
 }
 
 const {
   pageTitle, h1, sectionLead,
   breadcrumbs, crossLinkText, crossLinkHref,
-  items, guidesRendered, filterConfig, base,
+  items, guidesRendered, filterConfig: baseFilterConfig, base, hideFilters = [],
 } = Astro.props;
+
+const hide = new Set(hideFilters);
+// Tell the client script which filter groups are not rendered on this page.
+const filterConfig = { ...baseFilterConfig, hidden: hideFilters };
 
 const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g]));
 ---
@@ -50,13 +55,13 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
               <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
-              <input type="text" id="search" placeholder="Søk etter skill, tag eller nøkkelord …" aria-label="Søk" />
+              <input type="text" id="search" placeholder="Søk etter skill eller nøkkelord …" aria-label="Søk" />
             </div>
           </div>
 
-          <div class="filter-row" id="filter-domain"><span class="filter-row__label">Domene</span></div>
-          <div class="filter-row" id="filter-level"><span class="filter-row__label">Nivå</span></div>
-          <div class="filter-row" id="filter-technical"><span class="filter-row__label">Type</span></div>
+          {!hide.has('domain') && <div class="filter-row" id="filter-domain"><span class="filter-row__label">Domene</span></div>}
+          {!hide.has('level') && <div class="filter-row" id="filter-level"><span class="filter-row__label">Nivå</span></div>}
+          {!hide.has('technical') && <div class="filter-row" id="filter-technical"><span class="filter-row__label">Type</span></div>}
 
           <button class="link-btn toolbar__advanced-toggle" type="button" id="toggle-advanced" aria-expanded="false">
             Flere filtre
@@ -64,7 +69,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
 
           <div class="toolbar__advanced" id="toolbar-advanced">
             <div class="filter-row" id="filter-purpose"><span class="filter-row__label">Formål</span></div>
-            <div class="filter-row" id="filter-workarea">
+            {!hide.has('workarea') && <div class="filter-row" id="filter-workarea">
               <span class="filter-row__label">Arbeidsområde</span>
               <div class="tag-dropdown">
                 <button class="tag-dropdown__trigger chip" id="workarea-trigger" type="button" aria-expanded="false" aria-controls="workarea-panel">Arbeidsområder &#9662;</button>
@@ -74,8 +79,8 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                 </div>
               </div>
               <div class="tag-pills" id="workarea-pills"></div>
-            </div>
-            <div class="filter-row" id="filter-tag">
+            </div>}
+            {!hide.has('tag') && <div class="filter-row" id="filter-tag">
               <span class="filter-row__label">Tag</span>
               <div class="tag-dropdown">
                 <button class="tag-dropdown__trigger chip" id="tag-trigger" type="button" aria-expanded="false" aria-controls="tag-panel">Tags &#9662;</button>
@@ -85,7 +90,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                 </div>
               </div>
               <div class="tag-pills" id="tag-pills"></div>
-            </div>
+            </div>}
           </div>
         </div>
 
@@ -114,14 +119,18 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                 data-slug={d.slug}
               >
                 <div class="usecase-card__badges">
-                  <span class={`badge ${domainClass}`}>{domainLabel}</span>
-                  <span class={`badge badge--level-${d.level}`}>
-                    {d.level === 'beginner' ? 'Begynner' : d.level === 'intermediate' ? 'Middels' : 'Avansert'}
-                  </span>
-                  <span class={`badge ${d.technical ? 'badge--technical' : 'badge--non-technical'}`}>
-                    {d.technical ? 'Teknisk' : 'Ikke-teknisk'}
-                  </span>
-                  {(d.workArea || []).map((wa: string) => (
+                  {!hide.has('domain') && <span class={`badge ${domainClass}`}>{domainLabel}</span>}
+                  {!hide.has('level') && (
+                    <span class={`badge badge--level-${d.level}`}>
+                      {d.level === 'beginner' ? 'Begynner' : d.level === 'intermediate' ? 'Middels' : 'Avansert'}
+                    </span>
+                  )}
+                  {!hide.has('technical') && (
+                    <span class={`badge ${d.technical ? 'badge--technical' : 'badge--non-technical'}`}>
+                      {d.technical ? 'Teknisk' : 'Ikke-teknisk'}
+                    </span>
+                  )}
+                  {!hide.has('workarea') && (d.workArea || []).map((wa: string) => (
                     <span class="badge badge--wa">{workAreaLabels[wa] || wa}</span>
                   ))}
                   {d.source === 'nav' && <span class="badge badge--source-nav">NAV-opprinnelse</span>}
@@ -131,7 +140,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
                 <h3>{d.title}</h3>
                 <p class="usecase-card__desc">{d.description}</p>
                 <div class="usecase-card__meta">
-                  <div><strong>Tags:</strong> {(d.tags || []).join(', ')}</div>
+                  {!hide.has('tag') && <div><strong>Tags:</strong> {(d.tags || []).join(', ')}</div>}
                   <div><strong>Installer:</strong> <code>npx skills add unioslo/ki-deling --skill {d.slug}</code></div>
                   <div class="usecase-card__tech-links">
                     <a href={`${base}skills/${d.slug}`}>Teknisk visning</a>
