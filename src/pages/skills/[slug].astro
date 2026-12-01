@@ -56,12 +56,9 @@ const GuideContent = guide ? (await render(guide)).Content : null;
 
 const REPO = "unioslo/ki-deling-it-avdelingen";
 
-// Skills adapted from Nav: link to the original. Most share the folder name upstream;
-// those without an exact match link to Nav's skills folder.
-const NAV_SKILLS = "https://github.com/navikt/copilot/tree/main/skills";
-const navNoExactMatch = new Set(["project-review", "service-troubleshooting"]);
+// Skills adapted from Nav: link to the original (same folder name in Nav's repo).
 const navUrl = d.source === "nav"
-  ? (navNoExactMatch.has(slug) ? NAV_SKILLS : `${NAV_SKILLS}/${slug}`)
+  ? `https://github.com/navikt/copilot/tree/main/skills/${slug}`
   : null;
 ---
 <Layout>
@@ -78,7 +75,7 @@ const navUrl = d.source === "nav"
           <span aria-hidden="true">🔗</span>
           <div>
             Denne skillen er en tilpasset og generalisert versjon av en skill fra Nav.{" "}
-            <a href={navUrl} target="_blank" rel="noopener">{navNoExactMatch.has(slug) ? "Se Navs skills" : "Se originalen hos Nav"}<span class="sr-only"> (åpnes i ny fane)</span></a>
+            <a href={navUrl} target="_blank" rel="noopener">Se originalen hos Nav<span class="sr-only"> (åpnes i ny fane)</span></a>
           </div>
         </div>
       )}
