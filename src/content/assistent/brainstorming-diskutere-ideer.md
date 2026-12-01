@@ -7,9 +7,6 @@ level: beginner
 applications:
   - Alle språkmodeller
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
   - Gul

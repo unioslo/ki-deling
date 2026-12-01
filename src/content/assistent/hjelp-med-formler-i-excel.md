@@ -9,9 +9,6 @@ applications:
   - Gemini
   - Copilot
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
 

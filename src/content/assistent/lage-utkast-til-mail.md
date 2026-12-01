@@ -9,9 +9,6 @@ applications:
   - UiO GPT
   - Gemini
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
   - Gul

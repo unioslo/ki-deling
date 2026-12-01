@@ -7,9 +7,6 @@ level: beginner
 applications:
   - Gemini
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
   - Gul

@@ -47,10 +47,6 @@ function dataLevelDot(dl: string) {
             <div style="font-weight:600;font-size:.95rem;">{(data.applications || []).join(', ') || '-'}</div>
           </div>
           <div>
-            <div class="field-label">Målgruppe</div>
-            <div style="font-weight:600;font-size:.95rem;">{(data.roles || []).join(', ') || 'Alle'}</div>
-          </div>
-          <div>
             <div class="field-label">Datanivå</div>
             <div class="level-dots">
               {(data.dataLevel || []).map((dl: string) => {

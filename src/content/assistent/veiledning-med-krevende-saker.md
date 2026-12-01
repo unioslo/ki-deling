@@ -8,9 +8,6 @@ applications:
   - Gemini Notebook
   - UiO GPT
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
   - Gul

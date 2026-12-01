@@ -9,9 +9,6 @@ applications:
   - Gemini
   - Gemini Notebook
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
   - Gul

@@ -8,9 +8,6 @@ applications:
   - Autotekst
   - Gemini
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
   - Gul

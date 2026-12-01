@@ -7,9 +7,6 @@ level: beginner
 applications:
   - Gemini Notebook
 
-roles:
-  - Alle
-
 dataLevel:
   - Grønn
   - Gul

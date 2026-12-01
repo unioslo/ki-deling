@@ -8,9 +8,6 @@ applications:
   - Gemini
   - UiO GPT
 
-roles:
-  - DIG
-
 dataLevel:
   - Grønn
   - Gul
