@@ -31,6 +31,7 @@ function dataLevelDot(dl: string) {
     ]} />
 
     <section class="section" style="padding-top:1.25rem;">
+      <div class="back-sticky"><a href={`${base}praktisk-bruk/assistent`} class="btn btn--ghost back-sticky__btn">← Tilbake til oversikt</a></div>
       <div class="detail-hero">
         <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem;">
           <span class="badge badge--cat">{data.category}</span>
@@ -64,10 +65,6 @@ function dataLevelDot(dl: string) {
       <div class="detail-content" id="detail-content">
         <Content />
         <AssistantInstructionTip />
-      </div>
-
-      <div style="margin-top:1.5rem;">
-        <a href={`${base}praktisk-bruk/assistent`} class="btn btn--ghost">← Tilbake til oversikt</a>
       </div>
     </section>
   </main>

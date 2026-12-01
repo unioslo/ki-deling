@@ -23,15 +23,12 @@ const data = item.data;
     ]} />
 
     <article class="section" style="padding-top:1.25rem;">
+      <div class="back-sticky"><a href={`${base}ki-skolen`} class="btn btn--ghost back-sticky__btn">← Tilbake til KI-skolen</a></div>
       <h1>{data.title}</h1>
       <p class="section-lead">{data.summary}</p>
 
       <div class="detail-content">
         <Content />
-      </div>
-
-      <div style="margin-top:1.5rem;">
-        <a href={`${base}ki-skolen`} class="btn btn--ghost">← Tilbake til KI-skolen</a>
       </div>
     </article>
   </main>

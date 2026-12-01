@@ -278,6 +278,20 @@ blockquote p:last-child { margin-bottom: 0; }
 }
 .breadcrumb a { color: var(--muted); }
 
+.back-sticky {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 40;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.back-sticky__btn {
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  height: fit-content;
+}
+
 /* ------------------------------------------------------------- Buttons --- */
 .btn {
   display: inline-flex;
