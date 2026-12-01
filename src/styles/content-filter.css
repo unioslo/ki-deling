@@ -215,6 +215,28 @@
   .badge--auth          { background: var(--badge-domain-auth-bg);          color: var(--badge-domain-auth-text);          border: 1px solid var(--badge-domain-auth-border); }
   .badge--observability { background: var(--badge-domain-observability-bg); color: var(--badge-domain-observability-text); border: 1px solid var(--badge-domain-observability-border); }
   .badge--testing       { background: var(--badge-domain-testing-bg);       color: var(--badge-domain-testing-text);       border: 1px solid var(--badge-domain-testing-border); }
+  /* Domain filter chips: same hue as the badge, solid when active */
+  .chip[data-group="domain"][data-value="general"]       { --d-bg: var(--badge-domain-general-bg);       --d-fg: var(--badge-domain-general-text);       --d-bd: var(--badge-domain-general-border);       --d-solid: var(--badge-domain-general-solid); }
+  .chip[data-group="domain"][data-value="frontend"]      { --d-bg: var(--badge-domain-frontend-bg);      --d-fg: var(--badge-domain-frontend-text);      --d-bd: var(--badge-domain-frontend-border);      --d-solid: var(--badge-domain-frontend-solid); }
+  .chip[data-group="domain"][data-value="backend"]       { --d-bg: var(--badge-domain-backend-bg);       --d-fg: var(--badge-domain-backend-text);       --d-bd: var(--badge-domain-backend-border);       --d-solid: var(--badge-domain-backend-solid); }
+  .chip[data-group="domain"][data-value="platform"]      { --d-bg: var(--badge-domain-platform-bg);      --d-fg: var(--badge-domain-platform-text);      --d-bd: var(--badge-domain-platform-border);      --d-solid: var(--badge-domain-platform-solid); }
+  .chip[data-group="domain"][data-value="auth"]          { --d-bg: var(--badge-domain-auth-bg);          --d-fg: var(--badge-domain-auth-text);          --d-bd: var(--badge-domain-auth-border);          --d-solid: var(--badge-domain-auth-solid); }
+  .chip[data-group="domain"][data-value="observability"] { --d-bg: var(--badge-domain-observability-bg); --d-fg: var(--badge-domain-observability-text); --d-bd: var(--badge-domain-observability-border); --d-solid: var(--badge-domain-observability-solid); }
+  .chip[data-group="domain"][data-value="testing"]       { --d-bg: var(--badge-domain-testing-bg);       --d-fg: var(--badge-domain-testing-text);       --d-bd: var(--badge-domain-testing-border);       --d-solid: var(--badge-domain-testing-solid); }
+  .chip[data-group="domain"]:not([data-value="ALL"]) {
+    background: var(--d-bg, var(--surface-2));
+    color: var(--d-fg, var(--ink-soft));
+    border-color: var(--d-bd, var(--line));
+  }
+  .chip[data-group="domain"]:not([data-value="ALL"]):hover { border-color: var(--d-solid, var(--border-strong)); }
+  .chip[data-group="domain"].is-active:not([data-value="ALL"]) {
+    background: var(--d-solid, var(--ink));
+    color: #fff;
+    border-color: var(--d-solid, var(--ink));
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip[data-group="domain"].is-active:not([data-value="ALL"]) { color: #0b1220; }
+  }
   /* Level: traffic-light — beginner=green, intermediate=amber, advanced=red */
   .badge--level-beginner     { background: var(--badge-level-beginner-bg);     color: var(--badge-level-beginner-text);     border: 1px solid var(--badge-level-beginner-border); }
   .badge--level-intermediate { background: var(--badge-level-intermediate-bg); color: var(--badge-level-intermediate-text); border: 1px solid var(--badge-level-intermediate-border); }
