@@ -372,6 +372,57 @@ blockquote p:last-child { margin-bottom: 0; }
 .badge--non-technical { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
 .badge--platform { background: #f5f5f4; color: #44403c; border: 1px solid #e7e5e4; }
 
+/* ------------------------------------------- Type-farger (assistenter) -- */
+/* Én fargefamilie per type, brukt både på kort-badgen og filterchipen.     */
+[data-cat="Tekstbehandling"], .chip[data-group="kategori"][data-value="Tekstbehandling"] {
+  --cat-bg: #dbeafe; --cat-fg: #1e40af; --cat-border: #bfdbfe; --cat-solid: #2563eb; --cat-on-solid: #fff;
+}
+[data-cat="Teknisk"], .chip[data-group="kategori"][data-value="Teknisk"] {
+  --cat-bg: #ede9fe; --cat-fg: #5b21b6; --cat-border: #ddd6fe; --cat-solid: #7c3aed; --cat-on-solid: #fff;
+}
+[data-cat="Planlegging"], .chip[data-group="kategori"][data-value="Planlegging"] {
+  --cat-bg: #d1fae5; --cat-fg: #065f46; --cat-border: #a7f3d0; --cat-solid: #047857; --cat-on-solid: #fff;
+}
+[data-cat="Formidling"], .chip[data-group="kategori"][data-value="Formidling"] {
+  --cat-bg: #ffedd5; --cat-fg: #9a3412; --cat-border: #fed7aa; --cat-solid: #c2410c; --cat-on-solid: #fff;
+}
+[data-cat="Generelt"], .chip[data-group="kategori"][data-value="Generelt"] {
+  --cat-bg: #f1f5f9; --cat-fg: #334155; --cat-border: #cbd5e1; --cat-solid: #475569; --cat-on-solid: #fff;
+}
+.badge--cat[data-cat] {
+  background: var(--cat-bg, #e0f2fe);
+  color: var(--cat-fg, #0369a1);
+  border: 1px solid var(--cat-border, transparent);
+}
+.chip[data-group="kategori"]:not([data-value="ALL"]) {
+  background: var(--cat-bg, var(--surface-2));
+  color: var(--cat-fg, var(--ink-soft));
+  border-color: var(--cat-border, var(--line));
+}
+.chip[data-group="kategori"]:not([data-value="ALL"]):hover { border-color: var(--cat-solid, var(--border-strong)); }
+.chip[data-group="kategori"].is-active:not([data-value="ALL"]) {
+  background: var(--cat-solid, var(--ink));
+  color: var(--cat-on-solid, #fff);
+  border-color: var(--cat-solid, var(--ink));
+}
+@media (prefers-color-scheme: dark) {
+  [data-cat="Tekstbehandling"], .chip[data-group="kategori"][data-value="Tekstbehandling"] {
+    --cat-bg: #172554; --cat-fg: #93c5fd; --cat-border: #1e3a8a; --cat-solid: #60a5fa; --cat-on-solid: #0b1220;
+  }
+  [data-cat="Teknisk"], .chip[data-group="kategori"][data-value="Teknisk"] {
+    --cat-bg: #2e1065; --cat-fg: #c4b5fd; --cat-border: #4c1d95; --cat-solid: #a78bfa; --cat-on-solid: #0b1220;
+  }
+  [data-cat="Planlegging"], .chip[data-group="kategori"][data-value="Planlegging"] {
+    --cat-bg: #022c22; --cat-fg: #6ee7b7; --cat-border: #064e3b; --cat-solid: #34d399; --cat-on-solid: #0b1220;
+  }
+  [data-cat="Formidling"], .chip[data-group="kategori"][data-value="Formidling"] {
+    --cat-bg: #431407; --cat-fg: #fdba74; --cat-border: #7c2d12; --cat-solid: #fb923c; --cat-on-solid: #0b1220;
+  }
+  [data-cat="Generelt"], .chip[data-group="kategori"][data-value="Generelt"] {
+    --cat-bg: #1e293b; --cat-fg: #cbd5e1; --cat-border: #334155; --cat-solid: #94a3b8; --cat-on-solid: #0b1220;
+  }
+}
+
 .status {
   display: inline-flex;
   align-items: center;

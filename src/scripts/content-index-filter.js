@@ -104,7 +104,7 @@ export function initContentIndex(root) {
 
     // Badge: category
     let bh = '';
-    if (card?.dataset.category) bh += `<span class="badge badge--cat">${card.dataset.category}</span>`;
+    if (card?.dataset.category) bh += `<span class="badge badge--cat" data-cat="${card.dataset.category}">${card.dataset.category}</span>`;
     const badgesEl = get('modal-badges');
     if (badgesEl) badgesEl.innerHTML = bh;
 
