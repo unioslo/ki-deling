@@ -35,7 +35,7 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
       <section class="section" style="padding-top:1.25rem;">
         <h1>{h1}</h1>
         <p class="section-lead">
-          {sectionLead}
+          {sectionLead}{" "}
           <a href={crossLinkHref}>{crossLinkText}</a>.
         </p>
 
@@ -210,8 +210,8 @@ const guideMap = Object.fromEntries(guidesRendered.map(g => [g.item.data.slug, g
         <div class="banner" style="margin:2rem 0 0;">
           <span>🔗</span>
           <div>
-            <strong>Opphav:</strong> Skillene er merket med kilde. Mange er tilpassede og generaliserte versjoner fra
-            <a href="https://github.com/navikt/copilot" target="_blank" rel="noopener">Nav Copilot-repositoriet</a> og
+            <strong>Opphav:</strong> Skillene er merket med kilde. Mange er tilpassede og generaliserte versjoner fra{" "}
+            <a href="https://github.com/navikt/copilot" target="_blank" rel="noopener">Nav Copilot-repositoriet</a> og{" "}
             <a href="https://github.com/navikt/copilot/tree/main/skills" target="_blank" rel="noopener">skills-mappen</a>.
             Andre er laget for UiO, eller kan komme fra andre kilder.
           </div>
