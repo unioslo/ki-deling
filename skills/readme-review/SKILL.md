@@ -8,6 +8,7 @@ level: beginner
 technical: false
 purpose: review
 source: nav
+license: MIT
 workArea:
   - development
 tags:

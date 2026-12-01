@@ -8,6 +8,7 @@ level: beginner
 technical: false
 purpose: learn
 source: nav
+license: MIT
 workArea:
   - learning
   - office

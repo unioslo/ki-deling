@@ -8,6 +8,7 @@ level: intermediate
 technical: true
 purpose: review
 source: nav
+license: MIT
 workArea:
   - development
 tags:

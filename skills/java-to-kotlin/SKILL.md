@@ -8,6 +8,7 @@ level: intermediate
 technical: true
 purpose: create
 source: nav
+license: MIT
 workArea:
   - development
 tags:
