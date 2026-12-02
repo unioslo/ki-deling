@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { base } from "../../utils/base.ts";
 import Icon from "../../components/Icon.astro";
+import KiSkolenOversikt from "../../components/KiSkolenOversikt.astro";
 
 const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -22,6 +23,8 @@ const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - 
         KI-skolen er tenkt som et rom for grunnleggende opplæring: hvordan bruke KI trygt og effektivt,
         og hvordan verktøyene henger sammen.
       </p>
+
+      <KiSkolenOversikt caption="Du bruker en assistent eller en agent. Begge snakker med språkmodellene gjennom et API og gpt.uio.no. Agenten kan i tillegg få oppskrifter (skills) og kobles til verktøy og data via MCP. Klikk på en boks for å lese mer." />
 
       <div class="cards" style="margin-top:1.5rem;">
         {lessons.map(({ id, data }) => {
