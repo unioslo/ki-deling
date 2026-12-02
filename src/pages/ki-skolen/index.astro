@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { base } from "../../utils/base.ts";
 import Icon from "../../components/Icon.astro";
+import Accordion from "../../components/Accordion.astro";
 import KiSkolenOversikt from "../../components/KiSkolenOversikt.astro";
 
 const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - b.data.order);
@@ -24,8 +25,6 @@ const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - 
       </p>
 
       <div class="ks-narrow">
-        <KiSkolenOversikt caption="Du bruker en assistent eller en agent. Begge snakker med språkmodellene gjennom et API og gpt.uio.no. Agenten kan i tillegg få oppskrifter (skills) og kobles til verktøy og data via MCP. Klikk på en boks for å lese mer." />
-
         <div class="cards ks-cards">
           {lessons.map(({ id, data }) => {
             const inner = (
@@ -45,6 +44,12 @@ const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - 
               : <a class="nav-card" href={`${base}ki-skolen/${id}/`}>{inner}</a>;
           })}
         </div>
+
+        <div class="ks-oversikt">
+          <Accordion title="Se hvordan alt henger sammen" subtitle="Oversiktsfigur">
+            <KiSkolenOversikt caption="Du bruker en assistent eller en agent. Begge snakker med språkmodellene gjennom et API og gpt.uio.no. Agenten kan i tillegg få oppskrifter (skills) og kobles til verktøy og data via MCP. Klikk på en boks for å lese mer." />
+          </Accordion>
+        </div>
       </div>
     </section>
   </main>
@@ -58,6 +63,7 @@ const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - 
     gap: 0.9rem;
     margin-top: 1.5rem;
   }
+  .ks-oversikt { margin-top: 1.5rem; }
   .ks-cards .nav-card { padding: 1rem; }
   .ks-cards .nav-card__head { gap: 0.6rem; }
   .ks-cards .nav-card__icon { width: 44px; height: 44px; }

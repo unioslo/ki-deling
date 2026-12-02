@@ -1,13 +1,41 @@
 ---
 title: "KI-modeller"
-summary: "Oversikt over KI-modeller som er tilgjengelige ved UiO, og hvordan de brukes i tråd med retningslinjene."
+summary: "Språkmodellen er hjernen bak en KI-tjeneste. Her får du en oversikt over modellene som er tilgjengelige gjennom gpt.uio.no."
 icon: "brain"
 order: 6
-draft: true
+draft: false
 ---
 import Callout from '../../components/Callout.astro';
+import ModellFigure from '../../components/ModellFigure.astro';
 import { base } from '../../utils/base.ts';
 
-<Callout type="note" title="Innhold kommer">
-Denne leksjonen er under arbeid.
+## Hva er en språkmodell?
+
+Språkmodellen er hjernen bak en KI-tjeneste. Det er den som leser prompten din og lager svaret. <a href={`${base}ki-skolen/assistenter`}>KI-assistenter</a> og <a href={`${base}ki-skolen/agenter`}>KI-agenter</a> er verktøy som bruker en språkmodell, og de kobles til modellen gjennom et <a href={`${base}ki-skolen/api`}>API</a>.
+
+Det finnes mange ulike språkmodeller. De varierer i hva de er gode på, hvor raske de er, og hvor de kjører. Derfor tilbyr vi flere, slik at du kan velge den som passer til oppgaven.
+
+## Flere modeller, én inngang
+
+Gjennom gpt.uio.no har du tilgang til flere språkmodeller. Noen kjører lokalt på tjenere hos UiO og NTNU. Andre kjører i Microsoft Azure, og for øyeblikket tilbyr vi også Claude-modeller i Google Cloud. Du trenger ikke vite hvor modellen kjører for å bruke den. Du velger modell, og gpt.uio.no sørger for resten.
+
+<ModellFigure caption="gpt.uio.no er den felles inngangen til språkmodellene som kjører hos UiO, hos NTNU, i Azure og i Google Cloud." />
+
+## Hvilke modeller finnes?
+
+Utvalget endrer seg raskt, fordi nye modeller kommer og gamle fases ut. Den faktiske listen over modeller som er tilgjengelige akkurat nå, finner du i modellvelgeren i gpt.uio.no.
+
+<Callout type="note" title="Oversikten kan være utdatert">
+UiO har en egen <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/modell-oversikt.html">modelloversikt</a> med beskrivelser av modellene. Den kan være utdatert. Se modellvelgeren i gpt.uio.no for å se hvilke modeller som er tilgjengelige nå.
 </Callout>
+
+## Hvilke data kan jeg bruke?
+
+Ikke alle modeller kan brukes med alle typer data. Fordi modellene kjører på ulike steder, er det ulike regler for hvilke datanivåer (grønn, gul eller rød) hver enkelt kan brukes til. Noen av modellene kan brukes med data opp til rødt nivå. Sjekk derfor alltid hva den valgte modellen er godkjent for før du bruker den med sensitiv informasjon. 
+
+## Andre modeller som betalt tjeneste
+
+Trenger du modeller som ikke finnes i gpt.uio.no, kan du få tilgang til flere gjennom to betalte tjenester:
+
+- <a href="https://www.uio.no/tjenester/it/ki/foundry/">Microsoft Foundry</a>
+- <a href="https://www.uio.no/tjenester/it/maskin/gcp/">Google Cloud Platform (GCP)</a>

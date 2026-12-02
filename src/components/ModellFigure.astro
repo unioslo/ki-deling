@@ -1,0 +1,70 @@
+---
+// Figur til KI-skolen om KI-modeller: gpt.uio.no som felles inngang til modeller hos UiO, NTNU, Azure og Google Cloud.
+// Bruker bare CSS-variabler fra styles.css, så figuren følger lys/mørk modus.
+import Icon from "./Icon.astro";
+
+interface Props {
+  caption?: string;
+}
+const { caption } = Astro.props;
+const alt =
+  "gpt.uio.no er den felles inngangen. Herfra går det veier til språkmodeller som kjører hos UiO, hos NTNU, i Microsoft Azure og i Google Cloud.";
+const modeller = [
+  { y: 24, navn: "UiO", sub: "Kjører på UiOs egne tjenere" },
+  { y: 90, navn: "NTNU", sub: "Kjører på NTNUs tjenere" },
+  { y: 156, navn: "Azure", sub: "Microsofts skytjeneste" },
+  { y: 222, navn: "Google Cloud", sub: "Claude-modeller" },
+];
+---
+
+<figure class="modell-figure">
+  <svg viewBox="0 0 720 300" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="mf-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="pil" />
+      </marker>
+    </defs>
+
+    <text x="110" y="82" text-anchor="middle" class="t t--head">Inngangen</text>
+    <rect x="30" y="100" width="160" height="100" rx="14" class="boks" />
+    <text x="110" y="146" text-anchor="middle" class="t t--bold">gpt.uio.no</text>
+    <text x="110" y="168" text-anchor="middle" class="t t--small">én felles port</text>
+
+    <text x="560" y="14" text-anchor="middle" class="t t--head">Språkmodellene</text>
+
+    {modeller.map((m) => (
+      <>
+        <path d={`M196 150 C 300 150, 320 ${m.y + 27}, 414 ${m.y + 27}`} class="linje" marker-end="url(#mf-pil)" />
+        <rect x="420" y={m.y + 4} width="280" height="50" rx="12" class="modell" />
+        <g transform={`translate(432 ${m.y + 13})`}><Icon name="brain" size={30} /></g>
+        <text x="476" y={m.y + 25} class="t t--bold">{m.navn}</text>
+        <text x="476" y={m.y + 44} class="t t--small t--muted">{m.sub}</text>
+      </>
+    ))}
+  </svg>
+
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .modell-figure {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+  figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
+
+  .t { fill: var(--ink); font-family: inherit; font-size: 14px; }
+  .t--head { font-weight: 700; font-size: 13px; fill: var(--muted); letter-spacing: 0.02em; }
+  .t--bold { font-weight: 700; font-size: 15px; }
+  .t--small { font-size: 13px; }
+  .t--muted { fill: var(--muted); }
+
+  .boks { fill: var(--bg); stroke: var(--border-strong); stroke-width: 2; }
+  .modell { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
+  .linje { stroke: var(--border-strong); stroke-width: 2; fill: none; }
+  .pil { fill: var(--border-strong); }
+</style>
