@@ -71,6 +71,16 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deli
       a.href = 'mailto:' + address;
       a.textContent = address;
     });
+    // Eksterne lenker åpnes i ny fane (mailto og interne lenker påvirkes ikke).
+    document.querySelectorAll('a[href^="http"]').forEach((a) => {
+      if (a.hostname === location.hostname || a.target) return;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const hint = document.createElement('span');
+      hint.className = 'visually-hidden';
+      hint.textContent = ' (åpnes i ny fane)';
+      a.appendChild(hint);
+    });
     document.querySelector('.skip-link')?.addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.getElementById('hovedinnhold');

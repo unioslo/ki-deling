@@ -167,8 +167,8 @@ const navUrl = d.source === "nav"
       cursor: pointer; list-style: none;
     }
     .setup > summary::-webkit-details-marker { display: none; }
-    .setup > summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
-    .setup:not([open]) > summary::after { content: "▸"; }
+    .setup > summary::after { content: "▾"; margin-left: auto; padding-left: 0.75rem; font-size: 2rem; line-height: 1; color: var(--muted); }
+    .setup[open] > summary::after { content: "▴"; }
     .setup__icon { font-size: 1.4rem; }
     .setup__sub { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
     .setup__body { margin-top: 1rem; }

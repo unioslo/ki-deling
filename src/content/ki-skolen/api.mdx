@@ -7,17 +7,32 @@ draft: false
 ---
 import Callout from '../../components/Callout.astro';
 import ApiFigure from '../../components/ApiFigure.astro';
+import Accordion from '../../components/Accordion.astro';
 import { base } from '../../utils/base.ts';
-
-Et API er koblingen mellom en app på laptopen din og en språkmodell, for eksempel de som tilbys via gpt.uio.no. Det er en avtalt måte for appen og språkmodellen å kommunisere på: hvordan appen skal stille spørsmålet, og hvordan svaret kommer tilbake. API står for *Application Programming Interface*, på norsk ofte kalt programmeringsgrensesnitt.
 
 ## Hva er et API?
 
-Språkmodellen kjører ikke på laptopen din, men hos UiO, NTNU, eller i Google eller Azure skyen. Appen din må derfor ha en måte å nå den på, og en felles avtale om hvordan de snakker sammen. Det er dette API-et er.
+Et API er grensesnitt som gjør at to IT-systemer kan kommunisere og utveklse data. Det bestemmer hvilke forespørsler systemene kan sende, og hvordan de skal svare. API står for *Application Programming Interface*, på norsk ofte kalt programmeringsgrensesnitt. 
 
-Du bruker allerede API-er hver gang du bruker en KI-chat. Chat-tjenesten sender meldingen din videre til språkmodellen via et API og viser svaret. Forskjellen er at noen andre har bygget og satt opp koblingen for deg, så du ser bare chat-vinduet.
+Når du laster ned en agent-app på din laptop eller arbeidsstasjon, og vil koble den opp med språkmodellene som er tilgjengelig på UiO, så må du sette opp API-koblingen mellom de to. 
 
-## API mellom en agent-app og en språkmodell
+<ApiFigure variant="veier" caption="Både et ferdig chat-vindu og din egen app kobler seg til språkmodellen gjennom det samme API-et. Forskjellen er hvem som har satt opp koblingen." />
+
+For å sikre at bare autoriserte brukere kan kontakte språkmodellen, er tilgangen beskyttet med en API-nøkkel. API-nøkkelen fungerer som en digital tilgangsnøkkel: Appen bruker den for å identifisere seg når den sender spørsmål til språkmodellen.
+
+
+## Hvorfor trenger jeg en API-nøkkel?
+
+Ellers på UiO logger du inn med brukernavn og passord, ofte med tofaktor. Da er det du som er til stede og identifiserer deg. Det gjelder også i KI-chat, der tjenesten tar seg av koblingen til språkmodellen for deg. Et program du setter opp selv kan ikke logge inn på samme måte, og det er derfor API-er bruker en API-nøkkel i stedet.
+
+API-nøkler fungerer på en litt annen måte enn et passord: mens ditt UiO passord gir deg tilgang til masse tjenester på UiO, for eksempel kalender, interne nettsider, studentdata fra FS, Canvas og andre systemer (avhengig av ditt tilgangsnivå), gir API-nøkkelen kun tilgang til en spesifikk tjeneste. API-nøkkel til gpt.uio.no gir tilgang til modellene i gpt.uio.no, API-nøkkel til Canvas gir tilgang til Canvas osv. Dette gjør at dersom en nøkkel kommer på avveie, for eksempel hvis du er uheldig å dele nøkkelen i en prompt i en KI-chat, så kan akkurat den nøkkelen trekkes tilbake, og du kan enkelt lage en ny, uten at alle de andre tilgangene dine påvirkes. 
+
+<Callout type="warning" title="Hold nøkkelen hemmelig">
+Nøkkelen fungerer som et passord, og alt appen gjør med den skjer på din regning og i ditt navn. Ikke lim API-nøkler inn i chatter, e-post eller kode du deler. Legg dem i innstillinger eller miljøvariabler på din egen maskin, og lag en ny nøkkel hvis den har havnet på avveie. Informasjon om API-nøkler gjennom GPT UiO finner du på <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/api/">UiO sine veiledersider</a>.
+</Callout>
+
+
+<Accordion title="Hvordan fungerer API mellom en agent-app og en språkmodell?" subtitle="Teknisk forklaring med figurer">
 
 Se for deg en agent-app som kjører på laptopen din. Selve språkmodellen kjører ikke på laptopen. Den kjører på tjenere hos UiO og er tilgjengelig via gpt.uio.no. Agent-appen bruker derfor et API for å nå modellen over internett.
 
@@ -32,21 +47,9 @@ Selve utvekslingen går i fire steg:
 3. Språkmodellen lager et svar, som sendes tilbake over internett.
 4. Agent-appen bruker svaret og går eventuelt videre til neste oppgave.
 
-## Hvorfor trenger jeg en API-nøkkel?
+</Accordion>
 
-Ellers på UiO logger du inn med brukernavn og passord, ofte med tofaktor. Da er det du som er til stede og identifiserer deg. Det gjelder også i KI-chat, der tjenesten tar seg av koblingen til språkmodellen for deg. Et program du setter opp selv kan ikke logge inn på samme måte, og det er derfor API-er bruker en API-nøkkel i stedet.
-
-- **Passordet ditt gir tilgang til alt.** Med det kommer du inn i e-post, kalender, studentdata og andre systemer. Det skal aldri gis til en app.
-- **En API-nøkkel gir bare tilgang til én tjeneste.** Nøkkelen for gpt.uio.no kan bare brukes til å snakke med språkmodellen, ikke til å logge inn andre steder.
-- **Nøkkelen kan stenges uten at du må bytte passord.** Hvis en nøkkel havner på avveie, kan den trekkes tilbake, og du lager en ny.
-- **Det er mulig å se hvem som bruker hva.** Hver nøkkel hører til en bruker og en app, så bruken kan spores og begrenses.
-
-Tenk på nøkkelen som et adgangskort som bare åpner én dør, mens passordet er hovednøkkelen til hele bygget.
-
-<Callout type="warning" title="Hold nøkkelen hemmelig">
-Nøkkelen fungerer som et passord, og alt appen gjør med den skjer på din regning og i ditt navn. Ikke lim API-nøkler inn i chatter, e-post eller kode du deler. Legg dem i innstillinger eller miljøvariabler på din egen maskin, og lag en ny nøkkel hvis den har havnet på avveie.
-</Callout>
-
+#
 ## Vis varsomhet
 
 Forespørselen forlater laptopen din og går over nettet til UiOs tjenere. Trafikken er kryptert (HTTPS), men det betyr også at det du sender i prompten, forlater maskinen din. Vurder derfor alltid hvilke data du sender, på samme måte som når du bruker en KI-chat. Se <a href={`${base}praktisk-bruk`}>Praktisk bruk</a> for veiledning om datanivåer.
