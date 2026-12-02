@@ -1,0 +1,57 @@
+---
+title: "MCP"
+summary: "Hva er MCP, hvordan skiller det seg fra et API, og hvordan gir MCP-servere agenter tilgang til verktøy og data?"
+icon: "plug"
+order: 5
+draft: false
+---
+import Callout from '../../components/Callout.astro';
+import { base } from '../../utils/base.ts';
+
+## Hva er MCP?
+
+MCP står for *Model Context Protocol*. Det er en åpen standard som gjør at en <a href={`${base}ki-skolen/agenter`}>KI-agent</a> kan koble seg til verktøy og data på en felles måte. Tjenestene som agenten kobler seg til, kalles MCP-servere.
+
+Tenk på MCP som en felles kontakt for KI. Uten en slik standard måtte hver agent ha egen tilpasset kode for hver tjeneste. Med MCP kan en tjeneste bygge én MCP-server, og alle agenter som støtter standarden kan bruke den.
+
+Eksempler på hva en MCP-server kan gi en agent tilgang til:
+
+- å søke i og lese dokumenter
+- å hente informasjon fra en database
+- å opprette eller endre noe i et annet IT-system, for eksempel en oppgave, en kalenderhendelse eller et kurs i Canvas
+
+## Hva er forskjellen på MCP og et API?
+
+Et <a href={`${base}ki-skolen/api`}>API</a> er den tekniske døren inn til en bestemt tjeneste. Hver tjeneste har sitt eget API med sine egne regler, og noen må sette opp koblingen i hvert enkelt tilfelle.
+
+En MCP-server bygger vanligvis oppå et API. Den pakker det inn slik at agenten selv kan finne ut hva tjenesten tilbyr: en liste over hva den kan gjøre, med en beskrivelse av hver handling. Agenten trenger dermed ikke ferdig innlært kunnskap om akkurat denne tjenesten.
+
+<Callout type="tip" title="Kort fortalt">
+API-et er døren inn til tjenesten. MCP er en standard måte for agenten å finne døren, se hva som finnes bak den og bruke det.
+</Callout>
+
+## MCP og skills
+
+MCP og <a href={`${base}ki-skolen/skills`}>skills</a> utfyller hverandre:
+
+- **MCP gir agenten tilgang**, for eksempel til å lese og skrive i et system.
+- **En skill lærer agenten hvordan den skal bruke tilgangen**, for eksempel hvilke handlinger som passer til hvilken oppgave, og hva som er et godt resultat.
+
+En skill kan derfor inneholde veiledning i hvordan agenten bruker en MCP-server. Selve MCP-serveren må være koblet til agenten på forhånd.
+
+## Hvordan tar jeg i bruk en MCP-server?
+
+Du legger til MCP-serveren i innstillingene til agenten din. Da oppgir du hvor serveren finnes, eller hvordan den startes, og som regel også en nøkkel eller et token som viser hvem du er, på samme måte som en <a href={`${base}ki-skolen/api`}>API-nøkkel</a>. Fremgangsmåten varierer fra agent til agent, så sjekk dokumentasjonen til agenten og til MCP-serveren.
+
+Noen MCP-servere kjører på din egen maskin, og andre kjører hos en tjenesteleverandør og nås over internett.
+
+## Vis varsomhet
+
+En MCP-server gir agenten mulighet til å gjøre ting i andre systemer, ofte i ditt navn og med dine rettigheter. Det gjør MCP kraftig, men krever forsiktighet.
+
+<Callout type="warning" title="Les før du kobler til">
+- Bruk bare MCP-servere fra kilder du stoler på. En server kan lese data og utføre handlinger på vegne av agenten.
+- Gi tilgangen så smal som mulig. Bruk en nøkkel som bare gir de rettighetene som trengs, og helst bare lesetilgang hvis du ikke trenger å endre noe.
+- Husk at informasjon agenten henter via MCP, kan bli sendt videre til språkmodellen. Vurder datanivået, på samme måte som i en KI-chat.
+- Hold nøkler og tokens hemmelige, og trekk dem tilbake hvis de har havnet på avveie.
+</Callout>
