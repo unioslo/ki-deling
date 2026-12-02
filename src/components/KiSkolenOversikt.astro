@@ -9,11 +9,27 @@ interface Props {
   caption?: string;
 }
 const { caption } = Astro.props;
+const modeller = [
+  { y: 42, navn: "UiO", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
+  { y: 110, navn: "NTNU", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
+  { y: 178, navn: "Azure", navnene: ["GPT"] },
+  { y: 246, navn: "Google Cloud", navnene: ["Claude"] },
+].map((m) => {
+  // Små brikker med modellnavn, avsluttet med «…» for å vise at det finnes flere
+  let x = 612;
+  const brikker = [...m.navnene, "…"].map((n) => {
+    const w = n === "…" ? 24 : n.length * 6.5 + 16;
+    const r = { n, x, w };
+    x += w + 5;
+    return r;
+  });
+  return { ...m, brikker };
+});
 const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
 ---
 
 <figure class="ks-figure">
-  <svg viewBox="0 0 760 330" role="group" aria-label="Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 876 330" role="group" aria-label="Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="ks-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" class="pil" />
@@ -24,7 +40,7 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
     <text x="126" y="20" text-anchor="middle" class="t t--head">Det du bruker</text>
     <text x="320" y="20" text-anchor="middle" class="t t--head">Koblingen</text>
     <text x="485" y="20" text-anchor="middle" class="t t--head">Porten</text>
-    <text x="670" y="20" text-anchor="middle" class="t t--head">Språkmodellene</text>
+    <text x="725" y="20" text-anchor="middle" class="t t--head">Språkmodellene</text>
 
     {/* KI-assistent */}
     <a href={lesson("assistenter")} aria-label="KI-assistenter">
@@ -81,24 +97,21 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
     <text x="485" y="218" text-anchor="middle" class="t t--small">språkmodellene</text>
 
     {/* Språkmodeller */}
-    <rect x="590" y="36" width="160" height="278" rx="16" class="band" />
-    <line x1="554" y1="175" x2="598" y2="85" class="linje" marker-end="url(#ks-pil)" />
-    <line x1="554" y1="175" x2="598" y2="145" class="linje" marker-end="url(#ks-pil)" />
-    <line x1="554" y1="175" x2="598" y2="205" class="linje" marker-end="url(#ks-pil)" />
-    <line x1="554" y1="175" x2="598" y2="265" class="linje" marker-end="url(#ks-pil)" />
-
-    <rect x="604" y="58" width="132" height="54" rx="10" class="modell" />
-    <text x="670" y="82" text-anchor="middle" class="t t--bold">UiO</text>
-    <text x="670" y="100" text-anchor="middle" class="t t--small">egne tjenere</text>
-    <rect x="604" y="118" width="132" height="54" rx="10" class="modell" />
-    <text x="670" y="142" text-anchor="middle" class="t t--bold">NTNU</text>
-    <text x="670" y="160" text-anchor="middle" class="t t--small">egne tjenere</text>
-    <rect x="604" y="178" width="132" height="54" rx="10" class="modell" />
-    <text x="670" y="202" text-anchor="middle" class="t t--bold">Azure</text>
-    <text x="670" y="220" text-anchor="middle" class="t t--small">Microsoft-skyen</text>
-    <rect x="604" y="238" width="132" height="54" rx="10" class="modell" />
-    <text x="670" y="262" text-anchor="middle" class="t t--bold">Google Cloud</text>
-    <text x="670" y="280" text-anchor="middle" class="t t--small">Google-skyen</text>
+    <rect x="590" y="36" width="270" height="278" rx="16" class="band" />
+    {modeller.map((m) => (
+      <>
+        <line x1="554" y1="175" x2="598" y2={m.y + 31} class="linje" marker-end="url(#ks-pil)" />
+        <rect x="604" y={m.y} width="248" height="62" rx="10" class="modell" />
+        <g transform={`translate(612 ${m.y + 6})`}><Icon name="brain" size={24} /></g>
+        <text x="644" y={m.y + 23} class="t t--bold">{m.navn}</text>
+        {m.brikker.map((br) => (
+          <>
+            <rect x={br.x} y={m.y + 34} width={br.w} height="18" rx="9" class="brikke-modell" />
+            <text x={br.x + br.w / 2} y={m.y + 47} text-anchor="middle" class="t t--chip">{br.n}</text>
+          </>
+        ))}
+      </>
+    ))}
   </svg>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -111,7 +124,7 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  svg { display: block; width: 100%; height: auto; max-width: 860px; margin: 0 auto; }
+  svg { display: block; width: 100%; height: auto; max-width: 940px; margin: 0 auto; }
   figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
 
   .t { fill: var(--ink); font-family: inherit; font-size: 14px; }
@@ -119,6 +132,7 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
   .t--bold { font-weight: 700; font-size: 15px; }
   .t--small { font-size: 13px; }
   .t--muted { fill: var(--muted); }
+  .t--chip { font-size: 11.5px; font-weight: 600; }
   .t--accent { fill: var(--accent-dark); }
   .t--api { font-weight: 800; font-size: 26px; fill: var(--accent-dark); }
   .t--on { fill: #fff; font-weight: 700; font-size: 14px; }
@@ -131,6 +145,7 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
   .brikke { fill: var(--accent-dark); }
   .chip { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 2; }
 
+  .brikke-modell { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1; }
   .linje { stroke: var(--border-strong); stroke-width: 2.5; fill: none; }
   .pil { fill: var(--border-strong); }
 
