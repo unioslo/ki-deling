@@ -1,0 +1,133 @@
+---
+// Figurer til KI-skolen om skills.
+// Bruker bare CSS-variabler fra styles.css, så figurene følger lys/mørk modus.
+interface Props {
+  variant: "uten-med" | "oppslag";
+  caption?: string;
+}
+const { variant, caption } = Astro.props;
+
+const alt: Record<Props["variant"], string> = {
+  "uten-med":
+    "Til venstre gir en agent uten skill et vanlig svar som ikke er tilpasset. Til høyre er en skill koblet på agenten, og svaret følger skillens oppskrift.",
+  oppslag:
+    "Agenten kjenner først bare navn og en kort beskrivelse av hver skill. Når oppgaven passer til skillen klarsprak, åpnes hele skillen med instruksjoner, bakgrunnsmateriale og eventuelle skript.",
+};
+---
+
+<figure class="skill-figure">
+  {variant === "uten-med" && (
+    <svg viewBox="0 0 720 260" role="img" aria-label={alt["uten-med"]} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="sk-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="pil" />
+        </marker>
+      </defs>
+
+      {/* Uten skill */}
+      <text x="172" y="40" text-anchor="middle" class="t t--bold t--muted">Uten skill</text>
+      <rect x="30" y="80" width="100" height="90" rx="14" class="boks" />
+      <text x="80" y="130" text-anchor="middle" class="t t--bold">Agent</text>
+      <line x1="136" y1="125" x2="168" y2="125" class="linje" marker-end="url(#sk-pil)" />
+      <rect x="174" y="80" width="140" height="90" rx="14" class="notat" />
+      <text x="244" y="120" text-anchor="middle" class="t t--bold">Vanlig svar</text>
+      <text x="244" y="142" text-anchor="middle" class="t t--small">ikke tilpasset</text>
+
+      <line x1="360" y1="30" x2="360" y2="230" class="skille" />
+
+      {/* Med skill */}
+      <text x="552" y="40" text-anchor="middle" class="t t--bold t--accent">Med skill</text>
+      <rect x="400" y="80" width="100" height="90" rx="14" class="boks" />
+      <text x="450" y="130" text-anchor="middle" class="t t--bold">Agent</text>
+      {/* Puslebrikke som er koblet på agenten */}
+      <rect x="478" y="56" width="44" height="40" rx="8" class="brikke" />
+      <circle cx="500" cy="52" r="8" class="brikke" />
+      <circle cx="526" cy="76" r="8" class="brikke" />
+      <text x="450" y="198" text-anchor="middle" class="t t--small t--accent">+ skill: klarspråk</text>
+      <line x1="526" y1="125" x2="558" y2="125" class="linje linje--accent" marker-end="url(#sk-pil)" />
+      <rect x="564" y="80" width="140" height="90" rx="14" class="boks boks--ok" />
+      <text x="632" y="120" text-anchor="middle" class="t t--bold">Klar tekst</text>
+      <text x="632" y="142" text-anchor="middle" class="t t--small">følger oppskriften</text>
+      <path d="M682 98 l5 5 l9 -10" class="hake" />
+    </svg>
+  )}
+
+  {variant === "oppslag" && (
+    <svg viewBox="0 0 720 300" role="img" aria-label={alt.oppslag} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="sk-pil2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="pil pil--accent" />
+        </marker>
+      </defs>
+
+      <text x="160" y="32" text-anchor="middle" class="t t--bold t--muted">1. Agenten kjenner en kort oversikt</text>
+      <text x="550" y="32" text-anchor="middle" class="t t--bold t--accent">2. Hele skillen åpnes ved behov</text>
+
+      {/* Kort for skills agenten kjenner */}
+      <rect x="20" y="52" width="280" height="62" rx="12" class="boks boks--valgt" />
+      <text x="40" y="78" class="t t--bold">klarsprak</text>
+      <text x="40" y="98" class="t t--small">Kvalitetssikrer norsk tekst</text>
+
+      <rect x="20" y="126" width="280" height="62" rx="12" class="notat" />
+      <text x="40" y="152" class="t t--bold">canvas-api</text>
+      <text x="40" y="172" class="t t--small">Jobber mot Canvas API</text>
+
+      <rect x="20" y="200" width="280" height="62" rx="12" class="notat" />
+      <text x="40" y="226" class="t t--bold">threat-model</text>
+      <text x="40" y="246" class="t t--small">Lager trusselmodeller</text>
+
+      <line x1="306" y1="83" x2="394" y2="83" class="linje linje--accent" marker-end="url(#sk-pil2)" />
+      <text x="350" y="72" text-anchor="middle" class="t t--small t--muted">passer</text>
+
+      {/* Åpnet skill */}
+      <rect x="400" y="52" width="300" height="236" rx="14" class="boks boks--valgt" />
+      <text x="424" y="84" class="t t--bold">klarsprak</text>
+
+      <rect x="424" y="100" width="252" height="52" rx="10" class="fil" />
+      <text x="438" y="122" class="t t--bold">SKILL.md</text>
+      <text x="438" y="141" class="t t--small">navn, beskrivelse og instruksjoner</text>
+
+      <rect x="424" y="162" width="252" height="52" rx="10" class="fil" />
+      <text x="438" y="184" class="t t--bold">references/</text>
+      <text x="438" y="203" class="t t--small">bakgrunn og eksempler ved behov</text>
+
+      <rect x="424" y="224" width="252" height="52" rx="10" class="fil" />
+      <text x="438" y="246" class="t t--bold">scripts/</text>
+      <text x="438" y="265" class="t t--small">valgfrie skript agenten kan kjøre</text>
+    </svg>
+  )}
+
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .skill-figure {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+  figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
+
+  .t { fill: var(--ink); font-family: inherit; font-size: 14px; }
+  .t--bold { font-weight: 700; font-size: 15px; }
+  .t--small { font-size: 13px; }
+  .t--muted { fill: var(--muted); }
+  .t--accent { fill: var(--accent-dark); }
+
+  .boks { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+  .boks--valgt { stroke-width: 3; }
+  .boks--ok { stroke: var(--green-text); }
+  .notat { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
+  .fil { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+  .brikke { fill: var(--accent); stroke: none; }
+  .hake { fill: none; stroke: var(--green-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .skille { stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 4 5; }
+
+  .linje { stroke: var(--border-strong); stroke-width: 2.5; fill: none; }
+  .linje--accent { stroke: var(--accent); }
+  .pil { fill: var(--border-strong); }
+  .pil--accent { fill: var(--accent); }
+</style>

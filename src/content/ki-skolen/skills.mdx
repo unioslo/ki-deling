@@ -1,14 +1,105 @@
 ---
 title: "Skills"
-summary: "Grunnleggende om skills, Agent Skills Open Standard og hvordan skills pakkes og publiseres."
+summary: "Hva er en skill, hvorfor bruke den, og hvordan lærer en skill en agent å gjøre en oppgave på en bestemt måte?"
 icon: "puzzle"
 order: 3
-draft: true
+draft: false
 ---
 import Callout from '../../components/Callout.astro';
+import Accordion from '../../components/Accordion.astro';
+import SkillFigure from '../../components/SkillFigure.astro';
 import { base } from '../../utils/base.ts';
 
-<Callout type="note" title="Innhold kommer">
-Denne leksjonen er under arbeid. Ferdige skills finner du under
-<a href={`${base}praktisk-bruk/agent-skills`}>Agent-skills</a> i Praktisk bruk.
+## Hva er en skill?
+
+En <a href={`${base}ki-skolen/agenter`}>KI-agent</a> kan mye, men den er generell. En skill er en pakke med instruksjoner som lærer agenten å gjøre én bestemt oppgave på en bestemt måte. Et eksempel er en skill som kvalitetssikrer norsk tekst etter klarspråk-prinsippene.
+
+Tenk på agenten som en dyktig kokk som kan lage mye forskjellig mat. En skill er oppskriften for akkurat denne retten: den forteller hva som skal gjøres, i hvilken rekkefølge og hva som er et godt resultat.
+
+<SkillFigure variant="uten-med" caption="Samme agent, men med en skill får den en oppskrift å følge, og resultatet blir tilpasset oppgaven." />
+
+En skill kan inneholde:
+
+- **Instruksjoner og arbeidsmåte:** hva som skal gjøres, i hvilken rekkefølge, og hva som er et godt resultat.
+- **Skript** som utfører oppgaver.
+- **Forklaringer på hvordan agenten kan samhandle med andre IT-systemer** via API, for eksempel FS, Nettskjema og Canvas.
+- **Veiledning i hvordan agenten bruker MCP-servere** som allerede er koblet til agenten. MCP er en standard måte for agenter å koble seg til verktøy og data.
+- **Maler og faglige retningslinjer**, for eksempel en ferdig mal for hvordan resultatet skal se ut, eller regler og eksempler agenten skal følge.
+
+En skill er dermed en kombinasjon av en assistents ferdige prompt (pre-prompt) og et sett med evner som du kan definere på forhånd. Vi kan si at en skill er for KI-agenten det assistent-instruksjonen er for en KI-chat.
+
+## Hvorfor bruke skills?
+
+- **Du slipper å forklare det samme på nytt.** Instruksjonene er skrevet én gang.
+- **Resultatet blir mer likt fra gang til gang.** Agenten følger den samme oppskriften hver gang.
+- **Skills kan deles.** En skill du eller en kollega har laget, kan brukes av andre. De følger en åpen standard, <a href="https://agentskills.io">Agent Skills</a>, og er derfor ikke låst til én agent.
+
+Ferdige skills finner du i katalogene under Praktisk bruk:
+
+- <a href={`${base}praktisk-bruk/agent-skills/kontor`}>Agent-skills for kontor og læring</a>
+- <a href={`${base}praktisk-bruk/agent-skills/utvikling`}>Utvikler Agent-skills</a>
+
+<Accordion title="Hvordan er en skill bygget opp?" subtitle="Teknisk forklaring med figur">
+
+En skill er en mappe. Instruksjonene ligger i en tekstfil som alltid må hete `SKILL.md`. Det er den agenten leter etter. Filen har et navn, en kort beskrivelse og selve instruksjonene. Mappen kan også ha bakgrunnsmateriale (for eksempel i `references/`) og skript (i `scripts/`).
+
+```text
+klarsprak/
+├── SKILL.md        ← alltid dette filnavnet
+├── references/     ← bakgrunn og eksempler (valgfritt)
+└── scripts/        ← skript agenten kan kjøre (valgfritt)
+```
+
+### Slik kan en enkel skill se ut
+
+Dette er innholdet i `SKILL.md` for en forenklet klarspråk-skill. Øverst står navn og beskrivelse, som agenten bruker for å avgjøre når skillen passer. Under står instruksjonene, skrevet som til en kollega.
+
+```markdown
+---
+name: klarsprak
+description: Redigér og kvalitetssikre norsk tekst etter klarspråk-prinsippene. Bruk når brukeren ber om å forbedre, rette eller gjennomgå en tekst på norsk.
+---
+
+# Klarspråk
+
+Når du får en norsk tekst å gjennomgå:
+
+1. Finn setninger som er lange eller vanskelige å forstå.
+2. Bruk korte setninger og aktiv form.
+3. Bytt ut unødvendige fremmedord og anglisismer med norske ord.
+4. Behold meningen og forfatterens tone.
+5. Vis endringene dine kort, og forklar hvorfor.
+```
+
+### Hvor legger jeg skillen?
+
+For at agenten skal finne skillen, må mappen ligge på et sted agenten leser fra. Plasseringen avhenger av hvilken agent du bruker. Som eksempel leter Claude Code på disse stedene:
+
+- `~/.claude/skills/klarsprak/SKILL.md` for skills du vil ha tilgjengelig i alle prosjekter.
+- `.claude/skills/klarsprak/SKILL.md` i en prosjektmappe for skills som bare gjelder det prosjektet.
+
+Andre agenter bruker egne mapper, så sjekk dokumentasjonen til agenten din. Mappenavnet bør være det samme som `name` i `SKILL.md`.
+
+Agenten leser først bare navn og beskrivelse for alle skills den har tilgang til. Når oppgaven din passer til en skill, åpner den hele skillen. På den måten holder agenten seg rask og ryddig selv om den kjenner mange skills.
+
+<SkillFigure variant="oppslag" caption="Agenten kjenner først bare navn og beskrivelse. Når en skill passer, åpnes hele innholdet." />
+
+</Accordion>
+
+## Lag en skill selv
+
+Du trenger ikke skrive en skill for hånd. Du kan be en KI-agent lage den for deg ved å beskrive med vanlig språk hva skillen skal inneholde. Fortell for eksempel hva oppgaven er, hvordan du vil at den skal løses, og hva som er et godt resultat. Agenten lager mappen og `SKILL.md`, og kan også legge den på riktig sted på maskinen din.
+
+<Callout type="example" title="Eksempel på hva du kan skrive til agenten">
+«Lag en skill som hjelper meg å skrive møtereferater. Den skal ta notatene mine, sette opp deltakere, beslutninger og oppgaver med ansvarlig og frist, og bruke korte setninger.»
+</Callout>
+
+Les alltid gjennom det agenten har laget, og test skillen på en liten oppgave før du bruker den til noe viktig. Rett opp instruksjonene hvis resultatet ikke blir som du ønsker.
+
+## Vis varsomhet
+
+En skill kan inneholde skript som agenten kan kjøre på maskinen din. Bruk derfor bare skills fra kilder du stoler på, og les gjennom innholdet før du tar den i bruk. Skills som deles på denne siden gjennomgås, men du har fortsatt ansvar for hva agenten gjør på din maskin.
+
+<Callout type="warning" title="Les før du installerer">
+Skills gir agenten nye evner, og noen av dem kan lese filer eller kjøre kommandoer. Ta ikke i bruk skills du ikke har kontrollert, og vurder alltid hvilke data agenten får tilgang til.
 </Callout>
