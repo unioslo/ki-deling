@@ -5,7 +5,7 @@ category: Tekstbehandling
 level: beginner
 
 applications:
-  - Gemini
+  - Gemini Chat
   - UiO GPT
   - Gemini Notebook
 

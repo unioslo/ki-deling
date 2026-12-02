@@ -5,9 +5,9 @@ category: Generelt
 level: beginner
 
 applications:
-  - Copilot
+  - Copilot Chat
   - UiO GPT
-  - Gemini
+  - Gemini Chat
 
 tags:
   - ki

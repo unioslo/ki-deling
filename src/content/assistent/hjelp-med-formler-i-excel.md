@@ -6,8 +6,8 @@ level: beginner
 
 applications:
   - UiO GPT
-  - Gemini
-  - Copilot
+  - Gemini Chat
+  - Copilot Chat
 
 tags:
   - ki

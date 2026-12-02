@@ -5,7 +5,7 @@ category: Formidling
 level: beginner
 
 applications:
-  - Gemini
+  - Gemini Chat
 
 tags:
   - ki

@@ -6,7 +6,7 @@ level: beginner
 
 applications:
   - Autotekst
-  - Gemini
+  - Gemini Chat
 
 tags:
   - ki

@@ -46,7 +46,7 @@ export function initContentIndex(root) {
       c.appendChild(b);
     };
     mk('ALL', 'Alle');
-    values.forEach(v => mk(v, v));
+    values.filter(v => v !== 'Alle').forEach(v => mk(v, v));
     c.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip || !c.contains(chip)) return;
@@ -73,7 +73,8 @@ export function initContentIndex(root) {
   function matches(card) {
     const q = state.search;
     const s = !q || (card.dataset.search || '').includes(q);
-    const v = state.verktoy === 'ALL' || JSON.parse(card.dataset.apps || '[]').includes(state.verktoy);
+    const cardApps = JSON.parse(card.dataset.apps || '[]');
+    const v = state.verktoy === 'ALL' || cardApps.includes('Alle') || cardApps.includes(state.verktoy);
     const k = state.kategori === 'ALL' || card.dataset.category === state.kategori;
     return s && v && k;
   }

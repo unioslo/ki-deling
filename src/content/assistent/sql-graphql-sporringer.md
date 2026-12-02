@@ -5,7 +5,7 @@ category: Teknisk
 level: beginner
 
 applications:
-  - Gemini
+  - Gemini Chat
   - UiO GPT
 
 tags:

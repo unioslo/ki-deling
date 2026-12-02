@@ -6,7 +6,7 @@ level: beginner
 
 applications:
   - UiO GPT
-  - Gemini
+  - Gemini Chat
 
 tags:
   - ki

@@ -5,7 +5,7 @@ category: Planlegging
 level: beginner
 
 applications:
-  - Alle språkmodeller
+  - Alle
 
 tags:
   - ki

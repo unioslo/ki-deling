@@ -5,7 +5,7 @@ category: Tekstbehandling
 level: beginner
 
 applications:
-  - Alle språkmodeller
+  - Alle
 
 tags:
   - ki
