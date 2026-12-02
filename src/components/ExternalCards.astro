@@ -13,7 +13,7 @@ const entries = await Promise.all(items.map(async (item) => ({ item, Content: (a
 {entries.length > 0 && (
   <div class="ext">
     {heading && <h2 class="ext-heading">{heading}</h2>}
-    {heading && <p class="ext-lead">Disse ligger et annet sted og vedlikeholdes der. Slik får du tak i dem.{showAllLink && <> <a href={`${base}praktisk-bruk/eksterne`}>Se alle</a></>}</p>}
+    {heading && <p class="ext-lead">Disse ligger et annet sted og vedlikeholdes der. Slik får du tak i dem.{/* «Se alle»-lenken er skjult til siden praktisk-bruk/_eksterne er klar */}</p>}
     <div class="ext-list">
       {entries.map(({ item, Content }) => (
         <details class="ext-card">
