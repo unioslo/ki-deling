@@ -114,11 +114,11 @@ const navUrl = d.source === "nav"
       <div class="skill-panels">
         <div class="skill-panel skill-panel--wide">
           <h2>⚡ Ta skillen i bruk</h2>
-          <p class="skill-panel__lead">Velg ett av tre alternativer. De gir samme resultat: skillen ligger i mappen <code>~/.agents/skills/{d.name}/</code>, der agenten finner den.</p>
+          <p class="skill-panel__lead">Velg <strong class="pick-one">ett av tre alternativer</strong>. De gir samme resultat: skillen ligger i mappen <code>~/.agents/skills/{d.name}/</code>, der agenten finner den.</p>
 
           <div class="options">
             <section class="option">
-              <h3><span class="option__num">1</span> Last ned</h3>
+              <h3>Last ned</h3>
               <p class="option__for">Enklest hvis du ikke bruker terminal.</p>
               <a class="btn btn--primary" href={`${base}skills-downloads/${d.slug}.zip`} download>Last ned skill</a>
               <p class="option__why">Du får en ZIP-fil med hele skillen{hasCompanion ? ", inkludert tilhørende filer og mapper" : ""}.</p>
@@ -131,7 +131,7 @@ const navUrl = d.source === "nav"
             </section>
 
             <section class="option">
-              <h3><span class="option__num">2</span> Kopier en kommando</h3>
+              <h3>Kopier en kommando</h3>
               <p class="option__for">Hvis du er vant til å bruke terminalen.</p>
               <p class="option__why">Kommandoen laster ned hele skillen (alle filer og mapper) og pakker den ut i <code>~/.agents/skills/</code>. Klikk for å kopiere:</p>
               <button class="cmd" type="button"><code>mkdir -p ~/.agents/skills && curl -L {zipUrl} -o {d.name}.zip && unzip -o {d.name}.zip -d ~/.agents/skills && rm {d.name}.zip</code><span class="visually-hidden"> – kopier kommando</span></button>
@@ -139,7 +139,7 @@ const navUrl = d.source === "nav"
             </section>
 
             <section class="option">
-              <h3><span class="option__num">3</span> Installer med npx</h3>
+              <h3>Installer med npx</h3>
               <p class="option__for">Hvis du har Node.js og vil bruke verktøyet <code>skills</code>.</p>
               <p class="option__why">Verktøyet henter skillen fra repositoriet og legger den på riktig sted for agenten din. Klikk for å kopiere:</p>
               <button class="cmd" type="button"><code>npx skills add {REPO} --skill {d.name}</code><span class="visually-hidden"> – kopier kommando</span></button>
@@ -214,10 +214,14 @@ const navUrl = d.source === "nav"
     .skill-panel--wide { grid-column: 1 / -1; }
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
     }
+    @media (max-width: 900px) {
+      .options { grid-template-columns: 1fr; }
+    }
     .option {
+      position: relative;
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 1rem;
@@ -227,12 +231,8 @@ const navUrl = d.source === "nav"
       gap: 0.6rem;
       min-width: 0;
     }
+    .pick-one { background: var(--accent); color: #fff; padding: 0.05rem 0.4rem; border-radius: 4px; }
     .option h3 { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .option__num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 1.6rem; height: 1.6rem; border-radius: 50%;
-      background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 700;
-    }
     .option__for { margin: 0; font-weight: 600; font-size: 0.9rem; }
     .option__why { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
     .option__steps { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; line-height: 1.55; }
