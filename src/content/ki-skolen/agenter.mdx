@@ -1,6 +1,6 @@
 ---
 title: "KI-agenter"
-summary: "Hva er en agent, hvordan skiller den seg fra assistenter, og hvordan agent-skills gir nye skills."
+summary: "Hva er en agent og hvordan skiller den seg fra assistenter."
 icon: "robot"
 order: 2
 draft: false
@@ -8,14 +8,8 @@ draft: false
 import Callout from '../../components/Callout.astro';
 import { base } from '../../utils/base.ts';
 
-Hva er en KI-agent, hvordan skiller den seg fra assistenter, og hvordan gir agent-skills agenter nye skills?
 
-Konkrete agent-skills finner du i katalogene under Praktisk bruk:
-
-- <a href={`${base}praktisk-bruk/agent-skills/kontor`}>Agent-skills for kontor og læring</a>
-- <a href={`${base}praktisk-bruk/agent-skills/utvikling`}>Utvikler Agent-skills</a>
-
-## KI-agenter
+## Hva er en KI-agent
 
 KI-agent kan lett forveksles med KI-assistent, men en KI-agent er et mye kraftigere verktøy enn en KI-assistent. En KI-agent forteller deg ikke bare hvordan du kan løse en oppgave, den utfører også oppgaven for deg. For eksempel: I stedet for å skrive inn en oppgave i et chat-vindu, kopiere ut svaret, og lime det inn i ønsket dokument, kan agenten endre teksten direkte i dokumentet for deg. En KI-agent er dermed en avansert KI-assistent som kan utføre handlinger i IT-systemer, og på den måten være et veldig effektivt verktøy.
 
@@ -32,7 +26,22 @@ KI-agenter er gjerne laget for et eller flere spesifikke formål og kan for ekse
 Fordi KI-agenter kan utføre handlinger på egen hånd, krever de mer kompetanse og forsiktighet ved bruk enn en vanlig KI-chat.
 
 <Callout type="warning" title="Feil bruk kan få alvorlige konsekvenser">
-Ved UiO tilbys foreløpig ikke KI-agenter i samme omfang som KI-chat, nettopp fordi de er mer krevende å bruke.
+Ved UiO kreves det at man har tatt <a href="https://www.uio.no/tjenester/it/kurs/alle/ki/ki-intro/">Introduksjonskurs i kunstig intelligens</a> og har satt seg inn i <a href="https://www.uio.no/tjenester/ki/retningslinjer/agentisk.html">UiOs retningslinjer for agentisk KI</a> for å få tilgang. 
 </Callout>
 
-På UiO er allikevel KI-agenter til en viss grad allerede i bruk. En type som brukes er såkalte kode-agenter. De brukes av IT-ansatte og andre som driver med koding. Men de kan brukes til mye mer enn dette. De kan for eksempel lese filer i en utpekt mappe og utføre handlinger direkte på disse. Framover vil slike funksjoner trolig bli vanligere, også i andre digitale verktøy vi bruker.
+## KI-agenter på UiO
+
+KI-agenter har hittil bare vært tilgjengelige for enkelte ansattgrupper ved UiO. Nå blir slike verktøy tilbudt til flere.
+
+Lanseringen av Claude ved UiO har fått mye oppmerksomhet. Claude er imidlertid bare ett av flere agentverktøy. UiO tilbyr også andre. Les om hva du kan få tilgang til på UiO sine offisielle sider om <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/api/index.html">API-nøkler gjennom GPT UiO</a>. Og hvorfor det er nettopp API-tilgang du trenger og hva det er i  <a href={`${base}ki-skolen/api`}>siden om API på KI-skolen </a>.
+
+
+Selv om verktøyene kommer fra ulike leverandører, fungerer de stort sett på samme måte. Alle agent-verktøy kan bruke såkalte "skills". En skill er kort forklart en pakke med instruksjoner som  forteller agenten hvordan utføre én bestemt oppgave på en bestemt måte. Dette er alltid i det minste en instruksjonsfil skrevet i vanlig språk, men det kan også inneholde programsnutter eller egne skript og i tillegg blant annet et kunnskapsgrunnlag i form av dokumenter. Les mer om <a href={`${base}ki-skolen/skills`}>skills på KI-skolen</a>.
+
+
+## Finn skills til agenten
+
+Konkrete agent-skills finner du i katalogene under Praktisk bruk:
+
+- <a href={`${base}praktisk-bruk/agent-skills/kontor`}>Agent-skills for kontor og læring</a>
+- <a href={`${base}praktisk-bruk/agent-skills/utvikling`}>Utvikler Agent-skills</a>
