@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import ContentIndexLayout from "../../../layouts/ContentIndexLayout.astro";
+import ExternalCards from "../../../components/ExternalCards.astro";
 import { base } from "../../../utils/base.ts";
 
 const assistent = await getCollection("assistent");
@@ -41,5 +42,6 @@ const allApps = [...new Set(items.flatMap(i => i.item.data.applications || []))]
   allApps={allApps}
   collectionType="assistent"
   modalUrlBase={`${base}praktisk-bruk/assistent/`}
-  emptyMessage="Ingen prompter matcher filtrene dine. Prøv å nullstille filtrene."
-/>
+  emptyMessage="Ingen prompter matcher filtrene dine. Prøv å nullstille filtrene.">
+  <ExternalCards type="assistent" heading="Assistenter som ligger et annet sted" showAllLink />
+</ContentIndexLayout>

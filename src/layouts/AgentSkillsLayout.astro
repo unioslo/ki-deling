@@ -170,6 +170,7 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
             Disse har en merknad øverst på skill-siden med lenke til originalen. Andre er laget for UiO, eller kan komme fra andre kilder.
           </div>
         </div>
+        <slot />
       </section>
     </main>
   </ContentFilter>

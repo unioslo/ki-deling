@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import AgentSkillsLayout from "../../../layouts/AgentSkillsLayout.astro";
+import ExternalCards from "../../../components/ExternalCards.astro";
 import { base } from "../../../utils/base.ts";
 import { workAreaLabels } from "../../../utils/labels.ts";
 
@@ -51,5 +52,6 @@ const filterConfig = {
   items={items}
   filterConfig={filterConfig}
   base={base}
-  hideFilters={['level', 'technical', 'workarea', 'tag']}
-/>
+  hideFilters={['level', 'technical', 'workarea', 'tag']}>
+  <ExternalCards type="skill" heading="Skills som ligger et annet sted" showAllLink />
+</AgentSkillsLayout>

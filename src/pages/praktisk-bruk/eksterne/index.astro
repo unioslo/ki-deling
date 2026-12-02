@@ -1,0 +1,74 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import ExternalCards from "../../../components/ExternalCards.astro";
+import { getCollection } from "astro:content";
+import { base } from "../../../utils/base.ts";
+
+const all = await getCollection("eksterne");
+const categories = [
+  { id: "uio-gpt", label: "UiO GPT", lead: "Assistenter du abonnerer på i UiO GPT." },
+  { id: "gemini-notebook", label: "Gemini Notebook", lead: "Delte notatbøker i Gemini Notebook." },
+  { id: "agenter", label: "Agenter", lead: "Agenter og skills som ligger i andre git-repoer." },
+] as const;
+const count = (id: string) => all.filter((i) => i.data.category === id).length;
+---
+
+<Layout title="Andre steder">
+  <main class="container">
+    <Breadcrumb crumbs={[
+      { label: 'Forside', href: base },
+      { label: 'Praktisk bruk', href: `${base}praktisk-bruk` },
+      { label: 'Andre steder' },
+    ]} />
+
+    <section class="section" style="padding-top:1.25rem;">
+      <h1>Andre steder</h1>
+      <p class="section-lead">
+        Noen assistenter og agenter ligger i UiO GPT, Gemini Notebook eller i andre repoer og
+        vedlikeholdes der. Klikk på en rad for å se hvordan du får tak i den.
+      </p>
+
+      <div class="cat-filter" role="group" aria-label="Filtrer etter plattform">
+        <button type="button" class="cat-chip" data-cat="all" aria-pressed="true">Alle ({all.length})</button>
+        {categories.map((c) => (
+          <button type="button" class="cat-chip" data-cat={c.id} aria-pressed="false">{c.label} ({count(c.id)})</button>
+        ))}
+      </div>
+
+      {categories.map((c) => (
+        <section class="cat-section" data-category={c.id}>
+          <h2 class="cat-section__title">{c.label}</h2>
+          <p class="cat-section__lead">{c.lead}</p>
+          {count(c.id) > 0
+            ? <ExternalCards category={c.id} />
+            : <p class="cat-section__lead">Ingen oppføringer ennå.</p>}
+        </section>
+      ))}
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .cat-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 .5rem; }
+  .cat-chip { border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: .4rem .9rem; font: inherit; cursor: pointer; }
+  .cat-chip[aria-pressed="true"] { background: var(--accent, #2a5db0); border-color: var(--accent, #2a5db0); color: #fff; }
+  .cat-section { margin-top: 2rem; }
+  .cat-section[hidden] { display: none; }
+  .cat-section__title { font-size: 1.3rem; margin: 0 0 .25rem; }
+  .cat-section__lead { margin: 0 0 .75rem; color: var(--muted); }
+  :global(.cat-section .ext) { margin-top: 0; }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>(".cat-chip");
+  const sections = document.querySelectorAll<HTMLElement>(".cat-section");
+  function apply(cat: string) {
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.cat === cat)));
+    sections.forEach((s) => { s.hidden = cat !== "all" && s.dataset.category !== cat; });
+    history.replaceState(null, "", cat === "all" ? location.pathname : `#${cat}`);
+  }
+  chips.forEach((c) => c.addEventListener("click", () => apply(c.dataset.cat!)));
+  const initial = location.hash.slice(1);
+  if (initial && [...chips].some((c) => c.dataset.cat === initial)) apply(initial);
+</script>

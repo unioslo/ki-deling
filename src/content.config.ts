@@ -53,9 +53,27 @@ const kiSkolen = defineCollection({
   }),
 });
 
+// Assistenter og skills som ligger et annet sted (UiO GPT, andre git-repoer).
+// Her lagres kun en beskrivelse og en lenke; selve ressursen hostes ikke her.
+const eksterne = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/eksterne" }),
+  schema: z.object({
+    title: z.string(),
+    type: z.enum(["assistent", "skill"]),
+    category: z.enum(["uio-gpt", "gemini-notebook", "agenter"]),
+    description: z.string(),
+    url: z.string().url(),
+    location: z.string(), // hvor den ligger, f.eks. "UiO GPT"
+    linkLabel: z.string(), // knappetekst
+    ownerName: z.string(), // eier/kontaktperson
+    ownerEmail: z.string().email(),
+  }),
+});
+
 export const collections = {
   assistent,
   skills,
+  eksterne,
   guides,
   kiSkolen,
 };
