@@ -56,6 +56,7 @@ const guide = (await getCollection("guides", (g) => g.data.slug === slug))[0] ||
 const GuideContent = guide ? (await render(guide)).Content : null;
 
 const REPO = "unioslo/ki-deling-it-avdelingen";
+const zipUrl = `${import.meta.env.SITE}${base}skills-downloads/${d.slug}.zip`;
 
 // Skills adapted from Nav: link to the original (same folder name in Nav's repo).
 const navUrl = d.source === "nav"
@@ -111,22 +112,44 @@ const navUrl = d.source === "nav"
       )}
 
       <div class="skill-panels">
-        <div class="skill-panel">
-          <h2>⚡ Installer i agenten din</h2>
-          <p class="skill-panel__lead">Git-basert installasjon (kloner fra repositoriet). Klikk for å kopiere:</p>
-          <button class="cmd" type="button"><code>npx skills add {REPO} --skill {d.name}</code><span class="visually-hidden"> – kopier kommando</span></button>
-          {hasCompanion && (
-            <>
-              <p class="skill-panel__lead skill-panel__lead--spaced">Eller last ned pakka (inneholder {d.name}/ med alle filer):</p>
-              <button class="cmd" type="button"><code>curl -LO {import.meta.env.SITE}/skills/{d.name}.tar.gz && tar -xzf {d.name}.tar.gz</code><span class="visually-hidden"> – kopier kommando</span></button>
-            </>
-          )}
-          <p class="skill-panel__lead skill-panel__lead--spaced">Eller hent kun SKILL.md:</p>
-          <button class="cmd" type="button"><code>curl -LO {import.meta.env.SITE}/skills/{d.name}/SKILL.md</code><span class="visually-hidden"> – kopier kommando</span></button>
+        <div class="skill-panel skill-panel--wide">
+          <h2>⚡ Ta skillen i bruk</h2>
+          <p class="skill-panel__lead">Velg ett av tre alternativer. De gir samme resultat: skillen ligger i mappen <code>~/.agents/skills/{d.name}/</code>, der agenten finner den.</p>
+
+          <div class="options">
+            <section class="option">
+              <h3><span class="option__num">1</span> Last ned</h3>
+              <p class="option__for">Enklest hvis du ikke bruker terminal.</p>
+              <a class="btn btn--primary" href={`${base}skills-downloads/${d.slug}.zip`} download>Last ned skill</a>
+              <p class="option__why">Du får en ZIP-fil med hele skillen{hasCompanion ? ", inkludert tilhørende filer og mapper" : ""}.</p>
+              <ol class="option__steps">
+                <li>Pakk ut ZIP-filen. Du får en mappe som heter <code>{d.name}</code>.</li>
+                <li>Legg mappen i <code>~/.agents/skills/</code> i hjemmemappen din. Hvis mappen ikke finnes fra før, oppretter du den først.</li>
+                <li>Start agenten på nytt.</li>
+              </ol>
+              <p class="option__hint">Mapper som starter med punktum er skjulte. På Mac viser du dem med Cmd + Shift + punktum i Finder. På Windows ligger hjemmemappen i <code>%USERPROFILE%</code>.</p>
+            </section>
+
+            <section class="option">
+              <h3><span class="option__num">2</span> Kopier en kommando</h3>
+              <p class="option__for">Hvis du er vant til å bruke terminalen.</p>
+              <p class="option__why">Kommandoen laster ned hele skillen (alle filer og mapper) og pakker den ut i <code>~/.agents/skills/</code>. Klikk for å kopiere:</p>
+              <button class="cmd" type="button"><code>mkdir -p ~/.agents/skills && curl -L {zipUrl} -o {d.name}.zip && unzip -o {d.name}.zip -d ~/.agents/skills && rm {d.name}.zip</code><span class="visually-hidden"> – kopier kommando</span></button>
+              <p class="option__why">Start agenten på nytt etterpå.</p>
+            </section>
+
+            <section class="option">
+              <h3><span class="option__num">3</span> Installer med npx</h3>
+              <p class="option__for">Hvis du har Node.js og vil bruke verktøyet <code>skills</code>.</p>
+              <p class="option__why">Verktøyet henter skillen fra repositoriet og legger den på riktig sted for agenten din. Klikk for å kopiere:</p>
+              <button class="cmd" type="button"><code>npx skills add {REPO} --skill {d.name}</code><span class="visually-hidden"> – kopier kommando</span></button>
+            </section>
+          </div>
+          <p class="skill-panel__lead skill-panel__lead--spaced">Plasseringen avhenger av agenten du bruker. Noen agenter leter i andre mapper, så sjekk dokumentasjonen til din agent. Les mer i <a href={`${base}ki-skolen/skills`}>KI-skolen om skills</a>.</p>
           <span class="visually-hidden" role="status" aria-live="polite" id="copy-status"></span>
         </div>
 
-        <div class="skill-panel">
+        <div class="skill-panel skill-panel--wide">
           <h2>📁 Filer i skillen</h2>
           {tree.length === 0 && <p class="skill-panel__lead">Kun SKILL.md.</p>}
           <ul class="skill-tree">
@@ -136,15 +159,6 @@ const navUrl = d.source === "nav"
               </li>
             ))}
           </ul>
-          <p class="skill-panel__links">
-            {indexEntry && (
-              <>
-                <a href={base + indexEntry.url} target="_blank" rel="noopener">Last ned {indexEntry.type === "archive" ? "arkivet" : "SKILL.md"}</a>
-                {" · "}
-              </>
-            )}
-            <a href={`${base}skills-downloads/${d.slug}.zip`} download>Last ned ZIP</a>
-          </p>
         </div>
       </div>
 
@@ -197,6 +211,34 @@ const navUrl = d.source === "nav"
       margin: 0 0 0.75rem;
     }
     .skill-panel__lead--spaced { margin-top: 1rem; }
+    .skill-panel--wide { grid-column: 1 / -1; }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .option {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .option h3 { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .option__num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.6rem; height: 1.6rem; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 700;
+    }
+    .option__for { margin: 0; font-weight: 600; font-size: 0.9rem; }
+    .option__why { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .option__steps { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; line-height: 1.55; }
+    .option__steps li + li { margin-top: 0.3rem; }
+    .option__hint { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+    .option .btn { align-self: flex-start; }
     .skill-tree {
       list-style: none;
       margin: 0;
