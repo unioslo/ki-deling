@@ -74,7 +74,7 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
 
     {/* gpt.uio.no */}
     <line x1="368" y1="175" x2="416" y2="175" class="linje" marker-end="url(#ks-pil)" />
-    <rect x="420" y="120" width="130" height="110" rx="14" class="boks boks--server" />
+    <rect x="420" y="120" width="130" height="110" rx="14" class="boks" />
     <g transform="translate(470 129)"><Icon name="chat" size={30} /></g>
     <text x="485" y="184" text-anchor="middle" class="t t--bold">gpt.uio.no</text>
     <text x="485" y="203" text-anchor="middle" class="t t--small">porten til</text>
@@ -123,14 +123,13 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
   .t--api { font-weight: 800; font-size: 26px; fill: var(--accent-dark); }
   .t--on { fill: #fff; font-weight: 700; font-size: 14px; }
 
-  .boks { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
-  .boks--server { stroke: var(--uio-red); }
+  .boks { fill: var(--bg); stroke: var(--border-strong); stroke-width: 2; }
   .notat { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
   .modell { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
   .band { fill: none; stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 6 5; }
-  .api-boks { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
+  .api-boks { fill: var(--bg); stroke: var(--border-strong); stroke-width: 3; }
   .brikke { fill: var(--accent-dark); }
-  .chip { fill: var(--surface-2); stroke: var(--accent); stroke-width: 2; }
+  .chip { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 2; }
 
   .linje { stroke: var(--border-strong); stroke-width: 2.5; fill: none; }
   .pil { fill: var(--border-strong); }
