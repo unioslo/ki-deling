@@ -25,7 +25,6 @@ Mer brukervennlige referater
 
 Lim inn eller last opp møtenotatene dine i  en av språkmodellen for å å lage refereat og lage handlingspunkter.
 Tips: legg også gjerne ved møte-agendaen
-NB! Ikke legg ved/husk å fjerne persondata i tekster som skal lastes opp til modeller vi ikke kan gi røde data
 
 ## Prompt-eksempel
 

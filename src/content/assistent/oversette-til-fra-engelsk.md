@@ -23,7 +23,6 @@ Får bedre språk
 ## Fremgangsmåte
 
 Lim inn teksten som skal oversettes og angi målspråk. Be om at oversettelsen tilpasses formålet (f.eks. formell informasjon til studenter, eller en uformell e-post), og be gjerne om at fagbegreper/UiO-spesifikke termer beholdes eller forklares korrekt.
-NB! Ikke legg ved/husk å fjerne persondata i tekster/dokumenter som skal lastes opp til modeller vi ikke kan gi røde data
 
 ## Prompt-eksempel
 

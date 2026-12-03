@@ -22,7 +22,6 @@ Sparer tid, og du får raskt oversikt over det viktigste før du bestemmer om du
 ## Fremgangsmåte
 
 Si hvem oppsummeringen er til og hvor lang den skal være. Be om at modellen skiller mellom hovedpunkter, beslutninger og åpne spørsmål. Bruk oppsummeringen som inngang til dokumentet. Sjekk viktige detaljer som tall, datoer og navn mot originalen.
-NB! Fjern persondata før du limer inn tekst i modeller vi ikke kan gi røde data.
 
 ## Prompt-eksempel
 

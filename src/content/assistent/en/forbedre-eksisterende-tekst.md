@@ -24,7 +24,6 @@ Saves time
 ## Procedure
 
 Paste in the text you want to improve and ask for it to be made more educational, clear and easy to read for the target audience. Feel free to ask for several alternative versions, and specify who will read the text (e.g. students, new employees) so that the model adjusts the language level.
-NB! Do not include personal data, and remember to remove it from texts that will be uploaded to models we cannot use for red data
 
 ## Prompt example
 

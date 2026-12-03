@@ -26,8 +26,7 @@ Må huske å fjerne persondata; potensiell hallusinering hvis man ikke kan se ki
 
 ## Fremgangsmåte
 
-Legg inn bakgrunnsinfo/tekster/relevante kilder og be om hjelp med å forstå en problemstilling du selv ikke mestrer helt. Be KI om hjelp til hvordan det kan følges opp, og deretter tar du kontakt med personen med ansvaret for oppfølging. Fjern persondata før opplasting, og bruk gjerne Gemini Notebook for å redusere risikoen for hallusinering siden det viser til kildene.
-NB! Ikke legg ved/husk å fjerne persondata i tekster/dokumenter som skal lastes opp til modeller vi ikke kan gi røde data
+Legg inn bakgrunnsinfo/tekster/relevante kilder og be om hjelp med å forstå en problemstilling du selv ikke mestrer helt. Be KI om hjelp til hvordan det kan følges opp, og deretter tar du kontakt med personen med ansvaret for oppfølging. Bruk gjerne Gemini Notebook for å redusere risikoen for hallusinering siden det viser til kildene.
 
 ## Prompt-eksempel
 

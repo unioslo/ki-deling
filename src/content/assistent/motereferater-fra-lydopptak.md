@@ -28,7 +28,6 @@ Må huske å fjerne eventuelle røde data før opplasting i modell
 
 Ta opp lyd i møtet (husk eksplisitt samtykke fra alle!). Last lydfilen inn i UiOs Autotekst-tjeneste (kjører lokalt, godkjent for røde data). Lim den ferdige transkripsjonen inn i Gemini etterpå for å lage handlingspunkter.
 Tips: legg også gjerne ved møte-agendaen
-NB! Ikke legg ved/husk å fjerne persondata i tekster som skal lastes opp til modeller vi ikke kan gi røde data
 
 ## Prompt-eksempel
 

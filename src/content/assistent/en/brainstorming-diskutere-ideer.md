@@ -22,7 +22,6 @@ Get ideas and test problem statements
 ## Procedure
 
 Describe the problem or challenge you are facing, and ask the model to come up with several different suggestions/angles. Feel free to use the model as a "discussion partner" by asking it to pose critical questions about your own ideas or to identify weaknesses in a plan before you move on.
-NB! Do not include personal data, and remember to remove it from texts/documents that will be uploaded to models we cannot use for red data
 
 ## Prompt example
 

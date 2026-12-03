@@ -20,7 +20,6 @@ Sparer tid
 ## Fremgangsmåte
 
 Beskriv kort hvem mailen skal til, hva formålet er, og eventuelle punkter som må være med. Be modellen om et utkast, og tilpass tonen (mer uformell/formell) etter behov før du sender.
-NB! Ikke legg ved/husk å fjerne persondata i tekster som skal lastes opp til modeller vi ikke kan gi røde data
 
 ## Prompt-eksempel
 

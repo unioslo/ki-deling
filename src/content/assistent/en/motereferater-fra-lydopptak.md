@@ -28,7 +28,6 @@ You must remember to remove any red data before uploading to a model
 
 Record the audio in the meeting (remember to get explicit consent from everyone!). Load the audio file into UiO's Autotekst service (runs locally, approved for red data). Afterwards, paste the finished transcription into Gemini to create action points.
 Tip: feel free to include the meeting agenda as well
-NB! Do not include personal data, and remember to remove it from texts that will be uploaded to models we cannot use for red data
 
 ## Prompt example
 

@@ -25,7 +25,6 @@ More user-friendly minutes
 
 Paste or upload your meeting notes into one of the language models to create minutes and action points.
 Tip: feel free to include the meeting agenda as well
-NB! Do not include personal data, and remember to remove it from texts that will be uploaded to models we cannot use for red data
 
 ## Prompt example
 

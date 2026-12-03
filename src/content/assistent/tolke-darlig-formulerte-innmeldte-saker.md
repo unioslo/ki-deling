@@ -22,7 +22,7 @@ Sparer tid, og du slipper å stille oppfølgingsspørsmål til innmelder i enkle
 
 ## Fremgangsmåte
 
-Fjern navn, e-postadresser, telefonnumre og andre personopplysninger før du limer inn. Be modellen oppgi flere mulige tolkninger og hva som eventuelt må avklares. Bruk svaret som et forslag, og bekreft med innmelder hvis noe er uklart.
+Be modellen oppgi flere mulige tolkninger og hva som eventuelt må avklares. Bruk svaret som et forslag, og bekreft med innmelder hvis noe er uklart.
 
 ## Prompt-eksempel
 

@@ -20,7 +20,6 @@ Saves time
 ## Procedure
 
 Briefly describe who the email is for, what its purpose is, and any points that must be included. Ask the model for a draft, and adjust the tone (more informal/formal) as needed before you send it.
-NB! Do not include personal data, and remember to remove it from texts that will be uploaded to models we cannot use for red data
 
 ## Prompt example
 

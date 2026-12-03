@@ -23,7 +23,6 @@ Get better language
 ## Procedure
 
 Paste in the text to be translated and specify the target language. Ask for the translation to be adapted to its purpose (e.g. formal information to students, or an informal email), and feel free to ask for technical terms/UiO-specific terms to be kept or explained correctly.
-NB! Do not include personal data, and remember to remove it from texts/documents that will be uploaded to models we cannot use for red data
 
 ## Prompt example
 

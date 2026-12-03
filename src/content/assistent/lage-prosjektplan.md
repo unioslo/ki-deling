@@ -22,7 +22,6 @@ Sparer tid
 ## Fremgangsmåte
 
 Beskriv målet med prosjektet, kjente rammer (tidsfrist, ressurser, involverte parter) og eventuelle kjente risikoer. Be om et utkast til prosjektplan med faser, milepæler og ansvarlige, og be om oppfølgingsspørsmål dersom noe er uklart. Jo mer detaljert du beskriver konteksten, jo bedre og mer presist blir utkastet. Last gjerne opp UiOs maler/rammeverk for administrative prosjekter og be modellen lage forslag i henhold til disse, eller deler av disse.
-NB! Ikke legg ved/husk å fjerne persondata i tekster som skal lastes opp til modeller vi ikke kan gi røde data
 
 ## Prompt-eksempel
 

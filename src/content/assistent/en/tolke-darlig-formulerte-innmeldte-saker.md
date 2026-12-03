@@ -22,7 +22,7 @@ Saves time, and in simple cases you avoid having to ask the submitter follow-up 
 
 ## Procedure
 
-Remove names, email addresses, phone numbers and other personal data before you paste. Ask the model to give several possible interpretations and what, if anything, needs to be clarified. Use the answer as a suggestion, and confirm with the submitter if anything is unclear.
+Ask the model to give several possible interpretations and what, if anything, needs to be clarified. Use the answer as a suggestion, and confirm with the submitter if anything is unclear.
 
 ## Prompt example
 

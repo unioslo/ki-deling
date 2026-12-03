@@ -24,7 +24,6 @@ Sparer tid
 ## Fremgangsmåte
 
 Lim inn teksten du vil forbedre og be om at den gjøres mer pedagogisk, oversiktlig og lettlest for målgruppen. Be gjerne om flere alternative versjoner, og spesifiser hvem som skal lese teksten (f.eks. studenter, nyansatte) slik at modellen tilpasser språknivået.
-NB! Ikke legg ved/husk å fjerne persondata i tekster som skal lastes opp til modeller vi ikke kan gi røde data
 
 ## Prompt-eksempel
 

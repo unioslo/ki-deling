@@ -22,7 +22,6 @@ Saves time, and you quickly get an overview of the most important points before 
 ## Procedure
 
 Say who the summary is for and how long it should be. Ask the model to distinguish between key points, decisions and open questions. Use the summary as an entry point to the document. Check important details such as figures, dates and names against the original.
-NB! Remove personal data before you paste text into models we cannot use for red data.
 
 ## Prompt example
 

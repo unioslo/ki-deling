@@ -22,7 +22,6 @@ Saves time
 ## Procedure
 
 Describe the goal of the project, known constraints (deadline, resources, parties involved) and any known risks. Ask for a draft project plan with phases, milestones and responsible persons, and ask the model to pose follow-up questions if anything is unclear. The more detailed your description of the context, the better and more precise the draft will be. Feel free to upload UiO's templates/framework for administrative projects and ask the model to make suggestions in accordance with these, or parts of them.
-NB! Do not include personal data, and remember to remove it from texts that will be uploaded to models we cannot use for red data
 
 ## Prompt example
 

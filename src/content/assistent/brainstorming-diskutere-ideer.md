@@ -22,7 +22,6 @@ Får ideer og sjekker problemstillinger
 ## Fremgangsmåte
 
 Beskriv problemstillingen eller utfordringen du står overfor, og be modellen om å komme med flere ulike forslag/vinklinger. Bruk gjerne modellen som en «diskusjonspartner» ved å be den om å stille kritiske spørsmål til egne ideer eller identifisere svakheter i en plan før du går videre.
-NB! Ikke legg ved/husk å fjerne persondata i tekster/dokumenter som skal lastes opp til modeller vi ikke kan gi røde data
 
 ## Prompt-eksempel
 
