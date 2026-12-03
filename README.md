@@ -72,9 +72,21 @@ Hver fil i [`src/pages/`](src/pages/) blir en rute ([file-based routing](https:/
 ### Stil
 - [`src/styles/site.css`](src/styles/site.css): hovedstilarket med farger, typografi, kort og mørk modus. Importeres i `Layout.astro` og bygges av Vite.
 - [`src/styles/global.css`](src/styles/global.css) og [`src/styles/content-filter.css`](src/styles/content-filter.css): importeres i layout og bygges av Vite, se [styling i Astro](https://docs.astro.build/en/guides/styling/).
-- [`public/uio-app/`](public/uio-app/): UiOs grafiske profil for applikasjoner (kopi av [unioslo/uio-app-profil](https://github.com/unioslo/uio-app-profil)). Bare `style/uio-app-main.css` er vår egen; resten bør ikke endres, så vi kan hente oppdateringer. Filene ligger i `public/` fordi CSS-en bruker relative `../images/`-stier.
+- [`public/uio-app/`](public/uio-app/): UiOs grafiske profil for applikasjoner (kopi av [unioslo/uio-app-profil](https://github.com/unioslo/uio-app-profil)). Se «UiOs app-profil» under.
 - Farger og tema er CSS-variabler øverst i `site.css`. Endre dem der, ikke i enkeltkomponenter, så mørk modus følger med.
 - Etiketter og fargeklasser for merker (domene, nivå, arbeidsområde) ligger i [`src/utils/labels.ts`](src/utils/labels.ts). Assistent-kategorier har en språknøytral nøkkel (`categoryKey`) som brukes i `data-cat` og fargereglene, så en ny kategori trenger én CSS-regel, ikke én per språk.
+
+### UiOs app-profil
+Header, footer og språkmeny bruker malsettet [uio-app-profil](https://github.com/unioslo/uio-app-profil). Slik er det tatt i bruk:
+
+- **Filer:** malen ligger i [`public/uio-app/`](public/uio-app/) (`style/`, `script/`, `images/`). Den ligger i `public/` fordi CSS-en bruker relative `../images/`-stier, og kopieres urørt til bygget.
+- **Innlasting:** [`Layout.astro`](src/layouts/Layout.astro) lenker til `uio-app-global.css`, `uio-app-header.css`, `uio-app-footer.css` og `uio-app-main.css`, i den rekkefølgen, og laster `uio-app-header.js`. Nettstedets egen CSS (`site.css`, `global.css`) importeres via Vite og kommer etter malens, så den kan overstyre.
+- **Hva som er vårt:** bare [`uio-app-main.css`](public/uio-app/style/uio-app-main.css). Alle tilpasninger går dit eller i `src/styles/`. Ikke rediger `global`, `header` og `footer`, slik at malen kan oppdateres ved å bytte filene (hent nye fra GitHub-repoet).
+- **Markup:** header og footer i `Layout.astro` følger malens HTML-struktur (`#app-header`, `#header-menu`, `#app-footer` og så videre). Hovedinnholdet ligger i `#hovedinnhold`.
+- **Tilpasninger i `uio-app-main.css`:** innholdsbredde 1180 px, hvit header med appnavn, avsnittsmarg satt til 0, og et eget bånd (`.poc-notice`) for prosjektvarselet over footeren, slik at footeren beholder malens utseende.
+- **Navigasjonen:** nettstedets meny (`.site-nav`) ligger inne i malens `#header-menu`, ved siden av malens språkmeny. Menyens skriftstørrelse settes i `site.css` (`.site-nav a`), og må være lik språkknappens (1,6 rem, arvet fra `#app-header-core`).
+- **Språkmenyen:** valgene er vanlige lenker (ikke malens knapper), slik at språkbytte også bytter side. Finnes siden ikke på det andre språket, vises valget som utilgjengelig (`.is-unavailable`). `uio-app-header.js` styrer menyene og den responsive headeren.
+- **Logoer:** `images/` har logoer for både norsk og engelsk (`uio-logo-*-no-neg.svg` og `-en-neg.svg`), valgt av CSS ut fra `lang`-attributtet på `<html>`, som `Layout.astro` setter.
 
 ### Klientside-script
 Siden sendes som statisk HTML. Interaktivitet ligger i [`src/scripts/`](src/scripts/) og lastes med [`<script>`-tagger](https://docs.astro.build/en/guides/client-side-scripts/) i layouts og komponenter.
