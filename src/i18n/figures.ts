@@ -72,7 +72,6 @@ const en: Record<string, string> = {
   'KI-agent': 'AI agent',
   'KI-assistent': 'AI assistant',
   'Koblingen': 'The connection',
-  'Porten': 'The gateway',
   'Skills: oppskrifter': 'Skills: recipes',
   'Verktøy og data': 'Tools and data',
   'avtalt måte': 'agreed way',
