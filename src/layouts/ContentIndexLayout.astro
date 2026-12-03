@@ -4,6 +4,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 import AssistantInstructionTip from "../components/AssistantInstructionTip.astro";
 import DataLevelNotice from "../components/DataLevelNotice.astro";
 import { getLang, useTranslations } from "../utils/i18n.ts";
+import { categoryKey, categoryKeyMap } from "../utils/labels.ts";
 
 interface Crumb { label: string; href?: string; }
 
@@ -50,6 +51,7 @@ const indexConfig = JSON.stringify({
   allLabel: t('assist.all'),
   countTemplate: t('assist.count'),
   copiedMsg: t('assist.copied'),
+  categoryKeys: categoryKeyMap,
 });
 
 ---
@@ -93,7 +95,7 @@ const indexConfig = JSON.stringify({
               data-slug={d.slug}
             >
               <div class="usecase-card__badges">
-                <span class="badge badge--cat" data-cat={d.category}>{d.category}</span>
+                <span class="badge badge--cat" data-cat={categoryKey(d.category)}>{d.category}</span>
               </div>
               <h3>
                 {linkCards

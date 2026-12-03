@@ -24,6 +24,7 @@ export function initContentIndex(root) {
     allLabel = 'Alle',
     countTemplate = 'Viser {n} av {total} {label}',
     copiedMsg = 'Prompt kopiert til utklippstavlen',
+    categoryKeys = {},
   } = config;
 
   function get(id) {
@@ -44,6 +45,7 @@ export function initContentIndex(root) {
       b.type = 'button';
       b.dataset.group = group;
       b.dataset.value = val;
+      if (group === 'kategori' && categoryKeys[val]) b.dataset.cat = categoryKeys[val];
       b.textContent = lbl;
       b.setAttribute('aria-pressed', String(val === 'ALL'));
       c.appendChild(b);
@@ -108,7 +110,7 @@ export function initContentIndex(root) {
 
     // Badge: category
     let bh = '';
-    if (card?.dataset.category) bh += `<span class="badge badge--cat" data-cat="${card.dataset.category}">${card.dataset.category}</span>`;
+    if (card?.dataset.category) bh += `<span class="badge badge--cat" data-cat="${categoryKeys[card.dataset.category] || 'general'}">${card.dataset.category}</span>`;
     const badgesEl = get('modal-badges');
     if (badgesEl) badgesEl.innerHTML = bh;
 

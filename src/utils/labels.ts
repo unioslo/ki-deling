@@ -54,3 +54,14 @@ export function getLabels(lang: 'nb' | 'en') {
     ? { domain: domainLabelsEn, level: levelLabelsEn, workArea: workAreaLabelsEn, purpose: purposeLabelsEn }
     : { domain: domainLabels, level: levelLabels, workArea: workAreaLabels, purpose: purposeLabels };
 }
+
+/** Språknøytral nøkkel for assistentkategorier (brukes til fargeregler i CSS: data-cat). */
+const categoryKeys: Record<string, string> = {
+  Tekstbehandling: 'text', 'Text editing': 'text',
+  Teknisk: 'technical', Technical: 'technical',
+  Planlegging: 'planning', Planning: 'planning',
+  Formidling: 'communication', Communication: 'communication',
+  Generelt: 'general', General: 'general',
+};
+export const categoryKey = (category: string): string => categoryKeys[category] ?? 'general';
+export const categoryKeyMap = categoryKeys;
