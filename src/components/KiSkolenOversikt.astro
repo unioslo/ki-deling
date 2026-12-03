@@ -32,7 +32,7 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
 ---
 
 <figure class="ks-figure">
-  <svg viewBox="0 0 876 372" role="group" aria-label={tr("Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen")} xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 900 372" role="group" aria-label={tr("Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen")} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="ks-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" class="pil" />
@@ -43,7 +43,7 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
     <text x="126" y="20" text-anchor="middle" class="t t--head">{tr("Det du bruker")}</text>
     <text x="320" y="20" text-anchor="middle" class="t t--head">{tr("Koblingen")}</text>
     <text x="485" y="20" text-anchor="middle" class="t t--head">{tr("Porten")}</text>
-    <text x="725" y="20" text-anchor="middle" class="t t--head">{tr("Språkmodellene")}</text>
+    <text x="749" y="20" text-anchor="middle" class="t t--head">{tr("Språkmodellene")}</text>
 
     {/* Venstre kolonne: sentrert vertikalt etter at assistenten flyttet inn i gpt.uio.no */}
     <g transform="translate(0 -15)">
@@ -104,13 +104,14 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
     </g>
 
     {/* Språkmodeller: interne (UiO, NTNU) og eksterne (Azure, Google Cloud) */}
+    <g transform="translate(24 0)">
     <rect x="590" y="34" width="270" height="164" rx="16" class="band band--intern" />
     <text x="604" y="51" class="t t--grp">{tr("Interne modeller")}</text>
     <rect x="590" y="208" width="270" height="164" rx="16" class="band band--ekstern" />
     <text x="604" y="225" class="t t--grp">{tr("Eksterne modeller")}</text>
     {modeller.map((m) => (
       <>
-        <line x1="578" y1="196" x2="598" y2={m.y + 31} class="linje" marker-end="url(#ks-pil)" />
+        <line x1="554" y1="196" x2="598" y2={m.y + 31} class="linje" marker-end="url(#ks-pil)" />
         <rect x="604" y={m.y} width="248" height="62" rx="10" class="modell" />
         <g transform={`translate(612 ${m.y + 6})`}><Icon name="brain" size={24} /></g>
         <text x="644" y={m.y + 23} class="t t--bold">{m.navn}</text>
@@ -122,6 +123,7 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
         ))}
       </>
     ))}
+    </g>
   </svg>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
