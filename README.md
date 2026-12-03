@@ -1,5 +1,6 @@
 # UiOs KI-hub for deling og læring - PoC
 
+
 Astro-nettsted med assistenter (prompter), agent-skills, eksterne eksempler, KI-skolen og KI-veikart. Nettstedet er helt statisk (`output: 'static'`) og publiseres til GitHub Pages under `/ki-deling`.
 
 ```sh
