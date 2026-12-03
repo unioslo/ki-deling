@@ -12,17 +12,17 @@ const t = useTranslations(lang);
   <ul>
     <li>
       <strong>UiO GPT:</strong> paste the prompt into the “Instructions” field when you create an AI assistant.{" "}
-      <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/opprette-og-bruke-ki-assistenter.html" target="_blank" rel="noopener">Guide: creating and using AI assistants (in Norwegian)<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.assistantsGuide')} target="_blank" rel="noopener">Guide: creating and using AI assistants<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </li>
     <li>
       <strong>Gemini Notebook (NotebookLM):</strong> paste the prompt into the chat settings for your notebook.{" "}
-      <a href="https://support.google.com/gemininotebook/answer/16179559?hl=en" target="_blank" rel="noopener">Google: Customize the chat in Gemini Notebook<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
-      <a href="https://www.uio.no/tjenester/it/ki/notebooklm/hjelp/" target="_blank" rel="noopener">UiO: help for Gemini Notebook (in Norwegian)<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.googleNotebook')} target="_blank" rel="noopener">Google: Customize the chat in Gemini Notebook<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
+      <a href={t('link.notebookHelp')} target="_blank" rel="noopener">UiO: help for Gemini Notebook (in Norwegian)<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </li>
     <li>
       <strong>Microsoft Copilot Chat:</strong> you can create your own agent and describe the task with the prompt. Note that UiO has turned off AI agents in Copilot, so this is currently not available to UiO users.{" "}
-      <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot" target="_blank" rel="noopener">Microsoft: Build your own agent with Microsoft Copilot<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
-      <a href="https://www.uio.no/tjenester/it/aktuelt/om-it/2025/agenter.html" target="_blank" rel="noopener">UiO: about the shutdown of agents (in Norwegian)<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.microsoftAgent')} target="_blank" rel="noopener">Microsoft: Build your own agent with Microsoft Copilot<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
+      <a href={t('link.agentsNews')} target="_blank" rel="noopener">UiO: about the shutdown of agents (in Norwegian)<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </li>
   </ul>
   <p>Remember to remove or replace the placeholders in [square brackets] before you save, and do not enter data above the data level the service is approved for.</p>
@@ -35,17 +35,17 @@ const t = useTranslations(lang);
   <ul>
     <li>
       <strong>UiO GPT:</strong> lim prompten inn i feltet «Instruksjoner» når du oppretter en KI-assistent.{" "}
-      <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/opprette-og-bruke-ki-assistenter.html" target="_blank" rel="noopener">Veiledning: opprette og bruke KI-assistenter<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.assistantsGuide')} target="_blank" rel="noopener">Veiledning: opprette og bruke KI-assistenter<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </li>
     <li>
       <strong>Gemini Notebook (NotebookLM):</strong> lim prompten inn i chat-innstillingene for notebooken din.{" "}
-      <a href="https://support.google.com/gemininotebook/answer/16179559?hl=no" target="_blank" rel="noopener">Google: Tilpass chatten i Gemini Notebook<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
-      <a href="https://www.uio.no/tjenester/it/ki/notebooklm/hjelp/" target="_blank" rel="noopener">UiO: hjelp for Gemini Notebook<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.googleNotebook')} target="_blank" rel="noopener">Google: Tilpass chatten i Gemini Notebook<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
+      <a href={t('link.notebookHelp')} target="_blank" rel="noopener">UiO: hjelp for Gemini Notebook<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </li>
     <li>
       <strong>Microsoft Copilot Chat:</strong> du kan lage en egen agent og beskrive oppgaven med prompten. Merk at UiO har skrudd av KI-agenter i Copilot, så dette er foreløpig ikke tilgjengelig for UiO-brukere.{" "}
-      <a href="https://support.microsoft.com/nb-no/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot" target="_blank" rel="noopener">Microsoft: Bygg din egen agent med Microsoft Copilot<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
-      <a href="https://www.uio.no/tjenester/it/aktuelt/om-it/2025/agenter.html" target="_blank" rel="noopener">UiO: om avstengingen av agenter<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.microsoftAgent')} target="_blank" rel="noopener">Microsoft: Bygg din egen agent med Microsoft Copilot<span class="sr-only"> {t('a11y.newTab')}</span></a>,{" "}
+      <a href={t('link.agentsNews')} target="_blank" rel="noopener">UiO: om avstengingen av agenter<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </li>
   </ul>
   <p>Husk å fjerne eller erstatte plassholderne i [hakeparenteser] før du lagrer, og ikke legg inn data som er over datanivået tjenesten er godkjent for.</p>

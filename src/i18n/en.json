@@ -217,5 +217,12 @@
   "extPage.uiogpt": "Assistants you subscribe to in UiO GPT.",
   "extPage.gemini": "Shared notebooks in Gemini Notebook.",
   "extPage.agents": "Agents and skills hosted in other git repositories.",
-  "extPage.agentsLabel": "Agents"
+  "extPage.agentsLabel": "Agents",
+  "link.guidelines": "https://www.uio.no/english/services/it/ai/guidelines/index.html",
+  "link.kiIntro": "https://www.uio.no/tjenester/it/kurs/alle/ki/ki-intro/",
+  "link.assistantsGuide": "https://www.uio.no/english/services/it/ai/gpt-uio/help/create-and-use-ai-assistant.html",
+  "link.notebookHelp": "https://www.uio.no/tjenester/it/ki/notebooklm/hjelp/",
+  "link.googleNotebook": "https://support.google.com/gemininotebook/answer/16179559?hl=en",
+  "link.microsoftAgent": "https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot",
+  "link.agentsNews": "https://www.uio.no/english/services/it/news/2025/agents.html"
 }

@@ -22,7 +22,7 @@ const lessons = await getLessons(lang, { includeDrafts: true });
     <section class="section" style="padding-top:2rem;">
       <h1>{t('school.h1')}</h1>
       <p class="section-lead ks-lead">
-        {t('school.lead.before')} <a href="https://www.uio.no/tjenester/it/kurs/alle/ki/ki-intro/">{t('school.lead.link')}</a>{t('school.lead.after')}
+        {t('school.lead.before')} <a href={t('link.kiIntro')}>{t('school.lead.link')}</a>{t('school.lead.after')}
       </p>
 
       <div class="ks-narrow">

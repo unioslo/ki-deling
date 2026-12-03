@@ -9,12 +9,12 @@ const t = useTranslations(lang);
   {lang === 'en' ? (
     <div>
       Choose a tool that matches the classification of the data and information you are going to process (green, yellow or red). Remove or anonymise personal data if the tool is not approved for red data.{" "}
-      <a href="https://www.uio.no/tjenester/ki/retningslinjer/index.html" target="_blank" rel="noopener">UiO's guidelines for AI (in Norwegian)<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.guidelines')} target="_blank" rel="noopener">UiO's guidelines for the use of AI<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </div>
   ) : (
     <div>
       Velg verktøy som passer til klassifiseringen av dataene og informasjonen du skal behandle (grønn, gul eller rød). Fjern eller anonymiser persondata hvis verktøyet ikke er godkjent for røde data.{" "}
-      <a href="https://www.uio.no/tjenester/ki/retningslinjer/index.html" target="_blank" rel="noopener">UiOs retningslinjer for KI<span class="sr-only"> {t('a11y.newTab')}</span></a>
+      <a href={t('link.guidelines')} target="_blank" rel="noopener">UiOs retningslinjer for KI<span class="sr-only"> {t('a11y.newTab')}</span></a>
     </div>
   )}
 </div>

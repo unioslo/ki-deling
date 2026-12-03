@@ -217,5 +217,12 @@
   "extPage.uiogpt": "Assistenter du abonnerer på i UiO GPT.",
   "extPage.gemini": "Delte notatbøker i Gemini Notebook.",
   "extPage.agents": "Agenter og skills som ligger i andre git-repoer.",
-  "extPage.agentsLabel": "Agenter"
+  "extPage.agentsLabel": "Agenter",
+  "link.guidelines": "https://www.uio.no/tjenester/ki/retningslinjer/index.html",
+  "link.kiIntro": "https://www.uio.no/tjenester/it/kurs/alle/ki/ki-intro/",
+  "link.assistantsGuide": "https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/opprette-og-bruke-ki-assistenter.html",
+  "link.notebookHelp": "https://www.uio.no/tjenester/it/ki/notebooklm/hjelp/",
+  "link.googleNotebook": "https://support.google.com/gemininotebook/answer/16179559?hl=no",
+  "link.microsoftAgent": "https://support.microsoft.com/nb-no/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot",
+  "link.agentsNews": "https://www.uio.no/tjenester/it/aktuelt/om-it/2025/agenter.html"
 }
