@@ -13,10 +13,10 @@ interface Props {
 }
 const { caption } = Astro.props;
 const modeller = [
-  { y: 42, navn: "UiO", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
-  { y: 110, navn: "NTNU", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
-  { y: 178, navn: "Azure", navnene: ["GPT"] },
-  { y: 246, navn: "Google Cloud", navnene: ["Claude"] },
+  { y: 58, navn: "UiO", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
+  { y: 126, navn: "NTNU", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
+  { y: 232, navn: "Azure", navnene: ["GPT"] },
+  { y: 300, navn: "Google Cloud", navnene: ["Claude"] },
 ].map((m) => {
   // Små brikker med modellnavn, avsluttet med «…» for å vise at det finnes flere
   let x = 612;
@@ -32,7 +32,7 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
 ---
 
 <figure class="ks-figure">
-  <svg viewBox="0 0 876 330" role="group" aria-label={tr("Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen")} xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 876 372" role="group" aria-label={tr("Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen")} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="ks-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" class="pil" />
@@ -46,7 +46,7 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
     <text x="725" y="20" text-anchor="middle" class="t t--head">{tr("Språkmodellene")}</text>
 
     {/* Venstre kolonne: sentrert vertikalt etter at assistenten flyttet inn i gpt.uio.no */}
-    <g transform="translate(0 -34)">
+    <g transform="translate(0 -15)">
     {/* KI-agent */}
     <a href={lesson("agenter")} aria-label={tr("KI-agenter")}>
       <rect x="16" y="104" width="220" height="94" rx="14" class="boks" />
@@ -75,17 +75,20 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
     </g>
 
     {/* API */}
-    <line x1="240" y1="117" x2="272" y2="117" class="linje" marker-end="url(#ks-pil)" />
+    <line x1="240" y1="136" x2="272" y2="136" class="linje" marker-end="url(#ks-pil)" />
     <a href={lesson("api")} aria-label="API">
-      <rect x="276" y="36" width="88" height="278" rx="22" class="api-boks" />
-      <g transform="translate(304 94)"><Icon name="link" size={32} /></g>
-      <text x="320" y="150" text-anchor="middle" class="t t--api">{tr("API")}</text>
-      <text x="320" y="178" text-anchor="middle" class="t t--small t--muted">{tr("avtalt måte")}</text>
-      <text x="320" y="196" text-anchor="middle" class="t t--small t--muted">{tr("å snakke")}</text>
-      <text x="320" y="214" text-anchor="middle" class="t t--small t--muted">{tr("sammen på")}</text>
+      <rect x="276" y="36" width="88" height="316" rx="22" class="api-boks" />
+      <g transform="translate(0 19)">
+        <g transform="translate(304 94)"><Icon name="link" size={32} /></g>
+        <text x="320" y="150" text-anchor="middle" class="t t--api">{tr("API")}</text>
+        <text x="320" y="178" text-anchor="middle" class="t t--small t--muted">{tr("avtalt måte")}</text>
+        <text x="320" y="196" text-anchor="middle" class="t t--small t--muted">{tr("å snakke")}</text>
+        <text x="320" y="214" text-anchor="middle" class="t t--small t--muted">{tr("sammen på")}</text>
+      </g>
     </a>
 
     {/* gpt.uio.no med KI-assistenten inni: assistentene bor i gpt.uio.no */}
+    <g transform="translate(0 19)">
     <line x1="368" y1="177" x2="394" y2="177" class="linje" marker-end="url(#ks-pil)" />
     <rect x="398" y="92" width="176" height="170" rx="14" class="boks" />
     <g transform="translate(473 100)"><Icon name="chat" size={26} /></g>
@@ -98,12 +101,16 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
       <text x="448" y="214" class="t t--bold">{tr("KI-assistent")}</text>
       <text x="448" y="232" class="t t--small">{tr("du chatter med KI")}</text>
     </a>
+    </g>
 
-    {/* Språkmodeller */}
-    <rect x="590" y="36" width="270" height="278" rx="16" class="band" />
+    {/* Språkmodeller: lokale (UiO, NTNU) og eksterne (Azure, Google Cloud) */}
+    <rect x="590" y="34" width="270" height="164" rx="16" class="band band--lokal" />
+    <text x="604" y="51" class="t t--grp">{tr("Lokale modeller")}</text>
+    <rect x="590" y="208" width="270" height="164" rx="16" class="band band--ekstern" />
+    <text x="604" y="225" class="t t--grp">{tr("Eksterne modeller")}</text>
     {modeller.map((m) => (
       <>
-        <line x1="578" y1="177" x2="598" y2={m.y + 31} class="linje" marker-end="url(#ks-pil)" />
+        <line x1="578" y1="196" x2="598" y2={m.y + 31} class="linje" marker-end="url(#ks-pil)" />
         <rect x="604" y={m.y} width="248" height="62" rx="10" class="modell" />
         <g transform={`translate(612 ${m.y + 6})`}><Icon name="brain" size={24} /></g>
         <text x="644" y={m.y + 23} class="t t--bold">{m.navn}</text>
@@ -138,12 +145,15 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
   .t--chip { font-size: 11.5px; font-weight: 600; }
   .t--accent { fill: var(--accent-dark); }
   .t--api { font-weight: 800; font-size: 26px; fill: var(--accent-dark); }
+  .t--grp { font-weight: 700; font-size: 12.5px; fill: var(--muted); letter-spacing: 0.03em; text-transform: uppercase; }
   .t--on { fill: #fff; font-weight: 700; font-size: 14px; }
 
   .boks { fill: var(--bg); stroke: var(--border-strong); stroke-width: 2; }
   .notat { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
   .modell { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
-  .band { fill: none; stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .band { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+  .band--lokal { stroke-dasharray: none; }
+  .band--ekstern { stroke-dasharray: 6 5; }
   .api-boks { fill: var(--bg); stroke: var(--border-strong); stroke-width: 3; }
   .brikke { fill: var(--accent-dark); }
   .chip { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 2; }
