@@ -97,7 +97,7 @@ Norsk (`nb`) er standardspråk og ligger på `/`. Engelsk (`en`) ligger på `/en
 - Innholdssamlinger: engelsk versjon ligger i en `en/`-undermappe ved siden av den norske (assistenter, KI-skolen, KI-veikart). Samme filnavn og `slug` som den norske.
 - Skills er ikke oversatt (SKILL.md er publisert innhold). Bare grensesnittet rundt dem er oversatt. Tittel og beskrivelse på engelsk og språkmerket (NO/EN) per skill ligger i [`src/content/skills-meta.ts`](src/content/skills-meta.ts).
 
-**Legge til en oversettelse.** Opprett den engelske filen (eller `en/`-filen) og/eller legg til nøklene i begge JSON-filene. Hvilke sider som finnes på engelsk utledes automatisk av [`i18n.ts`](src/utils/i18n.ts) (fra rutefilene og `en/`-mappene), så språkmenyen og lenkene følger med uten ekstra registrering. Sider uten engelsk versjon lenker til norsk, og «English» er deaktivert i språkmenyen.
+**Legge til en oversettelse.** Gjelder det en side med innhold (assistent, KI-skolen, KI-veikart), opprett den engelske filen i `en/`-mappen ved siden av den norske. Gjelder det knapper og etiketter, legg samme nøkkel til i både `src/i18n/nb.json` og `src/i18n/en.json`. Hvilke sider som finnes på engelsk utledes automatisk av [`i18n.ts`](src/utils/i18n.ts) (fra rutefilene og `en/`-mappene), så språkmenyen og lenkene følger med uten ekstra registrering. Sider uten engelsk versjon lenker til norsk, og «English» er deaktivert i språkmenyen.
 
 **Sjekk.** `npm run check:i18n` feiler hvis `nb.json` og `en.json` ikke har samme nøkler.
 
