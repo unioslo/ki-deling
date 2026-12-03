@@ -22,10 +22,25 @@ export function localizedPath(lang: Lang, path = ''): string {
   return lang === defaultLang ? `${base}${clean}` : `${base}${lang}/${clean}`;
 }
 
-/** Sider som finnes på engelsk (relativt til base, uten språkprefiks). Utvid ved nye oversettelser. */
-const assistantSlugs = ['brainstorming-diskutere-ideer','brukerveiledning','forbedre-eksisterende-tekst','hjelp-med-formler-i-excel','lage-presentasjon','lage-prosjektplan','lage-utkast-til-mail','motereferater-fra-lydopptak','motereferater-fra-notater','oppsummering-av-lange-dokumenter','oversette-til-fra-engelsk','programmering','sql-graphql-sporringer','tolke-darlig-formulerte-innmeldte-saker','veiledning-med-krevende-saker'];
-const skillSlugs = ['accessibility','canvas-api','deliberate-ai-use','dependency-upgrade','java-to-kotlin','klarsprak','nettskjema-api','playwright-testing','readme-review','security-review','threat-model','web-design-reviewer','workstation-security'];
-const translated = new Set<string>(['', 'ki-veikart', 'del', 'ki-skolen', 'praktisk-bruk', 'praktisk-bruk/assistent', 'praktisk-bruk/agent-skills', 'praktisk-bruk/agent-skills/kontor', 'praktisk-bruk/agent-skills/utvikling', ...skillSlugs.map((s) => `skills/${s}`), ...assistantSlugs.map((s) => `praktisk-bruk/assistent/${s}`), ...['assistenter', 'agenter', 'skills', 'api', 'mcp', 'ki-modeller'].map((s) => `ki-skolen/${s}`)]);
+/**
+ * Sider som finnes på engelsk (relativt til base, uten språkprefiks). Utledes automatisk:
+ *  - faste sider: rutefilene under src/pages/[...lang]/ (uten dynamiske [slug]-ruter)
+ *  - assistenter og KI-skolen: filene i en/-undermappene til innholdssamlingene
+ *  - skills: ett sidebilde per skill-mappe (grensesnittet er oversatt, selve skillen er det ikke)
+ */
+const slugs = (files: Record<string, unknown>, re: RegExp) =>
+  Object.keys(files).map((f) => f.match(re)?.[1]).filter((x): x is string => x !== undefined);
+const routeFiles = import.meta.glob('../pages/**/*.astro');
+const staticPages = slugs(routeFiles, /\/pages\/\[\.\.\.lang\]\/(?!.*\[)(.*?)(?:\/?index)?\.astro$/);
+const assistantSlugs = slugs(import.meta.glob('../content/assistent/en/*.md'), /\/([^/]+)\.md$/);
+const schoolSlugs = slugs(import.meta.glob('../content/ki-skolen/en/*.mdx'), /\/([^/]+)\.mdx$/);
+const skillSlugs = slugs(import.meta.glob('../../skills/*/SKILL.md'), /\/skills\/([^/]+)\/SKILL\.md$/);
+const translated = new Set<string>([
+  ...staticPages,
+  ...assistantSlugs.map((s) => `praktisk-bruk/assistent/${s}`),
+  ...schoolSlugs.map((s) => `ki-skolen/${s}`),
+  ...skillSlugs.map((s) => `skills/${s}`),
+]);
 const norm = (path: string) => path.replace(/^\/|\/$/g, '');
 export function hasTranslation(path: string): boolean {
   return translated.has(norm(path));
