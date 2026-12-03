@@ -1,6 +1,6 @@
 # UiOs KI-hub for deling og læring - PoC
 
-Astro-nettsted med assistenter (prompter), agent-skills, eksterne eksempler, KI-skolen og veikart for KI-strategi. Nettstedet er helt statisk (`output: 'static'`) og publiseres til GitHub Pages under `/ki-deling`.
+Astro-nettsted med assistenter (prompter), agent-skills, eksterne eksempler, KI-skolen og KI-veikart. Nettstedet er helt statisk (`output: 'static'`) og publiseres til GitHub Pages under `/ki-deling`.
 
 ```sh
 npm install
@@ -20,7 +20,7 @@ Alt innhold ligger som Markdown/MDX-filer og leses inn som [content collections]
 | Agent-skills | `skills/<navn>/SKILL.md` (mappenavn = `name`, kebab-case, under 500 linjer) | `/skills`, `/praktisk-bruk/agent-skills` |
 | Oppsettsveiledninger til skills | `src/content/guides/<skill>.md` (samme `slug` som skillen) | Skill-siden |
 | KI-skolen | `src/content/ki-skolen/*.mdx` | `/ki-skolen` |
-| KI-strategi (veikart og workshop) | `src/content/ki-strategi*.mdx`, `src/content/ki-strategi-workshop/`, `ki-strategi-steps.ts` | `/ki-strategi` |
+| KI-veikart (veikart og workshop) | `src/content/ki-veikart*.mdx`, `src/content/ki-veikart-workshop/`, `ki-veikart-steps.ts` | `/ki-veikart` |
 | Nedlastbare filer | `public/downloads/` | Direkte lenke |
 
 ### Legge til en assistent

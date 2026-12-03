@@ -1,10 +1,10 @@
 /**
  * Bygger workshop-presentasjoner (.pptx) fra data i
- * src/content/ki-strategi-workshop/*.md. Her ligger bare design og layout.
+ * src/content/ki-veikart-workshop/*.md. Her ligger bare design og layout.
  */
 import pptxgen from "pptxgenjs";
-import { steps } from "../content/ki-strategi-steps.ts";
-import { combinedDeck } from "../content/ki-strategi-workshop.ts";
+import { steps } from "../content/ki-veikart-steps.ts";
+import { combinedDeck } from "../content/ki-veikart-workshop.ts";
 import { getWorkshopSlides, type Slide } from "./workshop-parse.ts";
 
 const C = {
@@ -39,7 +39,7 @@ function createDeck(title: string): Pptx {
         { rect: { x: 0, y: 0, w: W, h: 0.18, fill: { color: C.blue } } },
         {
           text: {
-            text: `Veikart for egen KI-strategi · Steg ${idx + 1}: ${st.title}`,
+            text: `KI-veikart for egen enhet · Steg ${idx + 1}: ${st.title}`,
             options: { x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 11, color: C.muted, fontFace: FONT },
           },
         },
@@ -69,7 +69,7 @@ function titleSlide(pptx: Pptx, i: number) {
   });
   s.addText(steps[i].title, { x: 0.8, y: 2.2, w: 11.5, h: 1.3, fontSize: 54, bold: true, color: C.white, fontFace: FONT });
   s.addText(steps[i].subtitle, { x: 0.8, y: 3.6, w: 11.5, h: 0.8, fontSize: 26, color: C.white, fontFace: FONT });
-  s.addText("Veikart for egen KI-strategi · UiOs KI-hub for deling og læring", {
+  s.addText("KI-veikart for egen enhet · UiOs KI-hub for deling og læring", {
     x: 0.8, y: 6.6, w: 11.5, h: 0.4, fontSize: 14, color: "BFDBFE", fontFace: FONT,
   });
 }

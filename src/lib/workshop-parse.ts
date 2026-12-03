@@ -1,6 +1,6 @@
 /**
  * Leser workshop-slides fra markdown-filer i
- * src/content/ki-strategi-workshop/<steg-id>.md
+ * src/content/ki-veikart-workshop/<steg-id>.md
  *
  * Format:
  *   ## Tittel                  → ny slide (punktliste, eller nummerert hvis listen er nummerert)
@@ -96,7 +96,7 @@ export function parseWorkshopMarkdown(md: string, source = "markdown"): Slide[] 
 }
 
 // Én markdown-fil per steg, navngitt etter steg-id (f.eks. steg-1.md)
-const files = import.meta.glob("../content/ki-strategi-workshop/*.md", {
+const files = import.meta.glob("../content/ki-veikart-workshop/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -104,6 +104,6 @@ const files = import.meta.glob("../content/ki-strategi-workshop/*.md", {
 
 export function getWorkshopSlides(stepId: string): Slide[] {
   const key = Object.keys(files).find((k) => k.endsWith(`/${stepId}.md`));
-  if (!key) throw new Error(`Mangler workshop-fil for ${stepId}: src/content/ki-strategi-workshop/${stepId}.md`);
+  if (!key) throw new Error(`Mangler workshop-fil for ${stepId}: src/content/ki-veikart-workshop/${stepId}.md`);
   return parseWorkshopMarkdown(files[key], key);
 }

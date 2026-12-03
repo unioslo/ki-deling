@@ -19,7 +19,7 @@ const SCAN_DIRS = ["skills", "src/content"];
 const TEXT_EXT = new Set([".md", ".mdx", ".txt", ".json", ".yaml", ".yml", ".sh", ".py", ".js", ".mjs", ".cjs", ".ts"]);
 const SCRIPT_EXT = new Set([".sh", ".py", ".js", ".mjs", ".cjs", ".ts"]);
 // Collections owned by maintainers (may use MDX imports/components).
-const MAINTAINER_DIRS = ["src/content/ki-skolen", "src/content/ki-strategi"];
+const MAINTAINER_DIRS = ["src/content/ki-skolen", "src/content/ki-veikart"];
 
 const allowPath = path.join(root, "scripts", "content-check-allow.json");
 const allow = fs.existsSync(allowPath) ? JSON.parse(fs.readFileSync(allowPath, "utf8")) : {};

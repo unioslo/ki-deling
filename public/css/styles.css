@@ -1,7 +1,7 @@
 /* ============================================================================
  * styles.css  –  Felles stilark for KI-kompetanseportalen
  * Organisert i seksjoner: Tokens · Base · Layout · Header/Nav · Komponenter
- *   · Forside · Praktisk bruk · Verktøy · KI-strategi · Retningslinjer · Modal
+ *   · Forside · Praktisk bruk · Verktøy · KI-veikart · Retningslinjer · Modal
  * ========================================================================== */
 
 /* ---------------------------------------------------------------- Tokens -- */
@@ -685,7 +685,7 @@ a.nav-card:hover {
   font-weight: 700; color: var(--muted); margin-top: 0.7rem;
 }
 
-/* ====================================================== KI-STRATEGI ==== */
+/* ====================================================== KI-VEIKART ==== */
 .prose { max-width: 75ch; }
 .prose p { margin-bottom: 1rem; color: var(--ink-soft); }
 .prose ul { margin: 0 0 1rem 1.25rem; color: var(--ink-soft); }

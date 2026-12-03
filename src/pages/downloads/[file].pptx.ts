@@ -1,9 +1,9 @@
 import type { APIRoute, GetStaticPaths } from "astro";
-import { workshopFiles } from "../../content/ki-strategi-workshop.ts";
+import { workshopFiles } from "../../content/ki-veikart-workshop.ts";
 import { buildWorkshopPptx } from "../../lib/workshop-pptx.ts";
 
 // Genererer workshop-presentasjonene (.pptx) ved bygging, fra
-// src/content/ki-strategi-workshop.ts.
+// src/content/ki-veikart-workshop.ts.
 export const getStaticPaths = (() =>
   workshopFiles.map((f) => ({
     params: { file: f.file.replace(/\.pptx$/, "") },
