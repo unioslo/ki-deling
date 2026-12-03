@@ -45,7 +45,7 @@
   "school.readMore": "Les mer →",
   "school.overview.title": "Se hvordan alt henger sammen",
   "school.overview.subtitle": "Oversiktsfigur",
-  "school.overview.caption": "Du bruker en assistent eller en agent. Begge snakker med språkmodellene gjennom et API og gpt.uio.no. Agenten kan i tillegg få oppskrifter (skills) og kobles til verktøy og data via MCP. Klikk på en boks for å lese mer.",
+  "school.overview.caption": "Du bruker en assistent eller en agent. Assistenten ligger i gpt.uio.no, porten til språkmodellene. Agenten snakker med språkmodellene gjennom et API og gpt.uio.no. Agenten kan i tillegg få oppskrifter (skills) og kobles til verktøy og data via MCP. Klikk på en boks for å lese mer.",
   "school.back": "← Tilbake til KI-skolen",
   "practical.title": "Praktisk bruk av KI i arbeidshverdagen",
   "practical.lead": "Her samler vi KI-assistenter og agent-skills som du kan ta i bruk i praksis.",

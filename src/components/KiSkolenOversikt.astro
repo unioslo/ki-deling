@@ -45,14 +45,8 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
     <text x="485" y="20" text-anchor="middle" class="t t--head">{tr("Porten")}</text>
     <text x="725" y="20" text-anchor="middle" class="t t--head">{tr("Språkmodellene")}</text>
 
-    {/* KI-assistent */}
-    <a href={lesson("assistenter")} aria-label={tr("KI-assistenter")}>
-      <rect x="16" y="36" width="220" height="56" rx="14" class="boks" />
-      <g transform="translate(28 49)"><Icon name="teacher" size={30} /></g>
-      <text x="68" y="60" class="t t--bold">{tr("KI-assistent")}</text>
-      <text x="68" y="78" class="t t--small">{tr("du chatter med KI")}</text>
-    </a>
-
+    {/* Venstre kolonne: sentrert vertikalt etter at assistenten flyttet inn i gpt.uio.no */}
+    <g transform="translate(0 -34)">
     {/* KI-agent */}
     <a href={lesson("agenter")} aria-label={tr("KI-agenter")}>
       <rect x="16" y="104" width="220" height="94" rx="14" class="boks" />
@@ -78,10 +72,10 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
     <g transform="translate(28 271)"><Icon name="wrench" size={30} /></g>
     <text x="68" y="282" class="t t--bold">{tr("Verktøy og data")}</text>
     <text x="68" y="300" class="t t--small">{tr("FS, Nettskjema, Canvas")}</text>
+    </g>
 
     {/* API */}
-    <line x1="240" y1="64" x2="272" y2="64" class="linje" marker-end="url(#ks-pil)" />
-    <line x1="240" y1="151" x2="272" y2="151" class="linje" marker-end="url(#ks-pil)" />
+    <line x1="240" y1="117" x2="272" y2="117" class="linje" marker-end="url(#ks-pil)" />
     <a href={lesson("api")} aria-label="API">
       <rect x="276" y="36" width="88" height="278" rx="22" class="api-boks" />
       <g transform="translate(304 94)"><Icon name="link" size={32} /></g>
@@ -91,19 +85,25 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
       <text x="320" y="214" text-anchor="middle" class="t t--small t--muted">{tr("sammen på")}</text>
     </a>
 
-    {/* gpt.uio.no */}
-    <line x1="368" y1="175" x2="416" y2="175" class="linje" marker-end="url(#ks-pil)" />
-    <rect x="420" y="120" width="130" height="110" rx="14" class="boks" />
-    <g transform="translate(470 129)"><Icon name="chat" size={30} /></g>
-    <text x="485" y="184" text-anchor="middle" class="t t--bold">{tr("gpt.uio.no")}</text>
-    <text x="485" y="203" text-anchor="middle" class="t t--small">{tr("porten til")}</text>
-    <text x="485" y="218" text-anchor="middle" class="t t--small">{tr("språkmodellene")}</text>
+    {/* gpt.uio.no med KI-assistenten inni: assistentene bor i gpt.uio.no */}
+    <line x1="368" y1="177" x2="394" y2="177" class="linje" marker-end="url(#ks-pil)" />
+    <rect x="398" y="92" width="176" height="170" rx="14" class="boks" />
+    <g transform="translate(473 100)"><Icon name="chat" size={26} /></g>
+    <text x="486" y="146" text-anchor="middle" class="t t--bold">{tr("gpt.uio.no")}</text>
+    <text x="486" y="162" text-anchor="middle" class="t t--small">{tr("porten til")}</text>
+    <text x="486" y="176" text-anchor="middle" class="t t--small">{tr("språkmodellene")}</text>
+    <a href={lesson("assistenter")} aria-label={tr("KI-assistenter")}>
+      <rect x="408" y="190" width="158" height="60" rx="10" class="notat" />
+      <g transform="translate(416 198)"><Icon name="teacher" size={26} /></g>
+      <text x="448" y="214" class="t t--bold">{tr("KI-assistent")}</text>
+      <text x="448" y="232" class="t t--small">{tr("du chatter med KI")}</text>
+    </a>
 
     {/* Språkmodeller */}
     <rect x="590" y="36" width="270" height="278" rx="16" class="band" />
     {modeller.map((m) => (
       <>
-        <line x1="554" y1="175" x2="598" y2={m.y + 31} class="linje" marker-end="url(#ks-pil)" />
+        <line x1="578" y1="177" x2="598" y2={m.y + 31} class="linje" marker-end="url(#ks-pil)" />
         <rect x="604" y={m.y} width="248" height="62" rx="10" class="modell" />
         <g transform={`translate(612 ${m.y + 6})`}><Icon name="brain" size={24} /></g>
         <text x="644" y={m.y + 23} class="t t--bold">{m.navn}</text>
@@ -153,7 +153,7 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
   .pil { fill: var(--border-strong); }
 
   a { cursor: pointer; }
-  a:hover .boks, a:hover .api-boks, a:hover .chip { fill: var(--surface-2); }
+  a:hover .boks, a:hover .api-boks, a:hover .chip, a:hover .notat { fill: var(--surface-2); }
   a:focus-visible { outline: none; }
   a:focus-visible rect { stroke-width: 4; }
 

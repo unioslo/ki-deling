@@ -45,7 +45,7 @@
   "school.readMore": "Read more →",
   "school.overview.title": "See how it all fits together",
   "school.overview.subtitle": "Overview figure",
-  "school.overview.caption": "You use an assistant or an agent. Both talk to the language models through an API and gpt.uio.no. The agent can also get recipes (skills) and be connected to tools and data via MCP. Click a box to read more.",
+  "school.overview.caption": "You use an assistant or an agent. The assistant lives inside gpt.uio.no, the gateway to the language models. The agent talks to the language models through an API and gpt.uio.no. The agent can also get recipes (skills) and be connected to tools and data via MCP. Click a box to read more.",
   "school.back": "← Back to the AI School",
   "practical.title": "Practical use of AI in your daily work",
   "practical.lead": "Here we collect AI assistants and agent skills that you can start using in practice.",
