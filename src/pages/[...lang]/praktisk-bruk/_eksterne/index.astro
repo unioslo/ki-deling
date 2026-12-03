@@ -1,36 +1,37 @@
 ---
-import Layout from "../../../layouts/Layout.astro";
-import Breadcrumb from "../../../components/Breadcrumb.astro";
-import ExternalCards from "../../../components/ExternalCards.astro";
+import { allLangPaths } from "../../../../utils/routes.ts";
+export const getStaticPaths = allLangPaths;
+import Layout from "../../../../layouts/Layout.astro";
+import Breadcrumb from "../../../../components/Breadcrumb.astro";
+import ExternalCards from "../../../../components/ExternalCards.astro";
 import { getCollection } from "astro:content";
-import { base } from "../../../utils/base.ts";
+import { getLang, useSection, localizedPath } from "../../../../utils/i18n.ts";
 
+const lang = getLang(Astro.currentLocale);
+const L = useSection(lang, "extPage");
 const all = await getCollection("eksterne");
 const categories = [
-  { id: "uio-gpt", label: "UiO GPT", lead: "Assistenter du abonnerer på i UiO GPT." },
-  { id: "gemini-notebook", label: "Gemini Notebook", lead: "Delte notatbøker i Gemini Notebook." },
-  { id: "agenter", label: "Agenter", lead: "Agenter og skills som ligger i andre git-repoer." },
+  { id: "uio-gpt", label: "UiO GPT", lead: L.uiogpt },
+  { id: "gemini-notebook", label: "Gemini Notebook", lead: L.gemini },
+  { id: "agenter", label: L.agentsLabel, lead: L.agents },
 ] as const;
 const count = (id: string) => all.filter((i) => i.data.category === id).length;
 ---
 
-<Layout title="Andre steder">
+<Layout title={L.title}>
   <main class="container">
     <Breadcrumb crumbs={[
-      { label: 'Forside', href: base },
-      { label: 'Praktisk bruk', href: `${base}praktisk-bruk` },
-      { label: 'Andre steder' },
+      { label: lang === 'en' ? 'Home' : 'Forside', href: localizedPath(lang) },
+      { label: lang === 'en' ? 'Practical use' : 'Praktisk bruk', href: localizedPath(lang, 'praktisk-bruk') },
+      { label: L.title },
     ]} />
 
     <section class="section" style="padding-top:2rem;">
-      <h1>Andre steder</h1>
-      <p class="section-lead">
-        Noen assistenter og agenter ligger i UiO GPT, Gemini Notebook eller i andre repoer og
-        vedlikeholdes der. Klikk på en rad for å se hvordan du får tak i den.
-      </p>
+      <h1>{L.title}</h1>
+      <p class="section-lead">{L.lead}</p>
 
-      <div class="cat-filter" role="group" aria-label="Filtrer etter plattform">
-        <button type="button" class="cat-chip" data-cat="all" aria-pressed="true">Alle ({all.length})</button>
+      <div class="cat-filter" role="group" aria-label={L.filter}>
+        <button type="button" class="cat-chip" data-cat="all" aria-pressed="true">{L.all} ({all.length})</button>
         {categories.map((c) => (
           <button type="button" class="cat-chip" data-cat={c.id} aria-pressed="false">{c.label} ({count(c.id)})</button>
         ))}
@@ -42,7 +43,7 @@ const count = (id: string) => all.filter((i) => i.data.category === id).length;
           <p class="cat-section__lead">{c.lead}</p>
           {count(c.id) > 0
             ? <ExternalCards category={c.id} />
-            : <p class="cat-section__lead">Ingen oppføringer ennå.</p>}
+            : <p class="cat-section__lead">{L.empty}</p>}
         </section>
       ))}
     </section>

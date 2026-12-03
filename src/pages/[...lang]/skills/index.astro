@@ -1,9 +1,16 @@
 ---
+import { allLangPaths } from "../../../utils/routes.ts";
+export const getStaticPaths = allLangPaths;
 import { getCollection, render } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
-import { base } from "../../utils/base.ts";
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import { base } from "../../../utils/base.ts";
+import { getLang, useSection, localizedPath, pageHref } from "../../../utils/i18n.ts";
+import { skillMeta } from "../../../content/skills-meta.ts";
 
+const lang = getLang(Astro.currentLocale);
+const L = useSection(lang, "skillsIndex");
+const home = localizedPath(lang);
 const skills = await getCollection("skills");
 const rendered = await Promise.all(
   skills.map(async (item) => {
@@ -12,36 +19,35 @@ const rendered = await Promise.all(
   })
 );
 ---
-<Layout title="Agent Skills">
+<Layout title={L.title}>
   <main class="container">
     <Breadcrumb crumbs={[
-      { label: 'Forside', href: base },
-      { label: 'Agent Skills' },
+      { label: lang === 'en' ? 'Home' : 'Forside', href: home },
+      { label: L.title },
     ]} />
 
     <section class="section" style="padding-top:2rem;">
-      <h1>Agent Skills</h1>
+      <h1>{L.title}</h1>
       <p class="section-lead">
-        Alle skills i dette repositoriet, pakket og registrert etter{" "}
-        <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills Open Standard</a>.
-        AI-agenter kan oppdage dem automatisk via
-        <code>/.well-known/agent-skills/index.json</code> — klikk på en skill for metadata,
-        filtre og installasjonskommandoer.
+        {L.lead1}{" "}
+        <a href="https://agentskills.io" target="_blank" rel="noopener">{L.standard}</a>.
+        {L.lead2}
+        <code>/.well-known/agent-skills/index.json</code> {L.lead3}
       </p>
 
       <div class="skills-grid">
         {rendered.map(({ item }) => {
           const d = item.data;
           return (
-            <a class="skill-card" href={`${base}skills/${d.slug}`}>
+            <a class="skill-card" href={pageHref(lang, `skills/${d.slug}`)}>
               <div class="skill-card__badges">
                 {d.license && <span class="badge badge--platform">{d.license}</span>}
                 <span class="badge badge--technical">SKILL.md</span>
               </div>
               <h3>{d.name}</h3>
-              <p class="skill-card__desc">{d.description}</p>
+              <p class="skill-card__desc">{(lang === "en" && skillMeta[d.slug]?.en?.description) || d.description}</p>
               <div class="skill-card__meta">
-                <div><strong>Installér:</strong> <code>npx skills add unioslo/ki-deling-it-avdelingen --skill {d.slug}</code></div>
+                <div><strong>{L.install}</strong> <code>npx skills add unioslo/ki-deling-it-avdelingen --skill {d.slug}</code></div>
               </div>
             </a>
           );

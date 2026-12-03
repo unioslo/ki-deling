@@ -31,7 +31,7 @@ export function localizedPath(lang: Lang, path = ''): string {
 const slugs = (files: Record<string, unknown>, re: RegExp) =>
   Object.keys(files).map((f) => f.match(re)?.[1]).filter((x): x is string => x !== undefined);
 const routeFiles = import.meta.glob('../pages/**/*.astro');
-const staticPages = slugs(routeFiles, /\/pages\/\[\.\.\.lang\]\/(?!.*\[)(.*?)(?:\/?index)?\.astro$/);
+const staticPages = slugs(routeFiles, /\/pages\/\[\.\.\.lang\]\/(?!.*[\[_])(.*?)(?:\/?index)?\.astro$/);
 const assistantSlugs = slugs(import.meta.glob('../content/assistent/en/*.md'), /\/([^/]+)\.md$/);
 const schoolSlugs = slugs(import.meta.glob('../content/ki-skolen/en/*.mdx'), /\/([^/]+)\.mdx$/);
 const skillSlugs = slugs(import.meta.glob('../../skills/*/SKILL.md'), /\/skills\/([^/]+)\/SKILL\.md$/);

@@ -202,5 +202,20 @@
   "skillsCat.kontor.cross": "Developer agent skills",
   "skillsCat.kontor.crumb": "Office and learning",
   "skillsCat.kontor.pageTitle": "Agent skills – Office and learning",
-  "skillsCat.external": "Skills hosted elsewhere"
+  "skillsCat.external": "Skills hosted elsewhere",
+  "skillsIndex.title": "Agent Skills",
+  "skillsIndex.lead1": "All skills in this repository, packaged and registered according to the",
+  "skillsIndex.standard": "Agent Skills Open Standard",
+  "skillsIndex.lead2": "AI agents can discover them automatically via",
+  "skillsIndex.lead3": "— click a skill for metadata, filters and install commands.",
+  "skillsIndex.install": "Install:",
+  "extPage.title": "Elsewhere",
+  "extPage.lead": "Some assistants and agents live in UiO GPT, Gemini Notebook or other repositories and are maintained there. Click a row to see how to get it.",
+  "extPage.filter": "Filter by platform",
+  "extPage.all": "All",
+  "extPage.empty": "No entries yet.",
+  "extPage.uiogpt": "Assistants you subscribe to in UiO GPT.",
+  "extPage.gemini": "Shared notebooks in Gemini Notebook.",
+  "extPage.agents": "Agents and skills hosted in other git repositories.",
+  "extPage.agentsLabel": "Agents"
 }

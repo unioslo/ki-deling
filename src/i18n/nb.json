@@ -202,5 +202,20 @@
   "skillsCat.kontor.cross": "Utvikler Agent-skills",
   "skillsCat.kontor.crumb": "Kontor og læring",
   "skillsCat.kontor.pageTitle": "Agent-skills – Kontor og læring",
-  "skillsCat.external": "Skills som ligger et annet sted"
+  "skillsCat.external": "Skills som ligger et annet sted",
+  "skillsIndex.title": "Agent Skills",
+  "skillsIndex.lead1": "Alle skills i dette repositoriet, pakket og registrert etter",
+  "skillsIndex.standard": "Agent Skills Open Standard",
+  "skillsIndex.lead2": "AI-agenter kan oppdage dem automatisk via",
+  "skillsIndex.lead3": "— klikk på en skill for metadata, filtre og installasjonskommandoer.",
+  "skillsIndex.install": "Installér:",
+  "extPage.title": "Andre steder",
+  "extPage.lead": "Noen assistenter og agenter ligger i UiO GPT, Gemini Notebook eller i andre repoer og vedlikeholdes der. Klikk på en rad for å se hvordan du får tak i den.",
+  "extPage.filter": "Filtrer etter plattform",
+  "extPage.all": "Alle",
+  "extPage.empty": "Ingen oppføringer ennå.",
+  "extPage.uiogpt": "Assistenter du abonnerer på i UiO GPT.",
+  "extPage.gemini": "Delte notatbøker i Gemini Notebook.",
+  "extPage.agents": "Agenter og skills som ligger i andre git-repoer.",
+  "extPage.agentsLabel": "Agenter"
 }
