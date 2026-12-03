@@ -32,6 +32,12 @@ jobs:
       - name: Check submitted content (hidden text, risky scripts, links)
         run: npm run check:content
 
+      - name: Check translations (key parity)
+        run: npm run check:i18n
+
+      - name: Type check
+        run: npm run check:types
+
       - name: Build site
         run: npm run build
 

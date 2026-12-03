@@ -20,6 +20,6 @@ export const combinedDeck = {
 
 /** Alle filer som skal genereres: én per steg + den samlede */
 export const workshopFiles = [
-  ...steps.map((s, i) => ({ file: s.pptx, stepIndexes: [i], title: `Steg ${i + 1}: ${s.title}` })),
+  ...steps.map((s, i) => ({ file: s.pptx, stepIndexes: [i], title: `Steg ${i + 1}: ${s.title}`, combined: false as boolean })),
   { file: combinedDeck.file, stepIndexes: steps.map((_, i) => i), title: `${combinedDeck.title}: alle steg`, combined: true },
 ];

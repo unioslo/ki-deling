@@ -22,7 +22,7 @@ const items = await Promise.all(
 );
 
 const allDomains = [...new Set(items.map(i => i.item.data.domain))].sort();
-const allWorkAreas = ['development', 'office', 'learning', 'automation'].filter(
+const allWorkAreas = (['development', 'office', 'learning', 'automation'] as const).filter(
   wa => items.some(i => (i.item.data.workArea || []).includes(wa))
 );
 const tagCounts: Record<string, number> = {};

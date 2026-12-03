@@ -56,10 +56,10 @@ const data = item.data;
 
     // Forklar hvordan prompt-eksempelet brukes
     document.querySelectorAll('#detail-content h2').forEach((h) => {
-      if (!h.textContent.trim().toLowerCase().startsWith('prompt')) return;
+      if (!h.textContent?.trim().toLowerCase().startsWith('prompt')) return;
       const hint = document.createElement('p');
       hint.className = 'prompt-hint';
-      hint.textContent = document.getElementById('detail-content').dataset.promptHint;
+      hint.textContent = document.getElementById('detail-content')?.dataset.promptHint ?? '';
       h.insertAdjacentElement('afterend', hint);
     });
   </script>

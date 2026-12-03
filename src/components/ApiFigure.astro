@@ -3,7 +3,7 @@ import { getLang } from '../utils/i18n.ts';
 import { figureText } from '../i18n/figures.ts';
 const tr = figureText(getLang(Astro.currentLocale));
 // Figurer til KI-skolen: API mellom en agent-app på en laptop og en språkmodell på gpt.uio.no.
-// Bruker bare CSS-variabler fra styles.css, så figurene følger lys/mørk modus.
+// Bruker bare CSS-variabler fra site.css, så figurene følger lys/mørk modus.
 interface Props {
   variant: "oversikt" | "forløp" | "veier";
   caption?: string;

@@ -1,5 +1,6 @@
 ---
 import { base } from "../utils/base.ts";
+import "../styles/site.css";
 import "../styles/global.css";
 import { getLang, useTranslations, stripLocale, localizedPath, pageHref, hasTranslation } from "../utils/i18n.ts";
 import { languages, type Lang } from "../i18n/ui.ts";
@@ -41,10 +42,9 @@ const isActive = (path: string) =>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- UiOs grafiske profil for applikasjoner. Global-filen kommer først, så nettstedets egen CSS kan overstyre. -->
   <link rel="stylesheet" href={`${base}uio-app/style/uio-app-global.css`} />
-  <link rel="stylesheet" href={`${base}css/styles.css`} />
   <link rel="stylesheet" href={`${base}uio-app/style/uio-app-header.css`} />
   <link rel="stylesheet" href={`${base}uio-app/style/uio-app-footer.css`} />
-  <link rel="stylesheet" href={`${base}uio-app/style/uio-app-site.css`} />
+  <link rel="stylesheet" href={`${base}uio-app/style/uio-app-main.css`} />
   <link rel="agent-skills" type="application/json" href={`${base}.well-known/agent-skills/index.json`} />
 </head>
 <body>

@@ -1,7 +1,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Core palette – verdiene settes i public/css/styles.css (lys og mørk) */
+  /* Core palette – verdiene settes i src/styles/site.css (lys og mørk) */
   --background: var(--bg);
   --foreground: var(--ink);
   --border: var(--line);

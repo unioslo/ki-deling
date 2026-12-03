@@ -67,9 +67,9 @@ Hver fil i [`src/pages/`](src/pages/) blir en rute ([file-based routing](https:/
 [Komponenter](https://docs.astro.build/en/basics/astro-components/) i [`src/components/`](src/components/) er små gjenbrukbare biter, som `Callout`, `Accordion`, `Breadcrumb`, `Icon` (inline SVG-ikoner) og `ExternalCards` (kort for eksterne eksempler). MDX-filer i KI-skolen kan importere dem direkte, se [MDX i Astro](https://docs.astro.build/en/guides/integrations-guide/mdx/).
 
 ### Stil
-- [`public/css/styles.css`](public/css/styles.css): hovedstilarket med farger, typografi, kort og mørk modus. Lastes med `<link>` i `Layout.astro`. Filer i `public/` [kopieres uendret](https://docs.astro.build/en/basics/project-structure/#public).
+- [`src/styles/site.css`](src/styles/site.css): hovedstilarket med farger, typografi, kort og mørk modus. Lastes med `<link>` i `Layout.astro`. Filer i `public/` [kopieres uendret](https://docs.astro.build/en/basics/project-structure/#public).
 - [`src/styles/global.css`](src/styles/global.css) og [`src/styles/content-filter.css`](src/styles/content-filter.css): importeres i layout og bygges av Vite, se [styling i Astro](https://docs.astro.build/en/guides/styling/).
-- Farger og tema er CSS-variabler øverst i `styles.css`. Endre dem der, ikke i enkeltkomponenter, så mørk modus følger med.
+- Farger og tema er CSS-variabler øverst i `site.css`. Endre dem der, ikke i enkeltkomponenter, så mørk modus følger med.
 - Etiketter og fargeklasser for merker (domene, nivå, arbeidsområde) ligger i [`src/utils/labels.ts`](src/utils/labels.ts).
 
 ### Klientside-script
