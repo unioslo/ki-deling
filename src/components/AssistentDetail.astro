@@ -1,0 +1,66 @@
+---
+import { render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import AssistantInstructionTip from "./AssistantInstructionTip.astro";
+import DataLevelNotice from "./DataLevelNotice.astro";
+import { getLang, useTranslations, localizedPath, pageHref } from "../utils/i18n.ts";
+
+const { item } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const indexHref = pageHref(lang, 'praktisk-bruk/assistent');
+const { Content } = await render(item);
+const data = item.data;
+---
+
+<Layout title={data.title}>
+  <main class="container">
+    <Breadcrumb crumbs={[
+      { label: t('home.title'), href: localizedPath(lang) },
+      { label: t('nav.practical'), href: pageHref(lang, 'praktisk-bruk') },
+      { label: t('assist.pageTitle'), href: indexHref },
+      { label: data.title },
+    ]} />
+
+    <section class="section" style="padding-top:2rem;">
+      <div class="back-sticky"><a href={indexHref} class="btn btn--ghost back-sticky__btn">{t('assist.back')}</a></div>
+      <div class="detail-hero">
+        <h1 style="font-size:2.56rem;font-weight:800;">{data.title}</h1>
+        <div class="detail-meta-grid">
+          <div class="detail-meta-item">
+            <span class="field-label">{t('assist.type')}</span>
+            <span class="detail-meta-value">{data.category}</span>
+          </div>
+          <div class="detail-meta-item">
+            <span class="field-label">{t('assist.tools')}</span>
+            <span class="detail-meta-value">{(data.applications || []).join(', ') || '-'}</span>
+          </div>
+        </div>
+      </div>
+
+      <DataLevelNotice />
+
+      <div class="detail-content" id="detail-content" data-prompt-hint={t('assist.promptHint')}>
+        <Content />
+        <AssistantInstructionTip />
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    import { addCopyButtons } from '../scripts/prompt-copy.js';
+    addCopyButtons(document.getElementById('detail-content'));
+
+    // Forklar hvordan prompt-eksempelet brukes
+    document.querySelectorAll('#detail-content h2').forEach((h) => {
+      if (!h.textContent.trim().toLowerCase().startsWith('prompt')) return;
+      const hint = document.createElement('p');
+      hint.className = 'prompt-hint';
+      hint.textContent = document.getElementById('detail-content').dataset.promptHint;
+      h.insertAdjacentElement('afterend', hint);
+    });
+  </script>
+</Layout>

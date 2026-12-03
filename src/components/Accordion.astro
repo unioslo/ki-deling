@@ -1,4 +1,6 @@
 ---
+import { getLang, useTranslations } from '../utils/i18n.ts';
+
 interface Props {
   title: string;
   subtitle?: string;
@@ -14,12 +16,14 @@ interface Props {
   open?: boolean;
 }
 
-const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabel = "Workshop-presentasjon (.pptx)", open = false } = Astro.props;
+const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabel, open = false } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
+const dlLabel = downloadLabel ?? t('ui.workshopDownload');
 ---
 
 <details class:list={["accordion", { "accordion--step": step }]} id={id} open={open}>
   <summary>
-    {step && <span class="accordion__num"><span class="sr-only">Steg </span>{step}</span>}
+    {step && <span class="accordion__num"><span class="sr-only">{t('ui.step')}</span>{step}</span>}
     <span class="accordion__title">
       <span class="accordion__title-main">{title}</span>
       {subtitle && <span class="accordion__title-sub">{subtitle}</span>}
@@ -29,14 +33,14 @@ const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabe
   <div class="accordion-content">
     {downloadHref && (
       <p class="accordion__download">
-        <a class="btn btn--ghost" href={downloadHref} download>⬇ {downloadLabel}</a>
+        <a class="btn btn--ghost" href={downloadHref} download>⬇ {dlLabel}</a>
       </p>
     )}
     <slot />
     {nextId && (
       <p class="accordion__next">
         <button type="button" class="btn btn--primary" data-next-step={nextId}>
-          Neste steg{nextTitle ? `: ${nextTitle}` : ""} →
+          {t('ui.nextStep')}{nextTitle ? `: ${nextTitle}` : ""} →
         </button>
       </p>
     )}

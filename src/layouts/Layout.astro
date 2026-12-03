@@ -1,20 +1,41 @@
 ---
 import { base } from "../utils/base.ts";
 import "../styles/global.css";
+import { getLang, useTranslations, stripLocale, localizedPath, pageHref, hasTranslation } from "../utils/i18n.ts";
+import { languages, type Lang } from "../i18n/ui.ts";
 
 interface Props {
   title?: string;
 }
 const { title } = Astro.props;
-const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deling og læring';
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const pageTitle = title ? `${title} · ${t('site.titleSuffix')}` : t('site.name');
+const rest = stripLocale(Astro.url.pathname);
+const otherLang: Lang = lang === 'nb' ? 'en' : 'nb';
+const site = Astro.site ? Astro.site.origin : '';
+const altUrl = (l: Lang) => `${site}${localizedPath(l, rest)}`;
+const home = localizedPath(lang);
+const navItems = [
+  { path: '', label: t('nav.home') },
+  { path: 'praktisk-bruk', label: t('nav.practical') },
+  { path: 'ki-skolen', label: t('nav.school') },
+  { path: 'ki-veikart', label: t('nav.roadmap') },
+  { path: 'del', label: t('nav.share') },
+];
+const isActive = (path: string) =>
+  path === '' ? Astro.url.pathname.replace(/\/$/, '') === home.replace(/\/$/, '') : Astro.url.pathname.startsWith(pageHref(lang, path));
 ---
 <!doctype html>
-<html lang="nb">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
-  <meta name="description" content="Delings- og kompetanseplattform for kunstig intelligens ved Universitetet i Oslo." />
+  <meta name="description" content={t('site.description')} />
+  <link rel="alternate" hreflang="nb" href={altUrl('nb')} />
+  <link rel="alternate" hreflang="en" href={altUrl('en')} />
+  <link rel="alternate" hreflang="x-default" href={altUrl('nb')} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,7 +48,7 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deli
   <link rel="agent-skills" type="application/json" href={`${base}.well-known/agent-skills/index.json`} />
 </head>
 <body>
-  <a class="skip-link" href="#hovedinnhold">Hopp til hovedinnhold</a>
+  <a class="skip-link" href="#hovedinnhold">{t('a11y.skip')}</a>
   <header id="app-header">
     <div id="header-uio-identity">
       <div class="app-global-wrapper">
@@ -39,16 +60,37 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deli
     <div id="app-header-core">
       <div class="app-global-wrapper">
         <div id="header-appname">
-          <a href={base}>UiOs KI-hub for deling og læring</a>
+          <a href={home}>{t('site.name')}</a>
         </div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Meny" aria-expanded="false" aria-controls="site-nav">☰</button>
-        <nav class="site-nav" id="site-nav" aria-label="Hovednavigasjon">
-          <a href={base} class={Astro.url.pathname === base ? 'is-active' : ''}>Forside</a>
-          <a href={`${base}praktisk-bruk`} class={Astro.url.pathname.startsWith(`${base}praktisk-bruk`) ? 'is-active' : ''}>Praktisk bruk</a>
-          <a href={`${base}ki-skolen`} class={Astro.url.pathname.startsWith(`${base}ki-skolen`) ? 'is-active' : ''}>KI-skolen</a>
-          <a href={`${base}ki-veikart`} class={Astro.url.pathname.startsWith(`${base}ki-veikart`) ? 'is-active' : ''}>KI-veikart</a>
-          <a href={`${base}del`} class={Astro.url.pathname.startsWith(`${base}del`) ? 'is-active' : ''}>Del</a>
-        </nav>
+        <button id="responsive-menu-button" aria-controls="header-menu" aria-expanded="false">
+          <span class="invisible">{t('a11y.menu')}</span>
+        </button>
+        <div id="header-menu">
+          <nav class="site-nav" id="site-nav" aria-label={t('a11y.mainNav')}>
+            {navItems.map((i) => (
+              <a href={pageHref(lang, i.path)} class={isActive(i.path) ? 'is-active' : ''}>{i.label}</a>
+            ))}
+          </nav>
+
+          <!-- UiO-malens språkmeny. Valgene er vanlige lenker (ikke malens knapper), slik at språkbytte også bytter side. -->
+          <div id="language-menu" class="menu-container">
+            <button id="language-menu-button" class="expand-button" aria-controls="language-menu-content" aria-expanded="false">
+              <span class="button-text">{t('a11y.language')}</span>
+            </button>
+            <ul id="language-menu-content" class="collapsable-menu">
+              <li>
+                <a class="nb" lang="nb" hreflang="nb" href={localizedPath('nb', rest)} aria-current={lang === 'nb' ? 'true' : undefined}>Norsk</a>
+              </li>
+              <li>
+                {hasTranslation(rest) ? (
+                  <a class="en" lang="en" hreflang="en" href={localizedPath('en', rest)} aria-current={lang === 'en' ? 'true' : undefined}>English</a>
+                ) : (
+                  <a class="en is-unavailable" lang="en" role="link" aria-disabled="true" title={t('a11y.notTranslated')}>English <span class="visually-hidden">({t('a11y.notTranslated')})</span></a>
+                )}
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -59,34 +101,34 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deli
 
   <div class="poc-notice" role="note">
     <div class="app-global-wrapper">
-      <p><span aria-hidden="true">⚠️</span> <strong>Dette er en Proof-of-concept laget av IT-avdelingen ved UiO.</strong> Arbeidet pågår, og innhold, lenker og funksjonalitet kan endre seg eller være ufullstendig.</p>
-      <p>Et samarbeid mellom AKS, FIADM, SADM, ØVA, OPA og UB. Med utgangspunkt i materiale fra ØVA.</p>
+      <p><span aria-hidden="true">⚠️</span> <strong>{t('poc.title')}</strong> {t('poc.body')}</p>
+      <p>{t('poc.credits')}</p>
     </div>
   </div>
 
   <footer id="app-footer">
     <div class="app-global-wrapper">
       <div id="footer-appname">
-        <span>UiOs KI-hub for deling og læring</span>
+        <span>{t('site.name')}</span>
       </div>
 
       <div id="app-footer-content">
         <div>
-          <h2>Vilkår</h2>
+          <h2>{t('footer.terms')}</h2>
           <ul>
-            <li><a href="https://www.uio.no/om/regelverk/personvern/">Personvern</a></li>
+            <li><a href="https://www.uio.no/om/regelverk/personvern/">{t('footer.privacy')}</a></li>
           </ul>
         </div>
         <div>
-          <h2>Kontakt</h2>
+          <h2>{t('footer.contact')}</h2>
           <ul>
             <li><a class="js-mail" data-user="ai-contact" data-domain="usit.uio.no" href="#kontakt">ai-contact [på] usit.uio.no</a></li>
           </ul>
         </div>
         <div>
-          <h2>Ansvarlig for denne tjenesten</h2>
+          <h2>{t('footer.responsible')}</h2>
           <ul>
-            <li>IT-avdelingen</li>
+            <li>{t('footer.itDept')}</li>
           </ul>
         </div>
       </div>
@@ -94,16 +136,9 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deli
     </div>
   </footer>
 
-  <script is:inline set:html={`window.__BASE_URL__=${JSON.stringify(base)};`} />
+  <script is:inline src={`${base}uio-app/script/uio-app-header.js`}></script>
+  <script is:inline set:html={`window.__BASE_URL__=${JSON.stringify(base)};window.__NEW_TAB__=${JSON.stringify(t('a11y.newTab'))};`} />
   <script is:inline>
-    const toggle = document.getElementById('nav-toggle');
-    const nav = document.getElementById('site-nav');
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => {
-        const open = nav.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', String(open));
-      });
-    }
     document.querySelectorAll('a.js-mail').forEach((a) => {
       const address = a.dataset.user + '@' + a.dataset.domain;
       a.href = 'mailto:' + address;
@@ -116,7 +151,7 @@ const pageTitle = title ? `${title} · KI-plattform UiO` : 'UiOs KI-hub for deli
       a.rel = 'noopener noreferrer';
       const hint = document.createElement('span');
       hint.className = 'visually-hidden';
-      hint.textContent = ' (åpnes i ny fane)';
+      hint.textContent = ' ' + window.__NEW_TAB__;
       a.appendChild(hint);
     });
     document.querySelector('.skip-link')?.addEventListener('click', (e) => {

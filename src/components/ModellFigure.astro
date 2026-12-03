@@ -1,4 +1,7 @@
 ---
+import { getLang } from '../utils/i18n.ts';
+import { figureText } from '../i18n/figures.ts';
+const tr = figureText(getLang(Astro.currentLocale));
 // Figur til KI-skolen om KI-modeller: gpt.uio.no som felles inngang til modeller hos UiO, NTNU, Azure og Google Cloud.
 // Bruker bare CSS-variabler fra styles.css, så figuren følger lys/mørk modus.
 import Icon from "./Icon.astro";
@@ -7,13 +10,13 @@ interface Props {
   caption?: string;
 }
 const { caption } = Astro.props;
-const alt =
-  "gpt.uio.no er den felles inngangen. Herfra går det veier til språkmodeller som kjører hos UiO, hos NTNU, i Microsoft Azure og i Google Cloud.";
+const alt = tr(
+  "gpt.uio.no er den felles inngangen. Herfra går det veier til språkmodeller som kjører hos UiO, hos NTNU, i Microsoft Azure og i Google Cloud.");
 const modeller = [
-  { y: 32, navn: "UiO", sub: "Kjører på UiOs egne tjenere", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
-  { y: 110, navn: "NTNU", sub: "Kjører på NTNUs tjenere", navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
-  { y: 188, navn: "Azure", sub: "Microsofts skytjeneste", navnene: ["GPT"] },
-  { y: 266, navn: "Google Cloud", sub: "Claude-modeller", navnene: ["Claude"] },
+  { y: 32, navn: "UiO", sub: tr("Kjører på UiOs egne tjenere"), navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
+  { y: 110, navn: "NTNU", sub: tr("Kjører på NTNUs tjenere"), navnene: ["Qwen", "Mistral", "Kimi", "GLM"] },
+  { y: 188, navn: "Azure", sub: tr("Microsofts skytjeneste"), navnene: ["GPT"] },
+  { y: 266, navn: "Google Cloud", sub: tr("Claude-modeller"), navnene: ["Claude"] },
 ].map((m) => {
   // Plasser små brikker med modellnavn etter hverandre, og avslutt med «…» for å vise at det finnes flere
   let x = 432;
@@ -35,12 +38,12 @@ const modeller = [
       </marker>
     </defs>
 
-    <text x="110" y="116" text-anchor="middle" class="t t--head">Inngangen</text>
+    <text x="110" y="116" text-anchor="middle" class="t t--head">{tr("Inngangen")}</text>
     <rect x="30" y="134" width="160" height="100" rx="14" class="boks" />
-    <text x="110" y="180" text-anchor="middle" class="t t--bold">gpt.uio.no</text>
-    <text x="110" y="202" text-anchor="middle" class="t t--small">én felles port</text>
+    <text x="110" y="180" text-anchor="middle" class="t t--bold">{tr("gpt.uio.no")}</text>
+    <text x="110" y="202" text-anchor="middle" class="t t--small">{tr("én felles port")}</text>
 
-    <text x="560" y="20" text-anchor="middle" class="t t--head">Språkmodellene</text>
+    <text x="560" y="20" text-anchor="middle" class="t t--head">{tr("Språkmodellene")}</text>
 
     {modeller.map((m) => (
       <>

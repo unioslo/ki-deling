@@ -1,4 +1,7 @@
 ---
+import { getLang } from '../utils/i18n.ts';
+import { figureText } from '../i18n/figures.ts';
+const tr = figureText(getLang(Astro.currentLocale));
 // Figurer til KI-skolen: API mellom en agent-app på en laptop og en språkmodell på gpt.uio.no.
 // Bruker bare CSS-variabler fra styles.css, så figurene følger lys/mørk modus.
 interface Props {
@@ -9,11 +12,11 @@ const { variant, caption } = Astro.props;
 
 const alt: Record<Props["variant"], string> = {
   oversikt:
-    "En laptop med en agent-app sender en forespørsel over internett til språkmodellen på gpt.uio.no og får et svar tilbake.",
+    tr("En laptop med en agent-app sender en forespørsel over internett til språkmodellen på gpt.uio.no og får et svar tilbake."),
   veier:
-    "To veier til samme språkmodell: du kan bruke et chat-vindu som andre har satt opp for deg, eller din egen app eller agent som du setter opp selv. Begge kobler seg til språkmodellen gjennom det samme API-et.",
+    tr("To veier til samme språkmodell: du kan bruke et chat-vindu som andre har satt opp for deg, eller din egen app eller agent som du setter opp selv. Begge kobler seg til språkmodellen gjennom det samme API-et."),
   forløp:
-    "Forløp i fire steg: agent-appen sender en forespørsel med API-nøkkel og prompt, gpt.uio.no sjekker nøkkelen og sender prompten til språkmodellen, svaret sendes tilbake over internett, og agenten bruker svaret.",
+    tr("Forløp i fire steg: agent-appen sender en forespørsel med API-nøkkel og prompt, gpt.uio.no sjekker nøkkelen og sender prompten til språkmodellen, svaret sendes tilbake over internett, og agenten bruker svaret."),
 };
 ---
 
@@ -34,15 +37,15 @@ const alt: Record<Props["variant"], string> = {
 
       {/* Internett-bånd */}
       <rect x="215" y="40" width="290" height="190" rx="18" class="band" />
-      <text x="360" y="62" text-anchor="middle" class="t t--bold t--muted">Internett (kryptert, HTTPS)</text>
+      <text x="360" y="62" text-anchor="middle" class="t t--bold t--muted">{tr("Internett (kryptert, HTTPS)")}</text>
 
       {/* Laptop */}
       <rect x="40" y="82" width="150" height="100" rx="8" class="boks boks--app" />
       <rect x="50" y="92" width="130" height="80" rx="4" class="skjerm" />
       <path d="M20 182 H210 L198 198 H32 Z" class="boks boks--app" />
-      <text x="115" y="128" text-anchor="middle" class="t t--bold">Agent-app</text>
-      <text x="115" y="148" text-anchor="middle" class="t t--small">kjører lokalt</text>
-      <text x="115" y="250" text-anchor="middle" class="t t--bold">Din laptop</text>
+      <text x="115" y="128" text-anchor="middle" class="t t--bold">{tr("Agent-app")}</text>
+      <text x="115" y="148" text-anchor="middle" class="t t--small">{tr("kjører lokalt")}</text>
+      <text x="115" y="250" text-anchor="middle" class="t t--bold">{tr("Din laptop")}</text>
 
       {/* Tjener: gpt.uio.no og språkmodellen bak */}
       <g class="boks boks--server">
@@ -51,18 +54,18 @@ const alt: Record<Props["variant"], string> = {
       </g>
       <circle cx="550" cy="96" r="4" class="lys" />
       <circle cx="550" cy="203" r="4" class="lys" />
-      <text x="620" y="116" text-anchor="middle" class="t t--bold">gpt.uio.no</text>
-      <text x="620" y="208" text-anchor="middle" class="t t--small">språkmodell (LLM)</text>
-      <text x="610" y="250" text-anchor="middle" class="t t--bold">UiOs tjenere</text>
+      <text x="620" y="116" text-anchor="middle" class="t t--bold">{tr("gpt.uio.no")}</text>
+      <text x="620" y="208" text-anchor="middle" class="t t--small">{tr("språkmodell (LLM)")}</text>
+      <text x="610" y="250" text-anchor="middle" class="t t--bold">{tr("UiOs tjenere")}</text>
 
       {/* Pil mellom gpt.uio.no og språkmodellen */}
       <line x1="610" y1="150" x2="610" y2="176" class="linje linje--mellom" marker-start="url(#pil-mellom)" marker-end="url(#pil-mellom)" />
 
       {/* Piler over internett */}
       <line x1="200" y1="100" x2="520" y2="100" class="linje linje--ut" marker-end="url(#pil-ut)" />
-      <text x="360" y="90" text-anchor="middle" class="t t--small">Forespørsel: prompt + API-nøkkel</text>
+      <text x="360" y="90" text-anchor="middle" class="t t--small">{tr("Forespørsel: prompt + API-nøkkel")}</text>
       <line x1="520" y1="124" x2="200" y2="124" class="linje linje--inn" marker-end="url(#pil-inn)" />
-      <text x="360" y="146" text-anchor="middle" class="t t--small">Svar: generert tekst</text>
+      <text x="360" y="146" text-anchor="middle" class="t t--small">{tr("Svar: generert tekst")}</text>
     </svg>
   )}
 
@@ -81,29 +84,29 @@ const alt: Record<Props["variant"], string> = {
         <circle cx="58" cy="198" r="12" />
         <path d="M36 234 Q36 214 58 214 Q80 214 80 234 Z" />
       </g>
-      <text x="58" y="124" text-anchor="middle" class="t t--small t--muted">Du</text>
-      <text x="58" y="254" text-anchor="middle" class="t t--small t--muted">Du</text>
+      <text x="58" y="124" text-anchor="middle" class="t t--small t--muted">{tr("Du")}</text>
+      <text x="58" y="254" text-anchor="middle" class="t t--small t--muted">{tr("Du")}</text>
 
       {/* Rad 1: chat */}
       <rect x="130" y="55" width="220" height="60" rx="12" class="boks boks--app" />
-      <text x="240" y="82" text-anchor="middle" class="t t--bold">Chat-vindu</text>
-      <text x="240" y="102" text-anchor="middle" class="t t--small">satt opp av andre</text>
+      <text x="240" y="82" text-anchor="middle" class="t t--bold">{tr("Chat-vindu")}</text>
+      <text x="240" y="102" text-anchor="middle" class="t t--small">{tr("satt opp av andre")}</text>
 
       {/* Rad 2: egen app */}
       <rect x="130" y="185" width="220" height="60" rx="12" class="boks boks--app" />
-      <text x="240" y="212" text-anchor="middle" class="t t--bold">Egen app / agent</text>
-      <text x="240" y="232" text-anchor="middle" class="t t--small">du setter opp selv</text>
+      <text x="240" y="212" text-anchor="middle" class="t t--bold">{tr("Egen app / agent")}</text>
+      <text x="240" y="232" text-anchor="middle" class="t t--small">{tr("du setter opp selv")}</text>
 
       {/* API */}
       <rect x="390" y="40" width="150" height="210" rx="22" class="api-boks" />
-      <text x="465" y="140" text-anchor="middle" class="t t--api">API</text>
-      <text x="465" y="164" text-anchor="middle" class="t t--small">avtalt måte å</text>
-      <text x="465" y="182" text-anchor="middle" class="t t--small">snakke sammen på</text>
+      <text x="465" y="140" text-anchor="middle" class="t t--api">{tr("API")}</text>
+      <text x="465" y="164" text-anchor="middle" class="t t--small">{tr("avtalt måte å")}</text>
+      <text x="465" y="182" text-anchor="middle" class="t t--small">{tr("snakke sammen på")}</text>
 
       {/* Språkmodell */}
       <rect x="575" y="90" width="125" height="110" rx="12" class="boks boks--server" />
-      <text x="637" y="148" text-anchor="middle" class="t t--bold">Språkmodell</text>
-      <text x="637" y="168" text-anchor="middle" class="t t--small">gpt.uio.no</text>
+      <text x="637" y="148" text-anchor="middle" class="t t--bold">{tr("Språkmodell")}</text>
+      <text x="637" y="168" text-anchor="middle" class="t t--small">{tr("gpt.uio.no")}</text>
 
       {/* Piler (begge veier: spørsmål inn, svar tilbake) */}
       <line x1="84" y1="85" x2="126" y2="85" class="linje linje--mellom" marker-start="url(#pil3)" marker-end="url(#pil3)" />
@@ -126,36 +129,36 @@ const alt: Record<Props["variant"], string> = {
       </defs>
 
       <rect x="235" y="76" width="250" height="296" rx="14" class="band" />
-      <text x="360" y="98" text-anchor="middle" class="t t--bold t--muted">Internett (HTTPS)</text>
+      <text x="360" y="98" text-anchor="middle" class="t t--bold t--muted">{tr("Internett (HTTPS)")}</text>
 
       <rect x="40" y="16" width="180" height="46" rx="10" class="boks boks--app" />
-      <text x="130" y="44" text-anchor="middle" class="t t--bold">Agent-app (laptop)</text>
+      <text x="130" y="44" text-anchor="middle" class="t t--bold">{tr("Agent-app (laptop)")}</text>
       <rect x="500" y="16" width="180" height="46" rx="10" class="boks boks--server" />
-      <text x="590" y="44" text-anchor="middle" class="t t--bold">gpt.uio.no</text>
+      <text x="590" y="44" text-anchor="middle" class="t t--bold">{tr("gpt.uio.no")}</text>
       <line x1="130" y1="62" x2="130" y2="380" class="livslinje" />
       <line x1="590" y1="62" x2="590" y2="380" class="livslinje" />
 
       <line x1="134" y1="140" x2="586" y2="140" class="linje linje--ut" marker-end="url(#pil2-ut)" />
       <circle cx="160" cy="116" r="12" class="nr" />
       <text x="160" y="121" text-anchor="middle" class="t t--nr">1</text>
-      <text x="360" y="126" text-anchor="middle" class="t t--small">Forespørsel med prompt og API-nøkkel</text>
+      <text x="360" y="126" text-anchor="middle" class="t t--small">{tr("Forespørsel med prompt og API-nøkkel")}</text>
 
       <rect x="470" y="168" width="240" height="56" rx="10" class="notat" />
       <circle cx="490" cy="196" r="12" class="nr" />
       <text x="490" y="201" text-anchor="middle" class="t t--nr">2</text>
-      <text x="598" y="190" text-anchor="middle" class="t t--small">Sjekker nøkkelen og sender</text>
-      <text x="598" y="208" text-anchor="middle" class="t t--small">prompten til språkmodellen</text>
+      <text x="598" y="190" text-anchor="middle" class="t t--small">{tr("Sjekker nøkkelen og sender")}</text>
+      <text x="598" y="208" text-anchor="middle" class="t t--small">{tr("prompten til språkmodellen")}</text>
 
       <line x1="586" y1="268" x2="134" y2="268" class="linje linje--inn" marker-end="url(#pil2-inn)" />
       <circle cx="560" cy="244" r="12" class="nr" />
       <text x="560" y="249" text-anchor="middle" class="t t--nr">3</text>
-      <text x="360" y="254" text-anchor="middle" class="t t--small">Svar med generert tekst</text>
+      <text x="360" y="254" text-anchor="middle" class="t t--small">{tr("Svar med generert tekst")}</text>
 
       <rect x="20" y="298" width="240" height="56" rx="10" class="notat" />
       <circle cx="40" cy="326" r="12" class="nr" />
       <text x="40" y="331" text-anchor="middle" class="t t--nr">4</text>
-      <text x="152" y="320" text-anchor="middle" class="t t--small">Agenten bruker svaret, for</text>
-      <text x="152" y="338" text-anchor="middle" class="t t--small">eksempel til å endre en fil</text>
+      <text x="152" y="320" text-anchor="middle" class="t t--small">{tr("Agenten bruker svaret, for")}</text>
+      <text x="152" y="338" text-anchor="middle" class="t t--small">{tr("eksempel til å endre en fil")}</text>
     </svg>
   )}
 

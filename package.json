@@ -5,7 +5,8 @@
     "dev": "astro dev",
     "check:content": "node scripts/check-content.mjs",
     "prebuild": "node scripts/zip-skills.cjs",
-    "build": "node scripts/build-skills-index.mjs && astro build"
+    "build": "node scripts/build-skills-index.mjs && astro build",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

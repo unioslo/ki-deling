@@ -6,13 +6,15 @@ interface Props {
   title?: string;
 }
 
+import { getLang, useTranslations } from '../utils/i18n.ts';
 const { type = "note", title } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
 
 const meta: Record<CalloutType, { icon: string; label: string }> = {
-  note: { icon: "📝", label: "Merk" },
-  example: { icon: "💡", label: "Eksempel" },
-  warning: { icon: "⚠️", label: "Obs" },
-  tip: { icon: "✅", label: "Tips" },
+  note: { icon: "📝", label: t('ui.callout.note') },
+  example: { icon: "💡", label: t('ui.callout.example') },
+  warning: { icon: "⚠️", label: t('ui.callout.warning') },
+  tip: { icon: "✅", label: t('ui.callout.tip') },
 };
 
 const { icon, label } = meta[type];

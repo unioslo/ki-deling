@@ -6,10 +6,12 @@ interface Crumb {
 interface Props {
   crumbs: Crumb[];
 }
+import { getLang, useTranslations } from '../utils/i18n.ts';
 const { crumbs } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
-<nav class="breadcrumb" aria-label="Brødsmulesti">
+<nav class="breadcrumb" aria-label={t('ui.breadcrumb')}>
   {crumbs.map((crumb, i) => (
     <>
       {i > 0 && <span aria-hidden="true"> / </span>}

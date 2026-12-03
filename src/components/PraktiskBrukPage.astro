@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import Icon from "./Icon.astro";
+import { getLang, useTranslations, localizedPath, pageHref } from "../utils/i18n.ts";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<Layout title={t('nav.practical')}>
+  <main class="container">
+    <Breadcrumb crumbs={[
+      { label: t('home.title'), href: localizedPath(lang) },
+      { label: t('nav.practical') },
+    ]} />
+
+    <section class="section" style="padding-top:2rem;">
+      <h1>{t('practical.title')}</h1>
+      <p class="section-lead">{t('practical.lead')}</p>
+
+      <div class="cards" style="margin-top:2.4rem;">
+        <a class="nav-card" href={pageHref(lang, 'praktisk-bruk/assistent')}>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="developer" /></div>
+          <h3>{t('practical.assistants.title')}</h3>
+          <p>{t('practical.assistants.desc')}</p>
+          <span class="nav-card__cta">{t('practical.assistants.cta')}</span>
+        </a>
+
+        <a class="nav-card" href={pageHref(lang, 'praktisk-bruk/agent-skills')}>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="puzzle" /></div>
+          <h3>{t('practical.skills.title')}</h3>
+          <p>{t('practical.skills.desc')}</p>
+          <span class="nav-card__cta">{t('practical.skills.cta')}</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

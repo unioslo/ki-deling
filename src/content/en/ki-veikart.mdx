@@ -1,0 +1,153 @@
+---
+title: "AI Roadmap for your own unit"
+slug: "ki-veikart"
+---
+
+import Accordion from "../../components/Accordion.astro";
+import { base } from "../../utils/base.ts";
+import Callout from "../../components/Callout.astro";
+import { steps, stepsEn } from "../ki-veikart-steps.ts";
+
+<Accordion step={1} id={steps[0].id} title={stepsEn[0].title} subtitle={stepsEn[0].subtitle} downloadHref={`${base}downloads/${steps[0].pptx}`} nextId={steps[1].id} nextTitle={stepsEn[1].title}>
+
+An overview should be prepared of the AI services and models the working group has access to through UiO: Artificial Intelligence and GPT.
+
+It can also be useful to write your own definitions of each of these and what they can be used for. On that basis it becomes easier to point out which services and models are most relevant to the working group. Different services and models are more or less suited to different types of tasks.
+
+<Callout type="tip" title="Relevant documents to prepare (separate or in one combined document)">
+
+- An overview with definitions and descriptions of the different AI services offered at UiO. It can also include suitable areas of use.
+- Frameworks and guidelines for the use of artificial intelligence at UiO and for the working group (if separate ones are to apply).
+- How data security, copyright and privacy are safeguarded, including the legal framework that applies, such as the EU AI Act.
+
+</Callout>
+</Accordion>
+
+<Accordion step={2} id={steps[1].id} title={stepsEn[1].title} subtitle={stepsEn[1].subtitle} downloadHref={`${base}downloads/${steps[1].pptx}`} nextId={steps[2].id} nextTitle={stepsEn[2].title}>
+
+To get the most overall value from AI services, the working group should map which tasks and processes it may be relevant to use AI for.
+
+In some processes or tasks it may be obvious that AI can make the work easier. In others it may be unclear how AI could contribute, while in others it is essential that a human performs the task and AI is less relevant. In some processes using AI can even be ruled out entirely – for example when working in systems you do not manage yourself, where you have no control over what an AI model has access to and what it is able to do.
+
+The working group should map, in consultation, which of these processes are more or less relevant, so that employees with knowledge of and ownership over the different processes are involved.
+
+<Callout type="tip" title="Prepare an overview of">
+
+- Which of the working group's services and processes it may be relevant to use AI for.
+- Who the users/recipients are.
+- How AI benefits the working group.
+- How AI benefits the users/recipients.
+
+</Callout>
+
+<Accordion title="Use the A3 method to assess a process or task">
+
+A3 is a structured problem-solving method that can help the working group find out whether a task or process is suited to AI. Go through the six steps below.
+
+A3 creates a shared understanding across the team and makes it easier to communicate with management, IT and other stakeholders. It also forces a realistic assessment basis before resources are spent on developing or introducing an AI solution.
+
+### 1. Background and problem statement
+
+Describe the task/process. What is time spent on today? What is the frustration — for example manual work, repetition, quality deviations, long response times or heavy documentation?
+
+### 2. Current situation
+
+Map exactly how the task is performed now. Which data is used? Which systems are involved? How often is it done? Who does it? How long does it take?
+
+### 3. Target state
+
+How do we want the task to be performed? What is the ideal outcome — faster completion, higher quality, less manual checking, a better user experience?
+
+### 4. Root cause analysis and AI assessment
+
+Why is the current situation problematic? Is it because the task is repetitive, text-heavy, requires many sources, or is difficult to scale?
+
+Then assess: *Can AI address the root cause?* If so, which type of AI is relevant — text generation, analysis, classification, summarisation or something else?
+
+### 5. Measures and pilot plan
+
+Describe concretely how AI will be tested on this task. What will the pilot measure — time, quality, user satisfaction? Who is on the pilot team? Which data and tools are needed? What is the timeframe?
+
+### 6. Summary and decision
+
+Summarise the conclusion on the A3 sheet: Is the task suited to AI? What are the expected benefits, risks and next steps?
+
+<Callout type="tip" title="A3 template you can copy">
+
+Copy the template below and fill it in for a process or task, or <a href={`${base}downloads/a3-template-ai-assessment.md`} download>download the template as a text file (.md)</a>.
+
+```text
+# A3: Assessing a process or task for the use of AI
+
+**Process/task:**
+**Owner:**
+**Date:**
+
+## 1. Background and problem statement
+Describe the task/process. What is the time spent on today? What is the frustration (manual work, repetition, quality deviations, long response times, heavy documentation)?
+
+## 2. Current situation
+How is the task performed now? Which data and systems are involved? How often is it done, by whom, and how long does it take?
+
+## 3. Target state
+How do we want the task to be performed? What is the ideal outcome (faster, higher quality, less manual checking, better user experience)?
+
+## 4. Root cause analysis and AI assessment
+Why is the current situation problematic? Can AI address the root cause? If so: which type of AI is relevant (text generation, analysis, classification, summarisation)?
+
+## 5. Measures and pilot plan
+How will AI be tested? What will the pilot measure (time, quality, user satisfaction)? Who is on the pilot team? Which data and tools are needed? What is the timeframe?
+
+## 6. Summary and decision
+Is the task suitable for AI? What are the expected benefits, risks and next steps?
+```
+
+</Callout>
+</Accordion>
+</Accordion>
+
+<Accordion step={3} id={steps[2].id} title={stepsEn[2].title} subtitle={stepsEn[2].subtitle} downloadHref={`${base}downloads/${steps[2].pptx}`} nextId={steps[3].id} nextTitle={stepsEn[3].title}>
+
+To get the best outcome from testing and piloting, the mapping should be used as the basis for prioritisation. By carrying out a thorough mapping up front, it becomes easier to make good priorities and use resources in a targeted way. It also gives a better starting point for choosing the right people to carry out the tests.
+
+The mapping should form the basis both for choosing pilot areas and for putting together the pilot team.
+
+What should be tested should be assessed and prioritised from a cost/benefit perspective. This prioritisation can be done in parallel with mapping the opportunities. It should then be identified where AI may be appropriate, how resource-intensive it would be to test and possibly carry out, and the effect/benefit of a possible implementation and for whom.
+
+<Callout type="note" title="Typical activities in this phase">
+
+1. Decide which areas to develop prototypes and pilots in.
+2. Develop prototypes/pilots.
+3. Evaluate the prototypes/pilots with regard to what will deliver benefits and be worth developing.
+
+</Callout>
+</Accordion>
+
+<Accordion step={4} id={steps[3].id} title={stepsEn[3].title} subtitle={stepsEn[3].subtitle} downloadHref={`${base}downloads/${steps[3].pptx}`} nextId={steps[4].id} nextTitle={stepsEn[4].title}>
+
+Artificial intelligence is a work tool, not a goal in itself. Provided the working group already has a framework for assessing continuous improvement measures, potential AI solutions should also be assessed within that framework.
+
+If the working group does not already have such a framework, the following can be a starting point for assessing measures:
+
+<Callout type="tip" title="Starting point for assessing measures">
+
+- Assess whether AI is appropriate for the problem at hand.
+- Carry out risk and impact assessments.
+- Carry out cost/benefit assessments.
+- Define indicators and expected benefits.
+- Evaluate and decide on further rollout.
+
+</Callout>
+</Accordion>
+
+<Accordion step={5} id={steps[4].id} title={stepsEn[4].title} subtitle={stepsEn[4].subtitle} downloadHref={`${base}downloads/${steps[4].pptx}`}>
+
+<Callout type="tip" title="What you should prepare">
+
+- Prepare an overview of the type of technical competence we need, within development, architecture and so on. Decide whether the working group has grounds for keeping these resources in-house, or whether to only engage resources from the IT department when needed.
+- Prepare a proposal for a programme that will stimulate each employee to learn and use standard tools such as GPT UiO and Copilot – including courses, workshops, self-study, competitions, demos and more (possibly per role). It is the programme that is to be described here; the implementation comes later.
+- Prepare a proposal for how we will facilitate exchange of experience once we are under way with implementation and use.
+- Prepare a proposal for how we will facilitate competence sharing on the AI solutions we develop ourselves.
+
+</Callout>
+</Accordion>

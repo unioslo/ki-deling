@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import { getLang, useTranslations, localizedPath } from "../utils/i18n.ts";
+import { getPage } from "../utils/pages.ts";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { data, Content } = await getPage(lang, "del");
+---
+
+<Layout title={data.title}>
+  <main class="container">
+    <Breadcrumb crumbs={[
+      { label: t('nav.home'), href: localizedPath(lang) },
+      { label: data.title },
+    ]} />
+
+    <section class="section prose-page" style="padding-top:2rem;max-width:720px;">
+      <h1>{data.h1}</h1>
+      <Content />
+      {data.cta && (
+        <p style="margin-top:1.6rem;">
+          <a class="btn btn--primary" href={data.cta.href} target="_blank" rel="noopener">{data.cta.label}</a>
+        </p>
+      )}
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,57 @@
+---
+title: "MCP"
+summary: "What MCP is, how it differs from an API, and how MCP servers give agents access to tools and data."
+icon: "plug"
+order: 5
+draft: false
+---
+import Callout from '../../../components/Callout.astro';
+import { localizedPath as L, pageHref } from '../../../utils/i18n.ts';
+
+## What is MCP?
+
+MCP stands for *Model Context Protocol*. It is an open standard that lets an <a href={L('en', 'ki-skolen/agenter')}>AI agent</a> connect to tools and data in a common way. The services the agent connects to are called MCP servers.
+
+Think of MCP as a common plug for AI. Without such a standard, each agent would need its own custom code for each service. With MCP, a service can build one MCP server, and all agents that support the standard can use it.
+
+Examples of what an MCP server can give an agent access to:
+
+- searching and reading documents
+- retrieving information from a database
+- creating or changing something in another IT system, for example a task, a calendar event or a course in Canvas
+
+## What is the difference between MCP and an API?
+
+An <a href={L('en', 'ki-skolen/api')}>API</a> is the technical door into a particular service. Each service has its own API with its own rules, and someone has to set up the connection in each individual case.
+
+An MCP server is usually built on top of an API. It wraps it so that the agent can find out for itself what the service offers: a list of what it can do, with a description of each action. The agent therefore doesn't need pre-learned knowledge about this particular service.
+
+<Callout type="tip" title="In short">
+The API is the door into the service. MCP is a standard way for the agent to find the door, see what is behind it and use it.
+</Callout>
+
+## MCP and skills
+
+MCP and <a href={L('en', 'ki-skolen/skills')}>skills</a> complement each other:
+
+- **MCP gives the agent access**, for example to read and write in a system.
+- **A skill teaches the agent how to use the access**, for example which actions suit which task, and what a good result looks like.
+
+A skill can therefore contain guidance on how the agent uses an MCP server. The MCP server itself must be connected to the agent beforehand.
+
+## How do I start using an MCP server?
+
+You add the MCP server in your agent's settings. You then specify where the server is located, or how it is started, and usually also a key or token that shows who you are, in the same way as an <a href={L('en', 'ki-skolen/api')}>API key</a>. The procedure varies from agent to agent, so check the documentation of your agent and of the MCP server.
+
+Some MCP servers run on your own computer, and others run at a service provider and are reached over the internet.
+
+## Exercise caution
+
+An MCP server lets the agent do things in other systems, often in your name and with your permissions. That makes MCP powerful, but it requires caution.
+
+<Callout type="warning" title="Read before you connect">
+- Only use MCP servers from sources you trust. A server can read data and perform actions on behalf of the agent.
+- Keep the access as narrow as possible. Use a key that grants only the permissions needed, and preferably read-only access if you don't need to change anything.
+- Remember that information the agent retrieves via MCP may be passed on to the language model. Consider the data level, just as in an AI chat.
+- Keep keys and tokens secret, and revoke them if they have ended up in the wrong place.
+</Callout>

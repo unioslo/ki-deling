@@ -1,4 +1,7 @@
 ---
+import { getLang } from '../utils/i18n.ts';
+import { figureText } from '../i18n/figures.ts';
+const tr = figureText(getLang(Astro.currentLocale));
 // Figurer til KI-skolen om skills.
 // Bruker bare CSS-variabler fra styles.css, så figurene følger lys/mørk modus.
 interface Props {
@@ -9,9 +12,9 @@ const { variant, caption } = Astro.props;
 
 const alt: Record<Props["variant"], string> = {
   "uten-med":
-    "Til venstre gir en agent uten skill et vanlig svar som ikke er tilpasset. Til høyre er en skill koblet på agenten, og svaret følger skillens oppskrift.",
+    tr("Til venstre gir en agent uten skill et vanlig svar som ikke er tilpasset. Til høyre er en skill koblet på agenten, og svaret følger skillens oppskrift."),
   oppslag:
-    "Agenten kjenner først bare navn og en kort beskrivelse av hver skill. Når oppgaven passer til skillen klarsprak, åpnes hele skillen med instruksjoner, bakgrunnsmateriale og eventuelle skript.",
+    tr("Agenten kjenner først bare navn og en kort beskrivelse av hver skill. Når oppgaven passer til skillen klarsprak, åpnes hele skillen med instruksjoner, bakgrunnsmateriale og eventuelle skript."),
 };
 ---
 
@@ -25,29 +28,29 @@ const alt: Record<Props["variant"], string> = {
       </defs>
 
       {/* Uten skill */}
-      <text x="172" y="40" text-anchor="middle" class="t t--bold t--muted">Uten skill</text>
+      <text x="172" y="40" text-anchor="middle" class="t t--bold t--muted">{tr("Uten skill")}</text>
       <rect x="30" y="80" width="100" height="90" rx="14" class="boks" />
-      <text x="80" y="130" text-anchor="middle" class="t t--bold">Agent</text>
+      <text x="80" y="130" text-anchor="middle" class="t t--bold">{tr("Agent")}</text>
       <line x1="136" y1="125" x2="168" y2="125" class="linje" marker-end="url(#sk-pil)" />
       <rect x="174" y="80" width="140" height="90" rx="14" class="notat" />
-      <text x="244" y="120" text-anchor="middle" class="t t--bold">Vanlig svar</text>
-      <text x="244" y="142" text-anchor="middle" class="t t--small">ikke tilpasset</text>
+      <text x="244" y="120" text-anchor="middle" class="t t--bold">{tr("Vanlig svar")}</text>
+      <text x="244" y="142" text-anchor="middle" class="t t--small">{tr("ikke tilpasset")}</text>
 
       <line x1="360" y1="30" x2="360" y2="230" class="skille" />
 
       {/* Med skill */}
-      <text x="552" y="40" text-anchor="middle" class="t t--bold t--accent">Med skill</text>
+      <text x="552" y="40" text-anchor="middle" class="t t--bold t--accent">{tr("Med skill")}</text>
       <rect x="400" y="80" width="100" height="90" rx="14" class="boks" />
-      <text x="450" y="130" text-anchor="middle" class="t t--bold">Agent</text>
+      <text x="450" y="130" text-anchor="middle" class="t t--bold">{tr("Agent")}</text>
       {/* Puslebrikke som er koblet på agenten */}
       <rect x="478" y="56" width="44" height="40" rx="8" class="brikke" />
       <circle cx="500" cy="52" r="8" class="brikke" />
       <circle cx="526" cy="76" r="8" class="brikke" />
-      <text x="450" y="198" text-anchor="middle" class="t t--small t--accent">+ skill: klarspråk</text>
+      <text x="450" y="198" text-anchor="middle" class="t t--small t--accent">{tr("+ skill: klarspråk")}</text>
       <line x1="526" y1="125" x2="558" y2="125" class="linje linje--accent" marker-end="url(#sk-pil)" />
       <rect x="564" y="80" width="140" height="90" rx="14" class="boks boks--ok" />
-      <text x="632" y="120" text-anchor="middle" class="t t--bold">Klar tekst</text>
-      <text x="632" y="142" text-anchor="middle" class="t t--small">følger oppskriften</text>
+      <text x="632" y="120" text-anchor="middle" class="t t--bold">{tr("Klar tekst")}</text>
+      <text x="632" y="142" text-anchor="middle" class="t t--small">{tr("følger oppskriften")}</text>
       <path d="M682 98 l5 5 l9 -10" class="hake" />
     </svg>
   )}
@@ -60,40 +63,40 @@ const alt: Record<Props["variant"], string> = {
         </marker>
       </defs>
 
-      <text x="160" y="32" text-anchor="middle" class="t t--bold t--muted">1. Agenten kjenner en kort oversikt</text>
-      <text x="550" y="32" text-anchor="middle" class="t t--bold t--accent">2. Hele skillen åpnes ved behov</text>
+      <text x="160" y="32" text-anchor="middle" class="t t--bold t--muted">{tr("1. Agenten kjenner en kort oversikt")}</text>
+      <text x="550" y="32" text-anchor="middle" class="t t--bold t--accent">{tr("2. Hele skillen åpnes ved behov")}</text>
 
       {/* Kort for skills agenten kjenner */}
       <rect x="20" y="52" width="280" height="62" rx="12" class="boks boks--valgt" />
-      <text x="40" y="78" class="t t--bold">klarsprak</text>
-      <text x="40" y="98" class="t t--small">Kvalitetssikrer norsk tekst</text>
+      <text x="40" y="78" class="t t--bold">{tr("klarsprak")}</text>
+      <text x="40" y="98" class="t t--small">{tr("Kvalitetssikrer norsk tekst")}</text>
 
       <rect x="20" y="126" width="280" height="62" rx="12" class="notat" />
-      <text x="40" y="152" class="t t--bold">canvas-api</text>
-      <text x="40" y="172" class="t t--small">Jobber mot Canvas API</text>
+      <text x="40" y="152" class="t t--bold">{tr("canvas-api")}</text>
+      <text x="40" y="172" class="t t--small">{tr("Jobber mot Canvas API")}</text>
 
       <rect x="20" y="200" width="280" height="62" rx="12" class="notat" />
-      <text x="40" y="226" class="t t--bold">threat-model</text>
-      <text x="40" y="246" class="t t--small">Lager trusselmodeller</text>
+      <text x="40" y="226" class="t t--bold">{tr("threat-model")}</text>
+      <text x="40" y="246" class="t t--small">{tr("Lager trusselmodeller")}</text>
 
       <line x1="306" y1="83" x2="394" y2="83" class="linje linje--accent" marker-end="url(#sk-pil2)" />
-      <text x="350" y="72" text-anchor="middle" class="t t--small t--muted">passer</text>
+      <text x="350" y="72" text-anchor="middle" class="t t--small t--muted">{tr("passer")}</text>
 
       {/* Åpnet skill */}
       <rect x="400" y="52" width="300" height="236" rx="14" class="boks boks--valgt" />
-      <text x="424" y="84" class="t t--bold">klarsprak</text>
+      <text x="424" y="84" class="t t--bold">{tr("klarsprak")}</text>
 
       <rect x="424" y="100" width="252" height="52" rx="10" class="fil" />
-      <text x="438" y="122" class="t t--bold">SKILL.md</text>
-      <text x="438" y="141" class="t t--small">navn, beskrivelse og instruksjoner</text>
+      <text x="438" y="122" class="t t--bold">{tr("SKILL.md")}</text>
+      <text x="438" y="141" class="t t--small">{tr("navn, beskrivelse og instruksjoner")}</text>
 
       <rect x="424" y="162" width="252" height="52" rx="10" class="fil" />
-      <text x="438" y="184" class="t t--bold">references/</text>
-      <text x="438" y="203" class="t t--small">bakgrunn og eksempler ved behov</text>
+      <text x="438" y="184" class="t t--bold">{tr("references/")}</text>
+      <text x="438" y="203" class="t t--small">{tr("bakgrunn og eksempler ved behov")}</text>
 
       <rect x="424" y="224" width="252" height="52" rx="10" class="fil" />
-      <text x="438" y="246" class="t t--bold">scripts/</text>
-      <text x="438" y="265" class="t t--small">valgfrie skript agenten kan kjøre</text>
+      <text x="438" y="246" class="t t--bold">{tr("scripts/")}</text>
+      <text x="438" y="265" class="t t--small">{tr("valgfrie skript agenten kan kjøre")}</text>
     </svg>
   )}
 

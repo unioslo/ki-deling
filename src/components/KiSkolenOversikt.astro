@@ -1,8 +1,11 @@
 ---
+import { getLang } from '../utils/i18n.ts';
+import { figureText } from '../i18n/figures.ts';
+const tr = figureText(getLang(Astro.currentLocale));
 // Oversiktsfigur for forsiden til KI-skolen: hvordan assistent, agent, skills, API, MCP,
 // gpt.uio.no og språkmodellene henger sammen. Boksene lenker til de ulike leksjonene.
 // Bruker bare CSS-variabler fra styles.css, så figuren følger lys/mørk modus.
-import { base } from "../utils/base.ts";
+import { localizedPath } from "../utils/i18n.ts";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -25,11 +28,11 @@ const modeller = [
   });
   return { ...m, brikker };
 });
-const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
+const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki-skolen/${slug}/`);
 ---
 
 <figure class="ks-figure">
-  <svg viewBox="0 0 876 330" role="group" aria-label="Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 876 330" role="group" aria-label={tr("Oversikt over hvordan KI-assistent, KI-agent, skills, API, MCP, gpt.uio.no og språkmodellene henger sammen")} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="ks-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" class="pil" />
@@ -37,31 +40,31 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
     </defs>
 
     {/* Kolonneoverskrifter */}
-    <text x="126" y="20" text-anchor="middle" class="t t--head">Det du bruker</text>
-    <text x="320" y="20" text-anchor="middle" class="t t--head">Koblingen</text>
-    <text x="485" y="20" text-anchor="middle" class="t t--head">Porten</text>
-    <text x="725" y="20" text-anchor="middle" class="t t--head">Språkmodellene</text>
+    <text x="126" y="20" text-anchor="middle" class="t t--head">{tr("Det du bruker")}</text>
+    <text x="320" y="20" text-anchor="middle" class="t t--head">{tr("Koblingen")}</text>
+    <text x="485" y="20" text-anchor="middle" class="t t--head">{tr("Porten")}</text>
+    <text x="725" y="20" text-anchor="middle" class="t t--head">{tr("Språkmodellene")}</text>
 
     {/* KI-assistent */}
-    <a href={lesson("assistenter")} aria-label="KI-assistenter">
+    <a href={lesson("assistenter")} aria-label={tr("KI-assistenter")}>
       <rect x="16" y="36" width="220" height="56" rx="14" class="boks" />
       <g transform="translate(28 49)"><Icon name="teacher" size={30} /></g>
-      <text x="68" y="60" class="t t--bold">KI-assistent</text>
-      <text x="68" y="78" class="t t--small">du chatter med KI</text>
+      <text x="68" y="60" class="t t--bold">{tr("KI-assistent")}</text>
+      <text x="68" y="78" class="t t--small">{tr("du chatter med KI")}</text>
     </a>
 
     {/* KI-agent */}
-    <a href={lesson("agenter")} aria-label="KI-agenter">
+    <a href={lesson("agenter")} aria-label={tr("KI-agenter")}>
       <rect x="16" y="104" width="220" height="94" rx="14" class="boks" />
       <g transform="translate(28 112)"><Icon name="robot" size={30} /></g>
-      <text x="68" y="126" class="t t--bold">KI-agent</text>
-      <text x="68" y="144" class="t t--small">utfører oppgaver</text>
+      <text x="68" y="126" class="t t--bold">{tr("KI-agent")}</text>
+      <text x="68" y="144" class="t t--small">{tr("utfører oppgaver")}</text>
     </a>
     {/* Skills som en brikke på agenten */}
     <a href={lesson("skills")} aria-label="Skills">
       <rect x="28" y="156" width="196" height="30" rx="10" class="brikke" />
       <g transform="translate(36 160)"><Icon name="puzzle" size={22} /></g>
-      <text x="66" y="176" class="t t--on">Skills: oppskrifter</text>
+      <text x="66" y="176" class="t t--on">{tr("Skills: oppskrifter")}</text>
     </a>
 
     {/* MCP og verktøy */}
@@ -69,12 +72,12 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
     <a href={lesson("mcp")} aria-label="MCP">
       <rect x="86" y="214" width="80" height="26" rx="13" class="chip" />
       <g transform="translate(92 216)"><Icon name="plug" size={22} /></g>
-      <text x="120" y="232" class="t t--bold t--accent">MCP</text>
+      <text x="120" y="232" class="t t--bold t--accent">{tr("MCP")}</text>
     </a>
     <rect x="16" y="258" width="220" height="56" rx="14" class="notat" />
     <g transform="translate(28 271)"><Icon name="wrench" size={30} /></g>
-    <text x="68" y="282" class="t t--bold">Verktøy og data</text>
-    <text x="68" y="300" class="t t--small">FS, Nettskjema, Canvas</text>
+    <text x="68" y="282" class="t t--bold">{tr("Verktøy og data")}</text>
+    <text x="68" y="300" class="t t--small">{tr("FS, Nettskjema, Canvas")}</text>
 
     {/* API */}
     <line x1="240" y1="64" x2="272" y2="64" class="linje" marker-end="url(#ks-pil)" />
@@ -82,19 +85,19 @@ const lesson = (slug: string) => `${base}ki-skolen/${slug}/`;
     <a href={lesson("api")} aria-label="API">
       <rect x="276" y="36" width="88" height="278" rx="22" class="api-boks" />
       <g transform="translate(304 94)"><Icon name="link" size={32} /></g>
-      <text x="320" y="150" text-anchor="middle" class="t t--api">API</text>
-      <text x="320" y="178" text-anchor="middle" class="t t--small t--muted">avtalt måte</text>
-      <text x="320" y="196" text-anchor="middle" class="t t--small t--muted">å snakke</text>
-      <text x="320" y="214" text-anchor="middle" class="t t--small t--muted">sammen på</text>
+      <text x="320" y="150" text-anchor="middle" class="t t--api">{tr("API")}</text>
+      <text x="320" y="178" text-anchor="middle" class="t t--small t--muted">{tr("avtalt måte")}</text>
+      <text x="320" y="196" text-anchor="middle" class="t t--small t--muted">{tr("å snakke")}</text>
+      <text x="320" y="214" text-anchor="middle" class="t t--small t--muted">{tr("sammen på")}</text>
     </a>
 
     {/* gpt.uio.no */}
     <line x1="368" y1="175" x2="416" y2="175" class="linje" marker-end="url(#ks-pil)" />
     <rect x="420" y="120" width="130" height="110" rx="14" class="boks" />
     <g transform="translate(470 129)"><Icon name="chat" size={30} /></g>
-    <text x="485" y="184" text-anchor="middle" class="t t--bold">gpt.uio.no</text>
-    <text x="485" y="203" text-anchor="middle" class="t t--small">porten til</text>
-    <text x="485" y="218" text-anchor="middle" class="t t--small">språkmodellene</text>
+    <text x="485" y="184" text-anchor="middle" class="t t--bold">{tr("gpt.uio.no")}</text>
+    <text x="485" y="203" text-anchor="middle" class="t t--small">{tr("porten til")}</text>
+    <text x="485" y="218" text-anchor="middle" class="t t--small">{tr("språkmodellene")}</text>
 
     {/* Språkmodeller */}
     <rect x="590" y="36" width="270" height="278" rx="16" class="band" />

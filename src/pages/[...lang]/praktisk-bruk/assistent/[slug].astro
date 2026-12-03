@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import AssistentDetail from "../../../../components/AssistentDetail.astro";
+import { pathsFor } from "../../../../utils/routes.ts";
+
+export async function getStaticPaths() {
+  const all = await getCollection("assistent");
+  return pathsFor(all.map((i) => ({ lang: i.id.startsWith("en/") ? "en" as const : "nb" as const, params: { slug: i.data.slug }, props: { item: i } })));
+}
+const { item } = Astro.props;
+---
+
+<AssistentDetail item={item} />

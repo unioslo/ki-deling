@@ -1,0 +1,41 @@
+---
+title: "AI models"
+summary: "The language model is the brain behind an AI service. Why are there several?"
+icon: "brain"
+order: 6
+draft: false
+---
+import Callout from '../../../components/Callout.astro';
+import ModellFigure from '../../../components/ModellFigure.astro';
+import { localizedPath as L, pageHref } from '../../../utils/i18n.ts';
+
+## What is a language model?
+
+The language model is the brain behind an AI service. It is the one that reads your prompt and creates the reply. <a href={L('en', 'ki-skolen/assistenter')}>AI assistants</a> and <a href={L('en', 'ki-skolen/agenter')}>AI agents</a> are tools that use a language model, and they connect to the model through an <a href={L('en', 'ki-skolen/api')}>API</a>.
+
+There are many different language models. They vary in what they are good at, how fast they are, and where they run. That is why we offer several, so you can choose the one that suits the task.
+
+## Several models, one entrance
+
+Through gpt.uio.no you have access to several language models. Some run locally on servers at UiO and NTNU. Others run in Microsoft Azure, and at the moment we also offer Claude models in Google Cloud. You don't need to know where the model runs to use it. You choose the model, and gpt.uio.no takes care of the rest.
+
+<ModellFigure caption="gpt.uio.no is the shared entrance to the language models running at UiO, at NTNU, in Azure and in Google Cloud." />
+
+## Which models are available?
+
+The selection changes quickly, because new models arrive and old ones are phased out. You can find the actual list of models available right now in the model selector in gpt.uio.no.
+
+<Callout type="note" title="The overview may be out of date">
+UiO has its own <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/modell-oversikt.html">model overview</a> (in Norwegian) with descriptions of the models. It may be out of date. See the model selector in gpt.uio.no to see which models are available now.
+</Callout>
+
+## Which data can I use?
+
+Not all models can be used with all types of data. Because the models run in different places, there are different rules for which data levels (green, yellow or red) each one can be used for. Some of the models can be used with data up to the red level. Therefore always check what the chosen model is approved for before you use it with sensitive information.
+
+## Other models as a paid service
+
+If you need models that are not in gpt.uio.no, you can get access to more through two paid services:
+
+- <a href="https://www.uio.no/tjenester/it/ki/foundry/">Microsoft Foundry</a>
+- <a href="https://www.uio.no/tjenester/it/maskin/gcp/">Google Cloud Platform (GCP)</a>

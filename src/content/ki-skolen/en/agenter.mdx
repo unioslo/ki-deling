@@ -1,0 +1,44 @@
+---
+title: "AI agents"
+summary: "What an agent is and how it differs from assistants."
+icon: "robot"
+order: 2
+draft: false
+---
+import Callout from '../../../components/Callout.astro';
+import { localizedPath as L, pageHref } from '../../../utils/i18n.ts';
+
+## What is an AI agent?
+
+An AI agent is easily confused with an AI assistant, but an AI agent is a much more powerful tool. An AI agent doesn't just tell you how to solve a task, it also carries out the task for you. For example: instead of typing a task into a chat window, copying the answer and pasting it into the document you want, the agent can change the text directly in the document for you. An AI agent is thus an advanced AI assistant that can perform actions in IT systems, and in that way be a very efficient tool.
+
+<Callout type="example" title="Examples">
+AI agents are usually built for one or more specific purposes and can, for example:
+
+- retrieve information from other systems, e.g. the internet or a database
+- create and write the content of an email
+- merge two spreadsheets for you
+</Callout>
+
+## A powerful tool that requires competence
+
+Because AI agents can perform actions on their own, they require more competence and caution when used than an ordinary AI chat.
+
+<Callout type="warning" title="Misuse can have serious consequences">
+At UiO you are required to have completed the <a href="https://www.uio.no/tjenester/it/kurs/alle/ki/ki-intro/">introductory course on artificial intelligence</a> (in Norwegian) and to have read <a href="https://www.uio.no/tjenester/ki/retningslinjer/agentisk.html">UiO's guidelines for agentic AI</a> (in Norwegian) in order to get access.
+</Callout>
+
+## AI agents at UiO
+
+So far, AI agents have only been available to certain groups of employees at UiO. Such tools are now being offered to more people.
+
+The launch of Claude at UiO has received a lot of attention. However, Claude is only one of several agent tools. UiO offers others too. Read about what you can get access to in UiO's official pages about <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/api/index.html">API keys through GPT UiO</a> (in Norwegian), and why it is precisely API access you need and what that is, on the <a href={L('en', 'ki-skolen/api')}>API page in the AI School</a>.
+
+Even though the tools come from different vendors, they mostly work the same way. All agent tools can use so-called "skills". In short, a skill is a package of instructions that tells the agent how to perform one specific task in one specific way. It is always at least an instruction file written in plain language, but it can also contain code snippets or its own scripts, as well as, among other things, a knowledge base in the form of documents. Read more about <a href={L('en', 'ki-skolen/skills')}>skills in the AI School</a>.
+
+## Find skills for the agent
+
+You can find concrete agent skills in the catalogues under Practical use:
+
+- <a href={pageHref('en', 'praktisk-bruk/agent-skills/kontor')}>Agent skills for office and learning</a>
+- <a href={pageHref('en', 'praktisk-bruk/agent-skills/utvikling')}>Developer agent skills</a>

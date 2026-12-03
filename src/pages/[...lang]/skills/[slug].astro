@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import SkillDetail from "../../../components/SkillDetail.astro";
+import { pathsFor } from "../../../utils/routes.ts";
+
+export async function getStaticPaths() {
+  const skills = await getCollection("skills");
+  return pathsFor(skills.flatMap((s) => (["nb", "en"] as const).map((lang) => ({ lang, params: { slug: s.data.slug }, props: { slug: s.data.slug } }))));
+}
+const { slug } = Astro.props;
+---
+
+<SkillDetail slug={slug} />

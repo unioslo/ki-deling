@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from "astro:content";
+import AgentSkillsLayout from "../layouts/AgentSkillsLayout.astro";
+import ExternalCards from "./ExternalCards.astro";
+import { getLang, useTranslations, useSection, localizedPath, pageHref } from "../utils/i18n.ts";
+import { getLabels } from "../utils/labels.ts";
+
+interface Props { variant: 'kontor' | 'utvikling' }
+const { variant } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const labels = getLabels(lang);
+const dev = variant === 'utvikling';
+
+const isDeveloperSkill = (data: any) => (data.workArea || []).includes("development");
+const skills = await getCollection("skills", ({ data }) => isDeveloperSkill(data) === dev);
+const items = await Promise.all(
+  skills.map(async (item) => {
+    const { Content } = await render(item);
+    return { item, Content };
+  })
+);
+
+const allDomains = [...new Set(items.map(i => i.item.data.domain))].sort();
+const allWorkAreas = ['development', 'office', 'learning', 'automation'].filter(
+  wa => items.some(i => (i.item.data.workArea || []).includes(wa))
+);
+const tagCounts: Record<string, number> = {};
+items.forEach(({ item }) => { (item.data.tags || []).forEach((tg: string) => tagCounts[tg] = (tagCounts[tg] || 0) + 1); });
+const allTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).map(([tg]) => tg);
+
+const filterConfig = {
+  domains: allDomains,
+  levels: ['beginner', 'intermediate', 'advanced'],
+  technicalOptions: ['technical', 'non-technical'],
+  purposes: ['create', 'review', 'plan', 'learn'],
+  workAreas: allWorkAreas,
+  workAreaLabels: labels.workArea,
+  tags: allTags,
+  tagCounts,
+};
+
+const text = useSection(lang, dev ? 'skillsCat.dev' : 'skillsCat.kontor');
+const pageTitle = text.pageTitle;
+const other = dev ? 'kontor' : 'utvikling';
+---
+
+<AgentSkillsLayout
+  pageTitle={pageTitle}
+  h1={text.title}
+  sectionLead={text.lead}
+  breadcrumbs={[
+    { label: t('home.title'), href: localizedPath(lang) },
+    { label: t('nav.practical'), href: pageHref(lang, 'praktisk-bruk') },
+    { label: t('skills.title'), href: pageHref(lang, 'praktisk-bruk/agent-skills') },
+    { label: text.crumb },
+  ]}
+  crossLinkText={text.cross}
+  crossLinkHref={pageHref(lang, `praktisk-bruk/agent-skills/${other}`)}
+  items={items}
+  filterConfig={filterConfig}
+  base=""
+  hideFilters={dev ? ['level', 'technical', 'workarea', 'tag'] : ['domain', 'workarea', 'tag']}>
+  <ExternalCards type="skill" heading={useSection(lang, 'skillsCat').external} showAllLink />
+</AgentSkillsLayout>

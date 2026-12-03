@@ -1,10 +1,11 @@
 ---
 import { getCollection, render } from "astro:content";
-import { base } from "../utils/base.ts";
+import { getLang, useTranslations } from "../utils/i18n.ts";
 
 interface Props { type?: "assistent" | "skill"; category?: "uio-gpt" | "gemini-notebook" | "agenter"; heading?: string; showAllLink?: boolean }
 const { type, category, heading, showAllLink = false } = Astro.props;
 
+const t = useTranslations(getLang(Astro.currentLocale));
 const items = (await getCollection("eksterne")).filter(
   (i) => (!type || i.data.type === type) && (!category || i.data.category === category),
 );
@@ -13,7 +14,7 @@ const entries = await Promise.all(items.map(async (item) => ({ item, Content: (a
 {entries.length > 0 && (
   <div class="ext">
     {heading && <h2 class="ext-heading">{heading}</h2>}
-    {heading && <p class="ext-lead">Disse ligger et annet sted og vedlikeholdes der. Slik får du tak i dem.{/* «Se alle»-lenken er skjult til siden praktisk-bruk/_eksterne er klar */}</p>}
+    {heading && <p class="ext-lead">{t('ext.lead')}{/* «Se alle»-lenken er skjult til siden praktisk-bruk/_eksterne er klar */}</p>}
     <div class="ext-list">
       {entries.map(({ item, Content }) => (
         <details class="ext-card">
@@ -23,12 +24,12 @@ const entries = await Promise.all(items.map(async (item) => ({ item, Content: (a
             <span class="ext-card__desc">{item.data.description}</span>
           </summary>
           <div class="ext-card__body">
-          <h4>Slik får du tak i den</h4>
+          <h4>{t('ext.how')}</h4>
           <div class="ext-card__how"><Content /></div>
           <p class="ext-card__link">
-            <a class="btn" href={item.data.url} target="_blank" rel="noopener">{item.data.linkLabel} ↗<span class="sr-only"> (åpnes i ny fane)</span></a>
+            <a class="btn" href={item.data.url} target="_blank" rel="noopener">{item.data.linkLabel} ↗<span class="sr-only"> {t('a11y.newTab')}</span></a>
           </p>
-          <p class="ext-card__owner">Eier: {item.data.ownerName}, <a href={`mailto:${item.data.ownerEmail}`}>{item.data.ownerEmail}</a></p>
+          <p class="ext-card__owner">{t('ext.owner')} {item.data.ownerName}, <a href={`mailto:${item.data.ownerEmail}`}>{item.data.ownerEmail}</a></p>
           <p class="ext-card__url"><code>{item.data.url}</code></p>
           </div>
         </details>

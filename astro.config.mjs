@@ -7,4 +7,9 @@ export default defineConfig({
   base: '/ki-deling',
   output: 'static',
   integrations: [mdx()],
+  i18n: {
+    defaultLocale: 'nb',
+    locales: ['nb', 'en'],
+    routing: { prefixDefaultLocale: false }, // / = norsk, /en/ = engelsk
+  },
 });

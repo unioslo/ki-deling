@@ -1,0 +1,33 @@
+---
+import { render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import { getLang, useTranslations, localizedPath } from "../utils/i18n.ts";
+
+const { item } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { Content } = await render(item);
+const data = item.data;
+const schoolHref = localizedPath(lang, "ki-skolen");
+---
+
+<Layout title={data.title}>
+  <main class="container" style="max-width:960px;">
+    <Breadcrumb crumbs={[
+      { label: t('nav.home'), href: localizedPath(lang) },
+      { label: t('school.title'), href: schoolHref },
+      { label: data.title },
+    ]} />
+
+    <article class="section" style="padding-top:2rem;">
+      <div class="back-sticky"><a href={schoolHref} class="btn btn--ghost back-sticky__btn">{t('school.back')}</a></div>
+      <h1>{data.title}</h1>
+      <p class="section-lead">{data.summary}</p>
+
+      <div class="detail-content">
+        <Content />
+      </div>
+    </article>
+  </main>
+</Layout>

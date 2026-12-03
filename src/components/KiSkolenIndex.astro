@@ -1,0 +1,77 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import Icon from "./Icon.astro";
+import Accordion from "./Accordion.astro";
+import KiSkolenOversikt from "./KiSkolenOversikt.astro";
+import { getLang, useTranslations, localizedPath } from "../utils/i18n.ts";
+import { getLessons } from "../utils/lessons.ts";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const lessons = await getLessons(lang, { includeDrafts: true });
+---
+
+<Layout title={t('school.title')}>
+  <main class="container">
+    <Breadcrumb crumbs={[
+      { label: t('nav.home'), href: localizedPath(lang) },
+      { label: t('school.title') },
+    ]} />
+
+    <section class="section" style="padding-top:2rem;">
+      <h1>{t('school.h1')}</h1>
+      <p class="section-lead ks-lead">
+        {t('school.lead.before')} <a href="https://www.uio.no/tjenester/it/kurs/alle/ki/ki-intro/">{t('school.lead.link')}</a>{t('school.lead.after')}
+      </p>
+
+      <div class="ks-narrow">
+        <div class="cards ks-cards">
+          {lessons.map(({ slug, entry: { data } }) => {
+            const inner = (
+              <>
+                <div class="nav-card__head">
+                  <div class="nav-card__icon" aria-hidden="true"><Icon name={data.icon} /></div>
+                  <h3>{data.title}</h3>
+                </div>
+                <p>{data.summary}</p>
+                {data.draft
+                  ? <p><em>{t('school.comingSoon')}</em></p>
+                  : <span class="nav-card__cta">{t('school.readMore')}</span>}
+              </>
+            );
+            return data.draft
+              ? <div class="nav-card">{inner}</div>
+              : <a class="nav-card" href={localizedPath(lang, `ki-skolen/${slug}/`)}>{inner}</a>;
+          })}
+        </div>
+
+        <div class="ks-oversikt">
+          <Accordion title={t('school.overview.title')} subtitle={t('school.overview.subtitle')}>
+            <KiSkolenOversikt caption={t('school.overview.caption')} />
+          </Accordion>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* Figur og kort har samme bredde som leksjonssidene (960px), med tre kort på hver rad */
+  .ks-narrow, .ks-lead { max-width: 960px; }
+  .ks-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.44rem;
+    margin-top: 2.4rem;
+  }
+  .ks-oversikt { margin-top: 2.4rem; }
+  .ks-cards .nav-card { padding: 1.6rem; }
+  .ks-cards .nav-card__head { gap: 0.96rem; }
+  .ks-cards .nav-card__icon { width: 44px; height: 44px; }
+  @media (max-width: 620px) {
+    .ks-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 420px) {
+    .ks-cards { grid-template-columns: 1fr; }
+  }
+</style>

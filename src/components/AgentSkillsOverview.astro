@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import Icon from "./Icon.astro";
+import { getLang, useTranslations, localizedPath, pageHref } from "../utils/i18n.ts";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+// Katalogsidene er foreløpig bare på norsk, så lenkene faller tilbake til norsk via pageHref.
+---
+
+<Layout title={t('skills.title')}>
+  <main class="container">
+    <Breadcrumb crumbs={[
+      { label: t('home.title'), href: localizedPath(lang) },
+      { label: t('nav.practical'), href: pageHref(lang, 'praktisk-bruk') },
+      { label: t('skills.title') },
+    ]} />
+
+    <section class="section" style="padding-top:2rem;">
+      <h1>{t('skills.title')}</h1>
+      <p class="section-lead">{t('skills.lead')}</p>
+
+      <div class="cards" style="margin-top:2.4rem;">
+        <a class="nav-card" href={pageHref(lang, 'praktisk-bruk/agent-skills/kontor')}>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="puzzle" /></div>
+          <h3>{t('skills.office.title')}</h3>
+          <p>{t('skills.office.desc')}</p>
+          <span class="nav-card__cta">{t('skills.office.cta')}</span>
+        </a>
+
+        <a class="nav-card" href={pageHref(lang, 'praktisk-bruk/agent-skills/utvikling')}>
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="developer" /></div>
+          <h3>{t('skills.dev.title')}</h3>
+          <p>{t('skills.dev.desc')}</p>
+          <span class="nav-card__cta">{t('skills.dev.cta')}</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

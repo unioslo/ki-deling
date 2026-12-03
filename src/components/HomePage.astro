@@ -1,0 +1,78 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "./Icon.astro";
+import { getLang, useTranslations, pageHref } from "../utils/i18n.ts";
+import { getPage } from "../utils/pages.ts";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { data: page, Content: Intro } = await getPage(lang, 'index');
+const href = (path: string) => pageHref(lang, path);
+---
+
+<Layout title={t('home.title')}>
+  <section class="hero">
+    <div class="hero__inner">
+      <h1>{page.h1}</h1>
+      <Intro />
+    </div>
+  </section>
+
+  <main class="container section" style="padding-top:2.8rem;">
+    <div class="cards">
+
+      <div class="nav-card nav-card--wide">
+        <div class="nav-card__head">
+          <div class="nav-card__icon" aria-hidden="true"><Icon name="toolbox" /></div>
+          <h3>{t('nav.practical')}</h3>
+        </div>
+        <p>{t('home.practical.text')}</p>
+        <div class="subcards" style="margin-top: 2rem;">
+          <a class="nav-card nav-card--sub" href={href("praktisk-bruk/assistent")}>
+            <div class="nav-card__head">
+              <div class="nav-card__icon" aria-hidden="true"><Icon name="chat" /></div>
+              <h3>{t('home.assistant.title')}</h3>
+            </div>
+            <p>{t('home.assistant.text')}</p>
+            <span class="nav-card__cta">{t('home.assistant.cta')}</span>
+          </a>
+          <a class="nav-card nav-card--sub" href={href("praktisk-bruk/agent-skills")}>
+            <div class="nav-card__head">
+              <div class="nav-card__icon" aria-hidden="true"><Icon name="wrench" /></div>
+              <h3>{t('home.skills.title')}</h3>
+            </div>
+            <p>{t('home.skills.text')}</p>
+            <span class="nav-card__cta">{t('home.skills.cta')}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="subcards nav-card--wide">
+        <a class="nav-card" href={href("ki-skolen")}>
+          <div class="nav-card__head">
+            <div class="nav-card__icon" aria-hidden="true"><Icon name="graduation" /></div>
+            <h3>{t('nav.school')}</h3>
+          </div>
+          <p>{t('home.school.text')}</p>
+          <span class="nav-card__cta">{t('home.school.cta')}</span>
+        </a>
+
+        <a class="nav-card" href={href("ki-veikart")}>
+          <div class="nav-card__head">
+            <div class="nav-card__icon" aria-hidden="true"><Icon name="signpost" /></div>
+            <h3>{t('nav.roadmap')}</h3>
+          </div>
+          <p>{t('home.roadmap.text')}</p>
+          <span class="nav-card__cta">{t('home.roadmap.cta')}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="banner" style="margin-top:2rem;">
+      <span>ℹ️</span>
+      <div>
+        <strong>{t('home.data.strong')}</strong> {t('home.data.before')} <a href="https://www.uio.no/tjenester/ki/retningslinjer/index.html" target="_blank" rel="noopener">{t('home.data.link')}</a>.
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -37,3 +37,20 @@ export const purposeLabels: Record<string, string> = {
   plan: 'Planlegge og forstå',
   learn: 'Lære og forbedre arbeidsform',
 };
+
+// ── English ──────────────────────────────────────────────────────────────────
+export const domainLabelsEn: Record<string, string> = {
+  general: 'General', frontend: 'Frontend', backend: 'Backend', platform: 'Platform',
+  auth: 'Security / Auth', observability: 'Observability', testing: 'Testing',
+};
+export const levelLabelsEn: Record<string, string> = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+export const workAreaLabelsEn: Record<string, string> = { development: 'Development', office: 'Office', learning: 'Learning', automation: 'Automation' };
+export const purposeLabelsEn: Record<string, string> = {
+  create: 'Create and set up', review: 'Review and quality-assure', plan: 'Plan and understand', learn: 'Learn and improve ways of working',
+};
+
+export function getLabels(lang: 'nb' | 'en') {
+  return lang === 'en'
+    ? { domain: domainLabelsEn, level: levelLabelsEn, workArea: workAreaLabelsEn, purpose: purposeLabelsEn }
+    : { domain: domainLabels, level: levelLabels, workArea: workAreaLabels, purpose: purposeLabels };
+}

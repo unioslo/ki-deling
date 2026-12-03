@@ -1,0 +1,8 @@
+---
+import HomePage from "../../components/HomePage.astro";
+import { allLangPaths } from "../../utils/routes.ts";
+
+export const getStaticPaths = allLangPaths;
+---
+
+<HomePage />

@@ -1,10 +1,19 @@
-import { levelLabels, purposeLabels } from "../utils/labels.ts";
+import { levelLabels as nbLevelLabels, purposeLabels as nbPurposeLabels } from "../utils/labels.ts";
 
 const initialized = new WeakSet();
 
-const technicalLabels = {
+const defaultStrings = {
+  count: "Viser {n} av {total} skills",
+  all: "Alle",
+  remove: "Fjern {label}",
+  tags: "Tags",
+  tagsEmpty: "Ingen tags matcher",
+  workAreas: "Arbeidsområder",
+  workAreasEmpty: "Ingen arbeidsområder matcher",
+  fewer: "Færre filtre",
+  more: "Flere filtre",
   technical: "Tekniske skills",
-  "non-technical": "Ikke-tekniske skills",
+  nonTechnical: "Ikke-tekniske skills",
 };
 
 
@@ -32,7 +41,12 @@ function parseArray(value, context) {
     workAreaLabels = {},
     tags = [],
     tagCounts = {},
+    strings: customStrings = {},
+    levelLabels = nbLevelLabels,
+    purposeLabels = nbPurposeLabels,
   } = config;
+  const strings = { ...defaultStrings, ...customStrings };
+  const technicalLabels = { technical: strings.technical, "non-technical": strings.nonTechnical };
 
    function get(id) {
      const element = root.querySelector(`#${id}`);
@@ -126,7 +140,7 @@ function parseArray(value, context) {
     });
 
     resultCount.textContent =
-      `Viser ${visible} av ${cards.length} skills`;
+      strings.count.replace("{n}", visible).replace("{total}", cards.length);
 
     const active =
       Boolean(state.search) ||
@@ -166,7 +180,7 @@ function parseArray(value, context) {
       container.appendChild(button);
     }
 
-    addChip("ALL", "Alle");
+    addChip("ALL", strings.all);
 
     values.forEach((item) => {
       addChip(
@@ -311,7 +325,7 @@ function parseArray(value, context) {
         remove.textContent = "×";
         remove.setAttribute(
           "aria-label",
-          `Fjern ${labelFor(value)}`
+          strings.remove.replace("{label}", labelFor(value))
         );
 
         remove.addEventListener("click", () => {
@@ -389,8 +403,8 @@ function parseArray(value, context) {
     selected: state.tags,
     labelFor: (tag) => tag,
     counts: tagCounts,
-    title: "Tags",
-    emptyMessage: "Ingen tags matcher",
+    title: strings.tags,
+    emptyMessage: strings.tagsEmpty,
   });
 
   const workAreaDropdown = createDropdown({
@@ -399,8 +413,8 @@ function parseArray(value, context) {
     selected: state.workAreas,
     labelFor: (area) => workAreaLabels[area] || area,
     counts: workAreaCounts,
-    title: "Arbeidsområder",
-    emptyMessage: "Ingen arbeidsområder matcher",
+    title: strings.workAreas,
+    emptyMessage: strings.workAreasEmpty,
   });
 
   const advancedToggle = root.querySelector("#toggle-advanced");
@@ -412,7 +426,7 @@ function parseArray(value, context) {
 
       const textSpan = advancedToggle.querySelector(".btn-toggle-filters__text");
       if (textSpan) {
-        textSpan.textContent = open ? "Færre filtre" : "Flere filtre";
+        textSpan.textContent = open ? strings.fewer : strings.more;
       }
       advancedToggle.setAttribute("aria-expanded", String(open));
     });

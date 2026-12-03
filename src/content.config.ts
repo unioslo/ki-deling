@@ -3,7 +3,7 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
 const assistent = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/assistent" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/assistent", generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, "") }),
   schema: z.object({
     title: z.string(),
     slug: z.string(),
@@ -42,6 +42,16 @@ const guides = defineCollection({
   }),
 });
 
+// Sideinnhold (innledninger, korte tekstsider) som markdown per språk: src/content/pages/<språk>/<navn>.md
+const pages = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/pages", generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, "") }),
+  schema: z.object({
+    title: z.string(),
+    h1: z.string().optional(),
+    cta: z.object({ label: z.string(), href: z.string() }).optional(),
+  }),
+});
+
 const kiSkolen = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/ki-skolen" }),
   schema: z.object({
@@ -76,4 +86,5 @@ export const collections = {
   eksterne,
   guides,
   kiSkolen,
+  pages,
 };

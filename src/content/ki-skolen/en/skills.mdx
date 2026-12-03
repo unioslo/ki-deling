@@ -1,0 +1,105 @@
+---
+title: "Skills"
+summary: "What a skill is and why to use one."
+icon: "puzzle"
+order: 3
+draft: false
+---
+import Callout from '../../../components/Callout.astro';
+import Accordion from '../../../components/Accordion.astro';
+import SkillFigure from '../../../components/SkillFigure.astro';
+import { localizedPath as L, pageHref } from '../../../utils/i18n.ts';
+
+## What is a skill?
+
+An <a href={L('en', 'ki-skolen/agenter')}>AI agent</a> can do a lot, but it is general. A skill is a package of instructions that teaches the agent to do one specific task in one specific way. One example is a skill that quality-checks Norwegian text according to the plain-language (klarspråk) principles.
+
+Think of the agent as a skilled cook who can make many different dishes. A skill is the recipe for exactly this dish: it says what is to be done, in which order, and what a good result looks like.
+
+<SkillFigure variant="uten-med" caption="The same agent, but with a skill it gets a recipe to follow, and the result is tailored to the task." />
+
+A skill can contain:
+
+- **Instructions and way of working:** what is to be done, in which order, and what a good result looks like.
+- **Scripts** that perform tasks.
+- **Explanations of how the agent can interact with other IT systems** via API, for example FS, Nettskjema and Canvas.
+- **Guidance on how the agent uses MCP servers** that are already connected to the agent. MCP is a standard way for agents to connect to tools and data.
+- **Templates and professional guidelines**, for example a ready-made template for what the result should look like, or rules and examples the agent should follow.
+
+A skill is thus a combination of an assistant's ready-made prompt (pre-prompt) and a set of abilities you can define in advance. You could say that a skill is to the AI agent what the assistant instruction is to an AI chat.
+
+## Why use skills?
+
+- **You don't have to explain the same thing again.** The instructions are written once.
+- **The result is more consistent from time to time.** The agent follows the same recipe every time.
+- **Skills can be shared.** A skill that you or a colleague has made can be used by others. They follow an open standard, <a href="https://agentskills.io">Agent Skills</a>, and are therefore not locked to a single agent.
+
+You can find ready-made skills in the catalogues under Practical use:
+
+- <a href={pageHref('en', 'praktisk-bruk/agent-skills/kontor')}>Agent skills for office and learning</a>
+- <a href={pageHref('en', 'praktisk-bruk/agent-skills/utvikling')}>Developer agent skills</a>
+
+<Accordion title="How is a skill built?" subtitle="Technical explanation with figure">
+
+A skill is a folder. The instructions are in a text file that must always be named `SKILL.md`. That is the file the agent looks for. The file has a name, a short description and the instructions themselves. The folder can also contain background material (for example in `references/`) and scripts (in `scripts/`).
+
+```text
+klarsprak/
+├── SKILL.md        ← always this file name
+├── references/     ← background and examples (optional)
+└── scripts/        ← scripts the agent can run (optional)
+```
+
+### What a simple skill can look like
+
+This is the content of `SKILL.md` for a simplified plain-language skill. At the top are the name and description, which the agent uses to decide when the skill fits. Below are the instructions, written as if to a colleague.
+
+```markdown
+---
+name: klarsprak
+description: Edit and quality-check Norwegian text according to the plain-language principles. Use when the user asks to improve, correct or review a text in Norwegian.
+---
+
+# Plain language
+
+When you are given a Norwegian text to review:
+
+1. Find sentences that are long or hard to understand.
+2. Use short sentences and the active voice.
+3. Replace unnecessary foreign words and anglicisms with Norwegian words.
+4. Keep the meaning and the author's tone.
+5. Show your changes briefly, and explain why.
+```
+
+### Where do I put the skill?
+
+For the agent to find the skill, the folder must be in a place the agent reads from. The location depends on which agent you use. As an example, Claude Code looks in these places:
+
+- `~/.claude/skills/klarsprak/SKILL.md` for skills you want available in all projects.
+- `.claude/skills/klarsprak/SKILL.md` in a project folder for skills that apply only to that project.
+
+Other agents use their own folders, so check your agent's documentation. The folder name should be the same as `name` in `SKILL.md`.
+
+The agent first reads only the name and description of all the skills it has access to. When your task matches a skill, it opens the whole skill. This keeps the agent fast and tidy even if it knows many skills.
+
+<SkillFigure variant="oppslag" caption="The agent first knows only the name and description. When a skill fits, the full content is opened." />
+
+</Accordion>
+
+## Make a skill yourself
+
+You don't have to write a skill by hand. You can ask an AI agent to create it for you by describing in plain language what the skill should contain. For example, say what the task is, how you want it to be solved, and what a good result looks like. The agent creates the folder and `SKILL.md`, and can also put it in the right place on your computer.
+
+<Callout type="example" title="Example of what you can write to the agent">
+"Create a skill that helps me write meeting minutes. It should take my notes, set out participants, decisions and tasks with a responsible person and a deadline, and use short sentences."
+</Callout>
+
+Always read through what the agent has made, and test the skill on a small task before using it for anything important. Correct the instructions if the result is not what you want.
+
+## Exercise caution
+
+A skill can contain scripts the agent can run on your computer. Therefore, only use skills from sources you trust, and read through the content before you start using it. Skills shared on this site are reviewed, but you are still responsible for what the agent does on your computer.
+
+<Callout type="warning" title="Read before you install">
+Skills give the agent new abilities, and some of them can read files or run commands. Don't use skills you haven't checked, and always consider which data the agent gets access to.
+</Callout>

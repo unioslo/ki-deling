@@ -1,0 +1,54 @@
+---
+title: "API"
+summary: "What an API is, and how an agent app uses an API to talk to a language model over the internet."
+icon: "link"
+order: 4
+draft: false
+---
+import Callout from '../../../components/Callout.astro';
+import ApiFigure from '../../../components/ApiFigure.astro';
+import Accordion from '../../../components/Accordion.astro';
+import { localizedPath as L, pageHref } from '../../../utils/i18n.ts';
+
+## What is an API?
+
+An API is an interface that lets two IT systems communicate and exchange data. It determines which requests the systems can send, and how they should respond. API stands for *Application Programming Interface*.
+
+When you download an agent app to your laptop or workstation and want to connect it to the language models available at UiO, you need to set up the API connection between the two.
+
+<ApiFigure variant="veier" caption="Both a ready-made chat window and your own app connect to the language model through the same API. The difference is who has set up the connection." />
+
+To ensure that only authorised users can contact the language model, access is protected with an API key. The API key works as a digital access key: the app uses it to identify itself when it sends questions to the language model.
+
+
+## Why do I need an API key?
+
+Elsewhere at UiO you log in with a username and password, often with two-factor authentication. Then it is you who are present and identify yourself. This also applies in an AI chat, where the service takes care of the connection to the language model for you. A program you set up yourself cannot log in in the same way, which is why APIs use an API key instead.
+
+API keys work slightly differently from a password: while your UiO password gives you access to many services at UiO, for example the calendar, internal web pages, student data from FS, Canvas and other systems (depending on your access level), an API key only gives access to one specific service. An API key for gpt.uio.no gives access to the models in gpt.uio.no, an API key for Canvas gives access to Canvas, and so on. This means that if a key ends up in the wrong hands, for example if you unfortunately share the key in a prompt in an AI chat, exactly that key can be revoked, and you can easily create a new one without affecting all your other accesses.
+
+<Callout type="warning" title="Keep the key secret">
+The key works like a password, and everything the app does with it happens at your expense and in your name. Don't paste API keys into chats, emails or code you share. Put them in settings or environment variables on your own computer, and create a new key if it has ended up in the wrong place. You can find information about API keys through GPT UiO on <a href="https://www.uio.no/tjenester/it/ki/gpt-uio/hjelp/api/">UiO's guidance pages</a> (in Norwegian).
+</Callout>
+
+
+<Accordion title="How does an API work between an agent app and a language model?" subtitle="Technical explanation with figures">
+
+Imagine an agent app running on your laptop. The language model itself does not run on the laptop. It runs on servers at UiO and is available via gpt.uio.no. The agent app therefore uses an API to reach the model over the internet.
+
+<ApiFigure variant="oversikt" caption="The agent app on the laptop sends a request over the internet to the language model on gpt.uio.no and gets a reply back." />
+
+The exchange itself takes place in four steps:
+
+<ApiFigure variant="forløp" caption="The sequence of a request from the agent app to the language model and back." />
+
+1. The agent app sends a request with your prompt and an API key.
+2. gpt.uio.no checks that the key is valid and passes the prompt on to the language model.
+3. The language model creates a reply, which is sent back over the internet.
+4. The agent app uses the reply and, if relevant, moves on to the next task.
+
+</Accordion>
+
+## Exercise caution
+
+The request leaves your laptop and goes over the network to UiO's servers. The traffic is encrypted (HTTPS), but that also means that what you send in the prompt leaves your computer. Therefore always consider which data you send, just as when you use an AI chat. See <a href={pageHref('en', 'praktisk-bruk')}>Practical use</a> for guidance on data levels.

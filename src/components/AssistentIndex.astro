@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from "astro:content";
+import ContentIndexLayout from "../layouts/ContentIndexLayout.astro";
+import ExternalCards from "./ExternalCards.astro";
+import { getLang, useTranslations, localizedPath, pageHref } from "../utils/i18n.ts";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const assistent = (await getCollection("assistent")).filter((i) => (lang === 'en') === i.id.startsWith('en/'));
+
+function extractDescription(body: string) {
+  const m = body.match(/##\s*(?:Hvordan bruker du det|How do you use it|Fremgangsmåte|Procedure)\s*\n\s*([\s\S]*?)(?=##|$)/i);
+  if (!m) return "";
+  const text = m[1].trim().replace(/\r/g, "").replace(/\n/g, " ");
+  return text.substring(0, 120) + (text.length > 120 ? "…" : "");
+}
+function extractPrompt(body: string) {
+  const m = body.match(/##\s*(?:Prompt-eksempel|Example prompt|Prompt example)[\s\S]*?```(?:\w*\n)?([\s\S]*?)```/i);
+  return m ? m[1].trim().replace(/\r/g, "") : "";
+}
+
+const items = await Promise.all(
+  assistent.map(async (item) => {
+    const { Content } = await render(item);
+    return { item, Content, howTo: extractDescription(item.body ?? ''), prompt: extractPrompt(item.body ?? '') };
+  })
+);
+
+const allCategories = [...new Set(items.map(i => i.item.data.category))].sort();
+const allApps = [...new Set(items.flatMap(i => i.item.data.applications || []))].sort();
+---
+
+<ContentIndexLayout
+  pageTitle={t('assist.pageTitle')}
+  h1={t('assist.h1')}
+  sectionLead={t('assist.lead')}
+  breadcrumbs={[
+    { label: t('home.title'), href: localizedPath(lang) },
+    { label: t('nav.practical'), href: pageHref(lang, 'praktisk-bruk') },
+    { label: t('assist.pageTitle') },
+  ]}
+  items={items}
+  allCategories={allCategories}
+  allApps={allApps}
+  collectionType="assistent"
+  modalUrlBase={`${pageHref(lang, 'praktisk-bruk/assistent')}/`}
+  emptyMessage={t('assist.empty')}>
+  <ExternalCards type="assistent" heading={t('assist.extHeading')} showAllLink />
+</ContentIndexLayout>

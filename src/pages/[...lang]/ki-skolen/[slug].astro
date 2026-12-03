@@ -1,0 +1,17 @@
+---
+import KiSkolenLesson from "../../../components/KiSkolenLesson.astro";
+import { getLessons } from "../../../utils/lessons.ts";
+import { pathsFor } from "../../../utils/routes.ts";
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of ["nb", "en"] as const) {
+    for (const { slug, entry } of await getLessons(lang)) out.push({ lang, params: { slug }, props: { item: entry } });
+  }
+  return pathsFor(out);
+}
+
+const { item } = Astro.props;
+---
+
+<KiSkolenLesson item={item} />

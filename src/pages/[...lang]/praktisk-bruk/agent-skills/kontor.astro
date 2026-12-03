@@ -1,0 +1,8 @@
+---
+import AgentSkillsCatalogue from "../../../../components/AgentSkillsCatalogue.astro";
+import { allLangPaths } from "../../../../utils/routes.ts";
+
+export const getStaticPaths = allLangPaths;
+---
+
+<AgentSkillsCatalogue variant="kontor" />

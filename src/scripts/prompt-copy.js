@@ -24,8 +24,13 @@ function fallbackCopy(text, done) {
   document.body.removeChild(ta);
 }
 
+const isEn = () => document.documentElement.lang === 'en';
+const L = () => isEn()
+  ? { toast: 'Copied to clipboard', copy: 'Copy', copied: 'Copied ✓', aria: 'Copy to clipboard' }
+  : { toast: 'Kopiert til utklippstavlen', copy: 'Kopier', copied: 'Kopiert ✓', aria: 'Kopier til utklippstavlen' };
+
 export function copyText(text) {
-  const done = () => showToast('Kopiert til utklippstavlen');
+  const done = () => showToast(L().toast);
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
   } else {
@@ -44,12 +49,12 @@ export function addCopyButtons(container) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-btn';
-    btn.textContent = 'Kopier';
-    btn.setAttribute('aria-label', 'Kopier til utklippstavlen');
+    btn.textContent = L().copy;
+    btn.setAttribute('aria-label', L().aria);
     btn.addEventListener('click', () => {
       copyText(pre.textContent);
-      btn.textContent = 'Kopiert ✓';
-      setTimeout(() => { btn.textContent = 'Kopier'; }, 2000);
+      btn.textContent = L().copied;
+      setTimeout(() => { btn.textContent = L().copy; }, 2000);
     });
     wrap.appendChild(btn);
   });

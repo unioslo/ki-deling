@@ -3,7 +3,14 @@ import Layout from "./Layout.astro";
 import { getCollection } from "astro:content";
 import ContentFilter from "../components/ContentFilter.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
-import { domainLabels, domainClasses, workAreaLabels, purposeLabels } from "../utils/labels.ts";
+import { domainClasses, getLabels } from "../utils/labels.ts";
+import { getLang, pageHref, useSection } from "../utils/i18n.ts";
+import { skillMeta, skillLangName } from "../content/skills-meta.ts";
+
+const lang = getLang(Astro.currentLocale);
+const labels = getLabels(lang);
+const L = useSection(lang, 'skillsList');
+const stringsForScript = useSection(lang, 'skillsScript');
 
 interface Crumb { label: string; href?: string; }
 interface Props {
@@ -29,7 +36,14 @@ const hide = new Set(hideFilters);
 // "Flere filtre" only makes sense when at least one advanced filter is shown.
 const hasAdvanced = !hide.has('workarea') || !hide.has('tag');
 // Tell the client script which filter groups are not rendered on this page.
-const filterConfig = { ...baseFilterConfig, hidden: hideFilters };
+const filterConfig = {
+  ...baseFilterConfig,
+  hidden: hideFilters,
+  workAreaLabels: labels.workArea,
+  levelLabels: labels.level,
+  purposeLabels: labels.purpose,
+  strings: stringsForScript,
+};
 
 const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.data.slug, g]));
 ---
@@ -48,7 +62,7 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
 
         <div class="banner" style="margin:2.4rem 0;">
           <span>&#x1F9ED;</span>
-          <div><strong>Tips:</strong> Finn en skill ved å filtrere eller søke. Klikk på et kort for å åpne skillen med bruksanvisning, installering og nedlasting.</div>
+          <div><strong>{L.tipLabel}</strong> {L.tip}</div>
         </div>
 
         <div class="toolbar">
@@ -57,40 +71,40 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
               <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
-              <input type="text" id="search" placeholder="Søk etter skill eller nøkkelord …" aria-label="Søk" />
+              <input type="text" id="search" placeholder={L.searchPh} aria-label={L.search} />
             </div>
           </div>
 
-          {!hide.has('domain') && <div class="filter-row" id="filter-domain"><span class="filter-row__label">Domene</span></div>}
-          <div class="filter-row" id="filter-purpose"><span class="filter-row__label">Formål</span></div>
-          {!hide.has('level') && <div class="filter-row" id="filter-level"><span class="filter-row__label">Nivå</span></div>}
-          {!hide.has('technical') && <div class="filter-row" id="filter-technical"><span class="filter-row__label">Type</span></div>}
+          {!hide.has('domain') && <div class="filter-row" id="filter-domain"><span class="filter-row__label">{L.domain}</span></div>}
+          <div class="filter-row" id="filter-purpose"><span class="filter-row__label">{L.purpose}</span></div>
+          {!hide.has('level') && <div class="filter-row" id="filter-level"><span class="filter-row__label">{L.level}</span></div>}
+          {!hide.has('technical') && <div class="filter-row" id="filter-technical"><span class="filter-row__label">{L.type}</span></div>}
 
           {hasAdvanced && (
           <button class="link-btn toolbar__advanced-toggle" type="button" id="toggle-advanced" aria-expanded="false">
-            Flere filtre
+            {L.moreFilters}
           </button>
           )}
 
           {hasAdvanced && (
           <div class="toolbar__advanced" id="toolbar-advanced">
             {!hide.has('workarea') && <div class="filter-row" id="filter-workarea">
-              <span class="filter-row__label">Arbeidsområde</span>
+              <span class="filter-row__label">{L.workArea}</span>
               <div class="tag-dropdown">
-                <button class="tag-dropdown__trigger chip" id="workarea-trigger" type="button" aria-expanded="false" aria-controls="workarea-panel">Arbeidsområder &#9662;</button>
+                <button class="tag-dropdown__trigger chip" id="workarea-trigger" type="button" aria-expanded="false" aria-controls="workarea-panel">{L.workAreas} &#9662;</button>
                 <div class="tag-dropdown__panel" id="workarea-panel">
-                  <input type="text" class="tag-dropdown__search" id="workarea-search" placeholder="Søk i arbeidsområder…" />
+                  <input type="text" class="tag-dropdown__search" id="workarea-search" placeholder={L.searchWa} />
                   <div class="tag-dropdown__list" id="workarea-list"></div>
                 </div>
               </div>
               <div class="tag-pills" id="workarea-pills"></div>
             </div>}
             {!hide.has('tag') && <div class="filter-row" id="filter-tag">
-              <span class="filter-row__label">Tag</span>
+              <span class="filter-row__label">{L.tag}</span>
               <div class="tag-dropdown">
-                <button class="tag-dropdown__trigger chip" id="tag-trigger" type="button" aria-expanded="false" aria-controls="tag-panel">Tags &#9662;</button>
+                <button class="tag-dropdown__trigger chip" id="tag-trigger" type="button" aria-expanded="false" aria-controls="tag-panel">{L.tags} &#9662;</button>
                 <div class="tag-dropdown__panel" id="tag-panel">
-                  <input type="text" class="tag-dropdown__search" id="tag-search" placeholder="Søk i tags…" />
+                  <input type="text" class="tag-dropdown__search" id="tag-search" placeholder={L.searchTags} />
                   <div class="tag-dropdown__list" id="tag-list"></div>
                 </div>
               </div>
@@ -102,7 +116,7 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
 
         <div class="result-meta">
           <span id="result-count" role="status" aria-live="polite"></span>
-          <button class="link-btn" id="reset-filters" hidden>Nullstill filtre</button>
+          <button class="link-btn" id="reset-filters" hidden>{L.reset}</button>
         </div>
 
         <div class="usecase-grid" id="grid">
@@ -110,7 +124,11 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
             const d = item.data;
             const searchTerms = [d.title, d.description, ...(d.tags || [])].join(" ").toLowerCase();
             const domainClass = domainClasses[d.domain] || "badge--neutral";
-            const domainLabel = domainLabels[d.domain] || d.domain;
+            const domainLabel = labels.domain[d.domain] || d.domain;
+            const meta = skillMeta[d.slug];
+            const title = (lang === 'en' && meta?.en?.title) || d.title;
+            const description = (lang === 'en' && meta?.en?.description) || d.description;
+            const skillLang = meta?.lang ?? 'nb';
             return (
               <article
                 class="usecase-card usecase-card--link"
@@ -126,28 +144,29 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
               >
                 <div class="usecase-card__badges">
                   {!hide.has('domain') && <span class={`badge ${domainClass}`}>{domainLabel}</span>}
-                  {d.purpose && <span class="badge badge--purpose" data-purpose={d.purpose}>{purposeLabels[d.purpose] || d.purpose}</span>}
+                  {d.purpose && <span class="badge badge--purpose" data-purpose={d.purpose}>{labels.purpose[d.purpose] || d.purpose}</span>}
                   {!hide.has('level') && (
                     <span class={`badge badge--level-${d.level}`}>
-                      {d.level === 'beginner' ? 'Begynner' : d.level === 'intermediate' ? 'Middels' : 'Avansert'}
+                      {L[d.level as 'beginner' | 'intermediate' | 'advanced']}
                     </span>
                   )}
                   {!hide.has('technical') && (
                     <span class={`badge ${d.technical ? 'badge--technical' : 'badge--non-technical'}`}>
-                      {d.technical ? 'Teknisk' : 'Ikke-teknisk'}
+                      {d.technical ? L.technical : L.nonTechnical}
                     </span>
                   )}
                   {!hide.has('workarea') && (d.workArea || []).map((wa: string) => (
-                    <span class="badge badge--wa">{workAreaLabels[wa] || wa}</span>
+                    <span class="badge badge--wa">{labels.workArea[wa] || wa}</span>
                   ))}
                   {d.source === 'uio' && <span class="badge badge--source-uio">UiO</span>}
-                  {guideMap[d.slug] && <span class="badge badge--setup">🔧 Krever oppsett</span>}
+                  {guideMap[d.slug] && <span class="badge badge--setup">{L.setup}</span>}
+                  <span class="badge badge--lang" lang={skillLang} title={`${L.langLabel} ${skillLangName[skillLang][lang]}`}>{skillLang === 'nb' ? 'NO' : 'EN'}<span class="visually-hidden"> – {L.langLabel} {skillLangName[skillLang][lang]}</span></span>
                 </div>
-                <h3><a class="usecase-card__link" href={`${base}skills/${d.slug}`}>{d.title}</a></h3>
-                <p class="usecase-card__desc">{d.description}</p>
+                <h3><a class="usecase-card__link" href={pageHref(lang, `skills/${d.slug}`)}>{title}</a></h3>
+                <p class="usecase-card__desc">{description}</p>
                 {!hide.has('tag') && (
                   <div class="usecase-card__meta">
-                    <div><strong>Tags:</strong> {(d.tags || []).join(', ')}</div>
+                    <div><strong>{L.tagsLabel}</strong> {(d.tags || []).join(', ')}</div>
                   </div>
                 )}
               </article>
@@ -158,16 +177,16 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
         <div class="empty-state" id="no-results" style="display:none;">
-          Ingen skills matcher filtrene dine.<br>Prøv å nullstille filtrene.
+          <Fragment set:html={L.empty} />
         </div>
 
         <div class="banner" style="margin:3.2rem 0 0;">
           <span>🔗</span>
           <div>
-            <strong>Opphav:</strong> Mange av skillene er tilpassede og generaliserte versjoner fra{" "}
-            <a href="https://github.com/navikt/copilot" target="_blank" rel="noopener">Nav Copilot-repositoriet</a> og{" "}
-            <a href="https://github.com/navikt/copilot/tree/main/skills" target="_blank" rel="noopener">skills-mappen</a>.
-            Disse har en merknad øverst på skill-siden med lenke til originalen. Andre er laget for UiO, eller kan komme fra andre kilder.
+            <strong>{L.originLabel}</strong> {L.origin1}{" "}
+            <a href="https://github.com/navikt/copilot" target="_blank" rel="noopener">{L.navRepo}</a> {L.and}{" "}
+            <a href="https://github.com/navikt/copilot/tree/main/skills" target="_blank" rel="noopener">{L.skillsFolder}</a>.
+            {L.origin2}
           </div>
         </div>
         <slot />

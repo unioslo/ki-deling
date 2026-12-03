@@ -1,0 +1,86 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import ContentNb from "../content/ki-veikart.mdx";
+import ContentEn from "../content/en/ki-veikart.mdx";
+import IntroNb from "../content/ki-veikart-intro.mdx";
+import IntroEn from "../content/en/ki-veikart-intro.mdx";
+import { base } from "../utils/base.ts";
+import { combinedDeck } from "../content/ki-veikart-workshop.ts";
+import { getLang, useTranslations, localizedPath } from "../utils/i18n.ts";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const Content = lang === "en" ? ContentEn : ContentNb;
+const Intro = lang === "en" ? IntroEn : IntroNb;
+---
+
+<Layout title={t('veikart.title')}>
+  <main class="container" style="max-width:960px;">
+    <Breadcrumb crumbs={[
+      { label: t('nav.home'), href: localizedPath(lang) },
+      { label: t('veikart.title') },
+    ]} />
+
+    <article class="section" style="padding-top:2rem;">
+      <h1>{t('veikart.h1')}</h1>
+      <p class="section-lead">{t('veikart.lead')}</p>
+
+      <section class="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">{t('veikart.howTo')}</h2>
+        <Intro />
+      </section>
+
+      <div class="toggle-all">
+        <a class="btn btn--primary" href={`${base}downloads/${combinedDeck.file}`} download>{t('veikart.downloadAll')}</a>
+        <button type="button" class="btn btn--ghost" id="toggle-all" data-open={t('veikart.openAll')} data-close={t('veikart.closeAll')}>{t('veikart.openAll')}</button>
+      </div>
+
+      <div class="detail-content">
+        <Content />
+      </div>
+
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</Layout>
+
+<script>
+  import { addCopyButtons } from "../scripts/prompt-copy.js";
+  addCopyButtons(document.querySelector(".detail-content"));
+
+  const btn = document.getElementById("toggle-all");
+  const steps = () => Array.from(document.querySelectorAll<HTMLDetailsElement>("details.accordion--step"));
+  function update() {
+    const all = steps().every((d) => d.open);
+    if (btn) btn.textContent = all ? btn.dataset.close! : btn.dataset.open!;
+  }
+  btn?.addEventListener("click", () => {
+    const open = !steps().every((d) => d.open);
+    steps().forEach((d) => (d.open = open));
+    update();
+  });
+  steps().forEach((d) => d.addEventListener("toggle", update));
+  update();
+</script>
+
+<style>
+  .intro {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--header-bg);
+    border-radius: var(--radius);
+    padding: 1.76rem 2.24rem;
+    margin: 2.4rem 0 0;
+  }
+  .intro h2 { font-size: 1.76rem; margin-bottom: 0.8rem; }
+  .intro :global(ul) { padding-left: 1.92rem; margin: 0; display: grid; gap: 0.56rem; }
+  .toggle-all { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; align-items: center; margin-top: 2.8rem; margin-bottom: 0.8rem; }
+
+  /* Checklist look for tip callouts on this page */
+  .detail-content :global(.callout-box--tip ul) { list-style: none; padding-left: 0; }
+  .detail-content :global(.callout-box--tip ul > li) { position: relative; padding-left: 2.56rem; margin-block: 0.64rem; }
+  .detail-content :global(.callout-box--tip ul > li)::before {
+    content: "✓"; position: absolute; left: 0; font-weight: 800; color: #166534;
+  }
+</style>

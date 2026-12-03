@@ -3,6 +3,7 @@ import Layout from "./Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import AssistantInstructionTip from "../components/AssistantInstructionTip.astro";
 import DataLevelNotice from "../components/DataLevelNotice.astro";
+import { getLang, useTranslations } from "../utils/i18n.ts";
 
 interface Crumb { label: string; href?: string; }
 
@@ -34,10 +35,11 @@ const {
   collectionType, modalUrlBase, emptyMessage,
 } = Astro.props;
 
+const t = useTranslations(getLang(Astro.currentLocale));
 const showCopy = collectionType === 'assistent';
 // Assistant cards are plain links to the detail page (no buttons, no modal)
 const linkCards = collectionType === 'assistent';
-const resultLabel = collectionType === 'assistent' ? 'prompter' : 'oppføringer';
+const resultLabel = collectionType === 'assistent' ? t('assist.promptsLabel') : t('assist.entriesLabel');
 
 const indexConfig = JSON.stringify({
   categories: allCategories,
@@ -45,6 +47,9 @@ const indexConfig = JSON.stringify({
   resultLabel,
   modalUrlBase,
   showCopy,
+  allLabel: t('assist.all'),
+  countTemplate: t('assist.count'),
+  copiedMsg: t('assist.copied'),
 });
 
 ---
@@ -64,15 +69,15 @@ const indexConfig = JSON.stringify({
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="search" placeholder="Søk etter oppgave, verktøy eller nøkkelord …" aria-label="Søk" />
+          <input type="text" id="search" placeholder={t('assist.searchPlaceholder')} aria-label={t('assist.search')} />
         </div>
-        <div class="filter-row" id="filter-verktoy"><span class="filter-row__label">Verktøy</span></div>
-        <div class="filter-row" id="filter-kategori"><span class="filter-row__label">Type</span></div>
+        <div class="filter-row" id="filter-verktoy"><span class="filter-row__label">{t('assist.tools')}</span></div>
+        <div class="filter-row" id="filter-kategori"><span class="filter-row__label">{t('assist.type')}</span></div>
       </div>
 
       <div class="result-meta">
         <span id="result-count" role="status" aria-live="polite"></span>
-        <button class="link-btn" id="reset-filters" hidden>Nullstill filtre</button>
+        <button class="link-btn" id="reset-filters" hidden>{t('assist.reset')}</button>
       </div>
 
       <div class="usecase-grid" id="grid">
@@ -97,13 +102,13 @@ const indexConfig = JSON.stringify({
               </h3>
               <p class="usecase-card__desc">{howTo}</p>
               <div class="usecase-card__meta">
-                <div><strong>Verktøy:</strong> {(d.applications || []).join(', ')}</div>
+                <div><strong>{t('assist.toolsColon')}</strong> {(d.applications || []).join(', ')}</div>
               </div>
               {!linkCards && (
                 <div class="usecase-card__actions">
-                  <button class="btn btn--ghost" data-action="open" data-slug={d.slug}>Veiledning</button>
+                  <button class="btn btn--ghost" data-action="open" data-slug={d.slug}>{t('assist.guide')}</button>
                   {showCopy && (
-                    <button class="btn btn--primary" data-action="copy" data-prompt={prompt}>Kopier prompt</button>
+                    <button class="btn btn--primary" data-action="copy" data-prompt={prompt}>{t('assist.copy')}</button>
                   )}
                 </div>
               )}
@@ -135,15 +140,15 @@ const indexConfig = JSON.stringify({
               <div class="modal__badges" id="modal-badges"></div>
               <h2 id="modal-title"></h2>
             </div>
-            <button class="modal__close" id="modal-close" aria-label="Lukk">&times;</button>
+            <button class="modal__close" id="modal-close" aria-label={t('assist.close')}>&times;</button>
           </div>
           <div class="modal__body" id="modal-body"></div>
           <div class="modal__foot">
-            <a href="#" id="modal-link" class="link-btn">Åpne i egen side →</a>
+            <a href="#" id="modal-link" class="link-btn">{t('assist.openPage')}</a>
             <div style="display:flex;gap:0.8rem;">
-              <button class="btn btn--ghost" id="modal-close-2">Lukk</button>
+              <button class="btn btn--ghost" id="modal-close-2">{t('assist.close')}</button>
               {showCopy && (
-                <button class="btn btn--primary" id="modal-copy">Kopier prompt</button>
+                <button class="btn btn--primary" id="modal-copy">{t('assist.copy')}</button>
               )}
             </div>
           </div>

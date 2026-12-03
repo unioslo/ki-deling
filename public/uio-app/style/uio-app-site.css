@@ -1,0 +1,65 @@
+/*******************************************************************************
+UiO app-profil – tilpasning for dette nettstedet
+
+Header og footer bygger på malsettet «uio-app-profil» (uio-app-global.css, uio-app-header.css og
+uio-app-footer.css, kopiert uendret fra malen).
+Alt som er tilpasset ligger i denne filen, slik at malfilene lett kan oppdateres.
+*******************************************************************************/
+
+/* Tilpasninger av malens globale regler (uio-app-global.css) */
+p { margin: 0; } /* nettstedets egen avstand styres av komponentene; malen setter 20px */
+
+.app-global-wrapper {
+  max-width: 1180px; /* samme bredde som resten av nettstedet */
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+@media (max-width: 1100px) {
+  .app-global-wrapper { padding: 0 15px; }
+}
+
+/* Header: malens oppsett (svart UiO-linje, deretter hvit linje med appnavn).
+   Nettstedets meny ligger til høyre på den hvite linjen, der malen har språk- og brukermeny. */
+#app-header { position: sticky; top: 0; z-index: 50; }
+#app-header p { margin: 0; }
+#app-header-core { background: #fff; color: #18191c; }
+#app-header-core .app-global-wrapper { overflow: visible; position: relative; align-items: center; }
+#header-appname a { color: #18191c; font-weight: 400; }
+#header-appname a:hover { text-decoration: underline; }
+
+/* Menyen (nettstedets navigasjon + malens språkmeny) ligger i malens #header-menu */
+#app-header .site-nav { display: flex; gap: 0.4rem; margin: 0; }
+#header-menu .site-nav a { display: block; width: auto; color: #18191c; font-weight: 500; padding: 0.7rem 1rem; border-radius: 8px; text-decoration: none; }
+#header-menu .site-nav a::before { display: none; } /* malens ikonplass brukes ikke for nettstedsmenyen */
+#header-menu .site-nav a:hover { background: #eceef0; color: #18191c; }
+#header-menu .site-nav a.is-active { background: #18191c; color: #fff; }
+#header-menu a:focus-visible,
+#header-menu button:focus-visible,
+#responsive-menu-button:focus-visible { outline: 3px solid #18191c; outline-offset: 2px; }
+#header-menu { align-items: center; }
+#language-menu .collapsable-menu a { cursor: pointer; }
+#language-menu a.is-unavailable { opacity: 0.55; cursor: not-allowed; text-decoration: none; }
+
+@media (min-width: 1101px) {
+  #header-appname { font-size: 2.4rem; } /* gir plass til menyen på samme linje */
+  #language-menu .collapsable-menu { right: 0; }
+}
+@media (max-width: 1100px) {
+  #app-header .site-nav { flex-direction: column; gap: 0; }
+  #header-menu .site-nav a { padding: 12px 8px; }
+}
+
+/* Prosjektvarsel (proof-of-concept og samarbeidspartnere): eget bånd over footeren,
+   slik at footeren kan beholde malens utseende uendret */
+.poc-notice {
+  background: var(--yellow-bg);
+  color: var(--yellow-text);
+  border-top: 1px solid var(--yellow-border);
+  margin-top: 2rem;
+  padding: 12px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.poc-notice p { margin: 0; }
+.poc-notice p + p { margin-top: 4px; }
+

@@ -1,0 +1,8 @@
+---
+import KiSkolenIndex from "../../../components/KiSkolenIndex.astro";
+import { allLangPaths } from "../../../utils/routes.ts";
+
+export const getStaticPaths = allLangPaths;
+---
+
+<KiSkolenIndex />

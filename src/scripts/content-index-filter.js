@@ -21,6 +21,9 @@ export function initContentIndex(root) {
     resultLabel = 'oppføringer',
     modalUrlBase = '',
     showCopy = false,
+    allLabel = 'Alle',
+    countTemplate = 'Viser {n} av {total} {label}',
+    copiedMsg = 'Prompt kopiert til utklippstavlen',
   } = config;
 
   function get(id) {
@@ -45,8 +48,8 @@ export function initContentIndex(root) {
       b.setAttribute('aria-pressed', String(val === 'ALL'));
       c.appendChild(b);
     };
-    mk('ALL', 'Alle');
-    values.filter(v => v !== 'Alle').forEach(v => mk(v, v));
+    mk('ALL', allLabel);
+    values.filter(v => v !== 'Alle' && v !== 'All').forEach(v => mk(v, v));
     c.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip || !c.contains(chip)) return;
@@ -74,7 +77,7 @@ export function initContentIndex(root) {
     const q = state.search;
     const s = !q || (card.dataset.search || '').includes(q);
     const cardApps = JSON.parse(card.dataset.apps || '[]');
-    const v = state.verktoy === 'ALL' || cardApps.includes('Alle') || cardApps.includes(state.verktoy);
+    const v = state.verktoy === 'ALL' || cardApps.includes('Alle') || cardApps.includes('All') || cardApps.includes(state.verktoy);
     const k = state.kategori === 'ALL' || card.dataset.category === state.kategori;
     return s && v && k;
   }
@@ -83,7 +86,7 @@ export function initContentIndex(root) {
     let visible = 0;
     cards.forEach(c => { const ok = matches(c); c.style.display = ok ? '' : 'none'; if (ok) visible++; });
     const countEl = get('result-count');
-    if (countEl) countEl.textContent = `Viser ${visible} av ${cards.length} ${resultLabel}`;
+    if (countEl) countEl.textContent = countTemplate.replace('{n}', visible).replace('{total}', cards.length).replace('{label}', resultLabel);
     const active = state.search || state.verktoy !== 'ALL' || state.kategori !== 'ALL';
     const resetBtn = get('reset-filters');
     if (resetBtn) resetBtn.hidden = !active;
@@ -146,7 +149,7 @@ export function initContentIndex(root) {
 
   function copyPrompt(text) {
     if (!text) return;
-    const done = () => showToast('Prompt kopiert til utklippstavlen');
+    const done = () => showToast(copiedMsg);
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fbCopy(text, done));
     } else {

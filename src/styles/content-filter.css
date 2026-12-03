@@ -269,6 +269,7 @@
   /* Work area and setup */
   .badge--wa    { background: var(--badge-wa-bg);    color: var(--badge-wa-text);    border: 1px solid var(--badge-wa-border); }
   .badge--setup { background: var(--badge-setup-bg); color: var(--badge-setup-text); border: 1px solid var(--badge-setup-border); }
+  .badge--lang { background: var(--surface); color: var(--muted); border: 1px solid var(--line); font-weight: 600; letter-spacing: 0.04em; }
 
 
      .tag-dropdown { position: relative; width: 100%; }
