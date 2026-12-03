@@ -73,13 +73,13 @@ const navUrl = d.source === "nav"
       { label: d.name },
     ]} />
 
-    <section class="section" style="padding-top:1.25rem;">
+    <section class="section" style="padding-top:2rem;">
       <div class="back-sticky"><a href={catalogueHref} class="btn btn--ghost back-sticky__btn">← Tilbake til oversikt</a></div>
       <h1>{d.name}</h1>
       <p class="section-lead">{d.description}</p>
 
       {navUrl && (
-        <div class="banner" style="margin:1rem 0 0;">
+        <div class="banner" style="margin:1.6rem 0 0;">
           <span aria-hidden="true">🔗</span>
           <div>
             Denne skillen er en tilpasset og generalisert versjon av en skill fra Nav.{" "}
@@ -88,7 +88,7 @@ const navUrl = d.source === "nav"
         </div>
       )}
 
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.8rem;margin:1.6rem 0 2.4rem;">
         {d.license && <span class="badge badge--platform">License: {d.license}</span>}
         <span class="badge badge--technical">{d.technical ? "Teknisk" : "Ikke-teknisk"}</span>
         <span class="badge badge--level-{d.level}">{d.level === "beginner" ? "Begynner" : d.level === "intermediate" ? "Middels" : "Avansert"}</span>
@@ -154,7 +154,7 @@ const navUrl = d.source === "nav"
           {tree.length === 0 && <p class="skill-panel__lead">Kun SKILL.md.</p>}
           <ul class="skill-tree">
             {tree.map((t) => (
-              <li style={t.depth ? `padding-left:${t.depth * 1.1}rem;` : ""}>
+              <li style={t.depth ? `padding-left:${t.depth * 1.76}rem;` : ""}>
                 {t.isDir ? `📁 ${t.path}` : `📄 ${t.path}`}
               </li>
             ))}
@@ -173,49 +173,49 @@ const navUrl = d.source === "nav"
       border-left: 5px solid var(--header-bg);
       border-radius: 12px;
       background: var(--surface);
-      padding: 1.1rem 1.4rem;
-      margin-bottom: 1.5rem;
+      padding: 1.76rem 2.24rem;
+      margin-bottom: 2.4rem;
     }
     .setup > summary {
-      display: flex; gap: 0.75rem; align-items: center;
+      display: flex; gap: 1.2rem; align-items: center;
       cursor: pointer; list-style: none;
     }
     .setup > summary::-webkit-details-marker { display: none; }
-    .setup > summary::after { content: "▾"; margin-left: auto; padding-left: 0.75rem; font-size: 2rem; line-height: 1; color: var(--muted); }
+    .setup > summary::after { content: "▾"; margin-left: auto; padding-left: 1.2rem; font-size: 3.2rem; line-height: 1; color: var(--muted); }
     .setup[open] > summary::after { content: "▴"; }
-    .setup__icon { font-size: 1.4rem; }
-    .setup__sub { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
-    .setup__body { margin-top: 1rem; }
-    .setup__body :global(h3) { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+    .setup__icon { font-size: 2.24rem; }
+    .setup__sub { display: block; color: var(--muted); font-size: 1.408rem; margin-top: 0.24rem; }
+    .setup__body { margin-top: 1.6rem; }
+    .setup__body :global(h3) { font-size: 1.68rem; margin: 2rem 0 0.8rem; }
     .skill-panels {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 2rem;
+      gap: 2.4rem;
+      margin-bottom: 3.2rem;
     }
     .skill-panel {
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 1.35rem;
+      padding: 2.16rem;
       background: var(--surface);
     }
     .skill-panel h2 {
-      font-size: 1.08rem;
+      font-size: 1.728rem;
       line-height: 1.4;
-      margin: 0 0 0.75rem;
+      margin: 0 0 1.2rem;
     }
     .skill-panel__lead {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 1.472rem;
       line-height: 1.6;
-      margin: 0 0 0.75rem;
+      margin: 0 0 1.2rem;
     }
-    .skill-panel__lead--spaced { margin-top: 1rem; }
+    .skill-panel__lead--spaced { margin-top: 1.6rem; }
     .skill-panel--wide { grid-column: 1 / -1; }
     .options {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 1.6rem;
     }
     @media (max-width: 900px) {
       .options { grid-template-columns: 1fr; }
@@ -224,32 +224,32 @@ const navUrl = d.source === "nav"
       position: relative;
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 1rem;
+      padding: 1.6rem;
       background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.96rem;
       min-width: 0;
     }
-    .pick-one { background: var(--accent); color: #fff; padding: 0.05rem 0.4rem; border-radius: 4px; }
-    .option h3 { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .option__for { margin: 0; font-weight: 600; font-size: 0.9rem; }
-    .option__why { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
-    .option__steps { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; line-height: 1.55; }
-    .option__steps li + li { margin-top: 0.3rem; }
-    .option__hint { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+    .pick-one { background: var(--accent); color: #fff; padding: 0.08rem 0.64rem; border-radius: 4px; }
+    .option h3 { margin: 0; font-size: 1.6rem; display: flex; align-items: center; gap: 0.8rem; }
+    .option__for { margin: 0; font-weight: 600; font-size: 1.44rem; }
+    .option__why { margin: 0; color: var(--muted); font-size: 1.408rem; line-height: 1.5; }
+    .option__steps { margin: 0; padding-left: 1.92rem; font-size: 1.44rem; line-height: 1.55; }
+    .option__steps li + li { margin-top: 0.48rem; }
+    .option__hint { margin: 0; color: var(--muted); font-size: 1.312rem; line-height: 1.5; }
     .option .btn { align-self: flex-start; }
     .skill-tree {
       list-style: none;
       margin: 0;
       padding: 0;
-      font-size: 0.92rem;
+      font-size: 1.472rem;
       line-height: 1.65;
     }
-    .skill-tree li + li { margin-top: 0.3rem; }
+    .skill-tree li + li { margin-top: 0.48rem; }
     .skill-panel__links {
-      margin-top: 1rem;
-      font-size: 0.88rem;
+      margin-top: 1.6rem;
+      font-size: 1.408rem;
       line-height: 1.6;
     }
     .cmd {
@@ -260,26 +260,26 @@ const navUrl = d.source === "nav"
       color: var(--on-ink, #fff);
       border: none;
       border-radius: 8px;
-      padding: 0.9rem 1rem;
-      font-size: 0.85rem;
+      padding: 1.44rem 1.6rem;
+      font-size: 1.36rem;
       line-height: 1.6;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       overflow-x: auto;
       cursor: copy;
       position: relative;
     }
-    .cmd + .cmd { margin-top: 0.75rem; }
+    .cmd + .cmd { margin-top: 1.2rem; }
     .cmd code { background: transparent; border: none; padding: 0; color: inherit; }
     .cmd:hover::after {
       content: "Klikk for å kopiere";
       position: absolute;
-      right: .6rem;
+      right: 0.96rem;
       top: 50%;
       transform: translateY(-50%);
-      font-size: .65rem;
+      font-size: 1.04rem;
       opacity: 0.7;
     }
-    .skill-doc { border: 1px solid var(--line); border-radius: 12px; padding: 1.75rem; }
+    .skill-doc { border: 1px solid var(--line); border-radius: 12px; padding: 2.8rem; }
   </style>
   <script>
     import { addCopyButtons } from "../../scripts/prompt-copy.js";

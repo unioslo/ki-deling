@@ -22,7 +22,7 @@ const count = (id: string) => all.filter((i) => i.data.category === id).length;
       { label: 'Andre steder' },
     ]} />
 
-    <section class="section" style="padding-top:1.25rem;">
+    <section class="section" style="padding-top:2rem;">
       <h1>Andre steder</h1>
       <p class="section-lead">
         Noen assistenter og agenter ligger i UiO GPT, Gemini Notebook eller i andre repoer og
@@ -50,13 +50,13 @@ const count = (id: string) => all.filter((i) => i.data.category === id).length;
 </Layout>
 
 <style>
-  .cat-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 .5rem; }
-  .cat-chip { border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: .4rem .9rem; font: inherit; cursor: pointer; }
+  .cat-filter { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 2rem 0 0.8rem; }
+  .cat-chip { border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: 0.64rem 1.44rem; font: inherit; cursor: pointer; }
   .cat-chip[aria-pressed="true"] { background: var(--accent, #2a5db0); border-color: var(--accent, #2a5db0); color: #fff; }
-  .cat-section { margin-top: 2rem; }
+  .cat-section { margin-top: 3.2rem; }
   .cat-section[hidden] { display: none; }
-  .cat-section__title { font-size: 1.3rem; margin: 0 0 .25rem; }
-  .cat-section__lead { margin: 0 0 .75rem; color: var(--muted); }
+  .cat-section__title { font-size: 2.08rem; margin: 0 0 0.4rem; }
+  .cat-section__lead { margin: 0 0 1.2rem; color: var(--muted); }
   :global(.cat-section .ext) { margin-top: 0; }
 </style>
 

@@ -37,22 +37,22 @@ const entries = await Promise.all(items.map(async (item) => ({ item, Content: (a
   </div>
 )}
 <style>
-    .ext-heading { font-size: 1.3rem; margin: 2rem 0 .75rem; }
-    .ext-list { display: flex; flex-direction: column; gap: .6rem; }
+    .ext-heading { font-size: 2.08rem; margin: 3.2rem 0 1.2rem; }
+    .ext-list { display: flex; flex-direction: column; gap: 0.96rem; }
     .ext-card { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-    .ext-card__body { padding: 0 1.1rem 1.1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
-    .ext-card__head { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: center; padding: .85rem 1.1rem; cursor: pointer; }
-    .ext-card__title { font-weight: 600; font-size: 1.05rem; }
-    .ext-card__head .ext-card__desc { flex-basis: 100%; margin: 0; font-size: .9rem; }
+    .ext-card__body { padding: 0 1.76rem 1.76rem; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+    .ext-card__head { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: center; padding: 1.36rem 1.76rem; cursor: pointer; }
+    .ext-card__title { font-weight: 600; font-size: 1.68rem; }
+    .ext-card__head .ext-card__desc { flex-basis: 100%; margin: 0; font-size: 1.44rem; }
     .ext-card[open] .ext-card__head .ext-card__desc { display: none; }
         .ext-card__desc { color: var(--muted); line-height: 1.5; }
-    .ext-card h4 { margin: 0 0 .4rem; font-size: .95rem; }
-    .ext-card__how { font-size: .95rem; line-height: 1.6; }
-    .ext-card__how :global(ol) { margin: 0; padding-left: 1.25rem; }
-    .ext-card__link { margin: 1.1rem 0 .5rem; }
-    .ext-card__owner { margin: 0 0 .5rem; font-size: .9rem; }
-    .ext-card__url { margin: 0; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+    .ext-card h4 { margin: 0 0 0.64rem; font-size: 1.52rem; }
+    .ext-card__how { font-size: 1.52rem; line-height: 1.6; }
+    .ext-card__how :global(ol) { margin: 0; padding-left: 2rem; }
+    .ext-card__link { margin: 1.76rem 0 0.8rem; }
+    .ext-card__owner { margin: 0 0 0.8rem; font-size: 1.44rem; }
+    .ext-card__url { margin: 0; font-size: 1.28rem; color: var(--muted); overflow-wrap: anywhere; }
     .ext-card__url code { background: transparent; border: none; padding: 0; color: inherit; }
-    .ext { margin-top: 2.5rem; }
-  .ext-lead { margin: 0 0 1rem; color: var(--muted); }
+    .ext { margin-top: 4rem; }
+  .ext-lead { margin: 0 0 1.6rem; color: var(--muted); }
 </style>

@@ -17,7 +17,7 @@ const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - 
       { label: 'KI-skolen' },
     ]} />
 
-    <section class="section" style="padding-top:1.25rem;">
+    <section class="section" style="padding-top:2rem;">
       <h1>Læringssti for KI ved UiO</h1>
       <p class="section-lead ks-lead">
         En introduksjon til assistenter, agenter, skills, API-er, MCP og KI-modeller ved UiO. Noe av innholdet er hentet fra vårt Canvas-kurs <a href="https://www.uio.no/tjenester/it/kurs/alle/ki/ki-intro/">Introduksjon til kunstig intelligens</a>, mens noe er nytt innhold. Canvas kurset legger grunnlaget for all bruk av KI ved UiO. KI-skolen er ment å bygge videre på dette.
@@ -60,15 +60,15 @@ const lessons = (await getCollection("kiSkolen")).sort((a, b) => a.data.order - 
   .ks-narrow, .ks-lead { max-width: 960px; }
   .ks-cards {
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.9rem;
-    margin-top: 1.5rem;
+    gap: 1.44rem;
+    margin-top: 2.4rem;
   }
-  .ks-oversikt { margin-top: 1.5rem; }
-  .ks-cards .nav-card { padding: 1rem; }
-  .ks-cards .nav-card__head { gap: 0.6rem; }
+  .ks-oversikt { margin-top: 2.4rem; }
+  .ks-cards .nav-card { padding: 1.6rem; }
+  .ks-cards .nav-card__head { gap: 0.96rem; }
   .ks-cards .nav-card__icon { width: 44px; height: 44px; }
-  .ks-cards .nav-card h3 { font-size: 1rem; }
-  .ks-cards .nav-card p { font-size: 0.85rem; }
+  .ks-cards .nav-card h3 { font-size: 1.6rem; }
+  .ks-cards .nav-card p { font-size: 1.36rem; }
   @media (max-width: 620px) {
     .ks-cards { grid-template-columns: repeat(2, 1fr); }
   }

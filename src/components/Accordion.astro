@@ -45,7 +45,7 @@ const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabe
 
 <style>
   .accordion {
-    margin-block: 1rem;
+    margin-block: 1.6rem;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     background: var(--surface);
@@ -57,8 +57,8 @@ const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabe
   summary {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.9rem 1.1rem;
+    gap: 1.36rem;
+    padding: 1.44rem 1.76rem;
     cursor: pointer;
     list-style: none;
     font-weight: 600;
@@ -73,8 +73,8 @@ const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabe
 
   .accordion__num {
     flex-shrink: 0;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 3.6rem;
+    height: 3.6rem;
     border-radius: 50%;
     background: var(--header-bg);
     color: #fff;
@@ -88,13 +88,13 @@ const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabe
     flex: 1;
     min-width: 0;
   }
-  .accordion__title-main { font-size: 1.05rem; }
-  .accordion__title-sub { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+  .accordion__title-main { font-size: 1.68rem; }
+  .accordion__title-sub { font-size: 1.36rem; font-weight: 500; color: var(--muted); }
 
   .accordion__chevron {
     margin-left: auto;
-    padding-left: 0.75rem;
-    font-size: 2rem;
+    padding-left: 1.2rem;
+    font-size: 3.2rem;
     line-height: 1;
     transition: transform 0.2s;
     color: var(--ink-soft);
@@ -102,9 +102,9 @@ const { title, subtitle, step, id, nextId, nextTitle, downloadHref, downloadLabe
   details[open] > summary .accordion__chevron { transform: rotate(180deg); }
   details[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
 
-  .accordion-content { padding: 1rem 1.25rem 1.25rem; }
-  .accordion__next { margin-top: 1.5rem; }
-  .accordion__download { margin-bottom: 1rem; }
+  .accordion-content { padding: 1.6rem 2rem 2rem; }
+  .accordion__next { margin-top: 2.4rem; }
+  .accordion__download { margin-bottom: 1.6rem; }
 
   @media (prefers-reduced-motion: reduce) {
     .accordion__chevron { transition: none; }
