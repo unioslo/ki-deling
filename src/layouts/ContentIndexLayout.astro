@@ -97,11 +97,11 @@ const indexConfig = JSON.stringify({
               <div class="usecase-card__badges">
                 <span class="badge badge--cat" data-cat={categoryKey(d.category)}>{d.category}</span>
               </div>
-              <h3>
+              <h2>
                 {linkCards
                   ? <a class="usecase-card__link" href={`${modalUrlBase}${d.slug}`}>{d.title}</a>
                   : d.title}
-              </h3>
+              </h2>
               <p class="usecase-card__desc">{howTo}</p>
               <div class="usecase-card__meta">
                 <div><strong>{t('assist.toolsColon')}</strong> {(d.applications || []).join(', ')}</div>

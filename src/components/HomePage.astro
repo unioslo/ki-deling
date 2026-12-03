@@ -24,7 +24,7 @@ const href = (path: string) => pageHref(lang, path);
       <div class="nav-card nav-card--wide">
         <div class="nav-card__head">
           <div class="nav-card__icon" aria-hidden="true"><Icon name="toolbox" /></div>
-          <h3>{t('nav.practical')}</h3>
+          <h2>{t('nav.practical')}</h2>
         </div>
         <p>{t('home.practical.text')}</p>
         <div class="subcards" style="margin-top: 2rem;">
@@ -51,7 +51,7 @@ const href = (path: string) => pageHref(lang, path);
         <a class="nav-card" href={href("ki-skolen")}>
           <div class="nav-card__head">
             <div class="nav-card__icon" aria-hidden="true"><Icon name="graduation" /></div>
-            <h3>{t('nav.school')}</h3>
+            <h2>{t('nav.school')}</h2>
           </div>
           <p>{t('home.school.text')}</p>
           <span class="nav-card__cta">{t('home.school.cta')}</span>
@@ -60,7 +60,7 @@ const href = (path: string) => pageHref(lang, path);
         <a class="nav-card" href={href("ki-veikart")}>
           <div class="nav-card__head">
             <div class="nav-card__icon" aria-hidden="true"><Icon name="signpost" /></div>
-            <h3>{t('nav.roadmap')}</h3>
+            <h2>{t('nav.roadmap')}</h2>
           </div>
           <p>{t('home.roadmap.text')}</p>
           <span class="nav-card__cta">{t('home.roadmap.cta')}</span>

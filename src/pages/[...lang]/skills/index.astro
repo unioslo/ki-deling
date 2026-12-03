@@ -44,7 +44,7 @@ const rendered = await Promise.all(
                 {d.license && <span class="badge badge--platform">{d.license}</span>}
                 <span class="badge badge--technical">SKILL.md</span>
               </div>
-              <h3>{d.name}</h3>
+              <h2>{d.name}</h2>
               <p class="skill-card__desc">{(lang === "en" && skillMeta[d.slug]?.en?.description) || d.description}</p>
               <div class="skill-card__meta">
                 <div><strong>{L.install}</strong> <code>npx skills add unioslo/ki-deling-it-avdelingen --skill {d.slug}</code></div>
@@ -85,7 +85,7 @@ const rendered = await Promise.all(
       gap: 0.72rem;
       margin-bottom: 1.6rem;
     }
-    .skill-card h3 {
+    .skill-card h2 {
       font-size: 1.84rem;
       line-height: 1.45;
       margin: 0 0 1.44rem;

@@ -162,7 +162,7 @@ const guideMap = Object.fromEntries((await getCollection("guides")).map(g => [g.
                   {guideMap[d.slug] && <span class="badge badge--setup">{L.setup}</span>}
                   <span class="badge badge--lang" lang={skillLang} title={`${L.langLabel} ${skillLangName[skillLang][lang]}`}>{skillLang === 'nb' ? 'NO' : 'EN'}<span class="visually-hidden"> – {L.langLabel} {skillLangName[skillLang][lang]}</span></span>
                 </div>
-                <h3><a class="usecase-card__link" href={pageHref(lang, `skills/${d.slug}`)}>{title}</a></h3>
+                <h2><a class="usecase-card__link" href={pageHref(lang, `skills/${d.slug}`)}>{title}</a></h2>
                 <p class="usecase-card__desc">{description}</p>
                 {!hide.has('tag') && (
                   <div class="usecase-card__meta">

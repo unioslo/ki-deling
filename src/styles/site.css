@@ -457,7 +457,7 @@ a.nav-card:hover {
   background: var(--surface-2);
   border: 1px solid var(--line);
 }
-.nav-card h3 { font-size: 2.08rem; }
+.nav-card h2, .nav-card h3 { font-size: 2.08rem; }
 .nav-card p { color: var(--muted); font-size: 1.68rem; margin-top: 0.48rem; flex: 1; }
 .nav-card__cta { margin-top: 1.6rem; font-weight: 600; color: var(--uio-red); font-size: 1.6rem; }
 .nav-card--wide { grid-column: 1 / -1; }
@@ -578,7 +578,7 @@ a.nav-card:hover {
 }
 .usecase-card:hover { box-shadow: var(--shadow-md); border-color: var(--ink); transform: translateY(-2px); }
 .usecase-card__badges { display: flex; flex-wrap: wrap; gap: 0.72rem; margin-bottom: 1.6rem; }
-.usecase-card h3 {
+.usecase-card h2, .usecase-card h3 {
   font-size: 1.792rem;
   line-height: 1.45;
   margin: 0 0 1.36rem;

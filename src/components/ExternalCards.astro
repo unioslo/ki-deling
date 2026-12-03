@@ -24,7 +24,7 @@ const entries = await Promise.all(items.map(async (item) => ({ item, Content: (a
             <span class="ext-card__desc">{item.data.description}</span>
           </summary>
           <div class="ext-card__body">
-          <h4>{t('ext.how')}</h4>
+          <h3>{t('ext.how')}</h3>
           <div class="ext-card__how"><Content /></div>
           <p class="ext-card__link">
             <a class="btn" href={item.data.url} target="_blank" rel="noopener">{item.data.linkLabel} ↗<span class="sr-only"> {t('a11y.newTab')}</span></a>
@@ -47,7 +47,7 @@ const entries = await Promise.all(items.map(async (item) => ({ item, Content: (a
     .ext-card__head .ext-card__desc { flex-basis: 100%; margin: 0; font-size: 1.44rem; }
     .ext-card[open] .ext-card__head .ext-card__desc { display: none; }
         .ext-card__desc { color: var(--muted); line-height: 1.5; }
-    .ext-card h4 { margin: 0 0 0.64rem; font-size: 1.52rem; }
+    .ext-card h3 { margin: 0 0 0.64rem; font-size: 1.52rem; }
     .ext-card__how { font-size: 1.52rem; line-height: 1.6; }
     .ext-card__how :global(ol) { margin: 0; padding-left: 2rem; }
     .ext-card__link { margin: 1.76rem 0 0.8rem; }

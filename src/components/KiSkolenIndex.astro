@@ -32,7 +32,7 @@ const lessons = await getLessons(lang, { includeDrafts: true });
               <>
                 <div class="nav-card__head">
                   <div class="nav-card__icon" aria-hidden="true"><Icon name={data.icon} /></div>
-                  <h3>{data.title}</h3>
+                  <h2>{data.title}</h2>
                 </div>
                 <p>{data.summary}</p>
                 {data.draft
