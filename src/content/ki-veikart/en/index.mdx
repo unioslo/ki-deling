@@ -3,10 +3,10 @@ title: "AI Roadmap for your own unit"
 slug: "ki-veikart"
 ---
 
-import Accordion from "../../components/Accordion.astro";
-import { base } from "../../utils/base.ts";
-import Callout from "../../components/Callout.astro";
-import { steps, stepsEn } from "../ki-veikart-steps.ts";
+import Accordion from "../../../components/Accordion.astro";
+import { base } from "../../../utils/base.ts";
+import Callout from "../../../components/Callout.astro";
+import { steps, stepsEn } from "../../ki-veikart-steps.ts";
 
 <Accordion step={1} id={steps[0].id} title={stepsEn[0].title} subtitle={stepsEn[0].subtitle} downloadHref={`${base}downloads/${steps[0].pptx}`} nextId={steps[1].id} nextTitle={stepsEn[1].title}>
 

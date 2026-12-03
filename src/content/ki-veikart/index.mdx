@@ -3,10 +3,10 @@ title: "KI-veikart for egen enhet"
 slug: "ki-veikart"
 ---
 
-import Accordion from "../components/Accordion.astro";
-import { base } from "../utils/base.ts";
-import Callout from "../components/Callout.astro";
-import { steps } from "./ki-veikart-steps.ts";
+import Accordion from "../../components/Accordion.astro";
+import { base } from "../../utils/base.ts";
+import Callout from "../../components/Callout.astro";
+import { steps } from "../ki-veikart-steps.ts";
 
 <Accordion step={1} id={steps[0].id} title={steps[0].title} subtitle={steps[0].subtitle} downloadHref={`${base}downloads/${steps[0].pptx}`} nextId={steps[1].id} nextTitle={steps[1].title}>
 
