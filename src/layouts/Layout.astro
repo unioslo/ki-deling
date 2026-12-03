@@ -137,7 +137,7 @@ const isActive = (path: string) =>
   </footer>
 
   <script is:inline src={`${base}uio-app/script/uio-app-header.js`}></script>
-  <script is:inline set:html={`window.__BASE_URL__=${JSON.stringify(base)};window.__NEW_TAB__=${JSON.stringify(t('a11y.newTab'))};`} />
+  <script is:inline set:html={`window.__NEW_TAB__=${JSON.stringify(t('a11y.newTab'))};`} />
   <script is:inline>
     document.querySelectorAll('a.js-mail').forEach((a) => {
       const address = a.dataset.user + '@' + a.dataset.domain;
