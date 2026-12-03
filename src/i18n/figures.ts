@@ -58,7 +58,7 @@ const en: Record<string, string> = {
   // ModellFigure
   'Inngangen': 'The entrance',
   'Språkmodellene': 'The language models',
-  'Lokale modeller': 'Local models',
+  'Interne modeller': 'In-house models',
   'Eksterne modeller': 'External models',
   'én felles port': 'one shared gateway',
   'Kjører på UiOs egne tjenere': "Runs on UiO's own servers",

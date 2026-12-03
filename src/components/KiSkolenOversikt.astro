@@ -103,9 +103,9 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
     </a>
     </g>
 
-    {/* Språkmodeller: lokale (UiO, NTNU) og eksterne (Azure, Google Cloud) */}
-    <rect x="590" y="34" width="270" height="164" rx="16" class="band band--lokal" />
-    <text x="604" y="51" class="t t--grp">{tr("Lokale modeller")}</text>
+    {/* Språkmodeller: interne (UiO, NTNU) og eksterne (Azure, Google Cloud) */}
+    <rect x="590" y="34" width="270" height="164" rx="16" class="band band--intern" />
+    <text x="604" y="51" class="t t--grp">{tr("Interne modeller")}</text>
     <rect x="590" y="208" width="270" height="164" rx="16" class="band band--ekstern" />
     <text x="604" y="225" class="t t--grp">{tr("Eksterne modeller")}</text>
     {modeller.map((m) => (
@@ -152,7 +152,7 @@ const lesson = (slug: string) => localizedPath(getLang(Astro.currentLocale), `ki
   .notat { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
   .modell { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
   .band { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
-  .band--lokal { stroke-dasharray: none; }
+  .band--intern { stroke-dasharray: none; }
   .band--ekstern { stroke-dasharray: 6 5; }
   .api-boks { fill: var(--bg); stroke: var(--border-strong); stroke-width: 3; }
   .brikke { fill: var(--accent-dark); }
